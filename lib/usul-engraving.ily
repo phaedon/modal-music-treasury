@@ -23,11 +23,32 @@ quarterBeams = {
 
 %%%%%%%%%% Barlines
 
-% Puts a barline anywhere and starts counting beats again after it. Only a real barline
-% makes a new bar number: dotted ("!") and invisible ("") ones are inside an usul.
+% In a long usul, every section gets a bar number, so that they are easy to count. This is how
+% long the usul has to be, 20/4. In a shorter one, only whole bars get a number.
+#(define long-usul 20/4)
+
+% Whether a barline of this type starts a new bar number: an invisible one ("") never does, and
+% a dotted one ("!") only in a long usul.
+#(define (new-number? context type)
+   (cond ((string-null? type) #f)
+         ((string=? type "!")
+          (>= (ly:context-property context 'measureLength) long-usul))
+         (else #t)))
+
+% Starts a new bar number where a bar doesn't end by itself. With measureStartNow, a number at
+% the start of a line isn't in brackets, as if inside a bar. It also shows that another staff
+% has counted this barline already.
+#(define (add-bar-number context)
+   (let ((timing (ly:context-property-where-defined context 'currentBarNumber)))
+     (if (not (eq? #t (ly:context-property context 'measureStartNow)))
+         (begin
+          (ly:context-set-property! timing 'currentBarNumber
+                                    (1+ (ly:context-property context 'currentBarNumber)))
+          (ly:context-set-property! timing 'measureStartNow #t)))))
+
+% Puts a barline anywhere and starts counting beats again after it.
 nibar =
 #(define-music-function (type) (string?)
-   (define new-bar? (not (member type '("!" ""))))
    (define (start-counting-again context)
      (define (set name value)
        (ly:context-set-property!
@@ -38,13 +59,7 @@ nibar =
        (if (< 0 (ly:moment-main-numerator position))
            (begin
             (add-one 'internalBarNumber)
-            (if new-bar?
-                (begin
-                 (add-one 'currentBarNumber)
-                 ;; Otherwise a number here is in brackets, as if inside a bar.
-                 (ly:context-set-property!
-                  (ly:context-property-where-defined context 'currentBarNumber)
-                  'measureStartNow #t)))
+            (if (new-number? context type) (add-bar-number context))
             (set 'measurePosition
                  (ly:make-moment 0 1
                    (ly:moment-grace-numerator position)
@@ -61,12 +76,13 @@ usulBars =
     (append (map (lambda (beats) (group beats "!")) (drop-right groups 1))
             (list (group (last groups) "|")))))
 
-% A dotted barline that doesn't start a new count, unlike \nibar, so that bar checks at the end
-% of the cycle still work. An accidental lasts only as far as the next one.
+% A dotted barline that doesn't start counting beats again, unlike \nibar, so that bar checks at
+% the end of the cycle still work. An accidental lasts only as far as the next one.
 dottedLine = {
   \bar "!"
   \context Staff \applyContext
   #(lambda (context)
+     (if (new-number? context "!") (add-bar-number context))
      (ly:context-set-property! context 'localAlterations
                                (ly:context-property context 'keyAlterations)))
 }
