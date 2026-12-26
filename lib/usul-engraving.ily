@@ -46,7 +46,22 @@ quarterBeams = {
                                     (1+ (ly:context-property context 'currentBarNumber)))
           (ly:context-set-property! timing 'measureStartNow #t)))))
 
-% Puts a barline anywhere and starts counting beats again after it.
+% \nibar "|" puts a barline anywhere, even in the middle of a bar, and starts counting beats
+% again after it. LilyPond's own \bar only draws the line.
+%
+% The name: probably "number-increasing bar", but that's a guess, and Adam hasn't confirmed it.
+% It comes from Adam's library, and has been here since the first commit, in 2014, without an
+% explanation. There it did two things: \bar, and then a helper called \increaseBarNumber, which
+% is now part of \nibar. If you know what it stands for, please correct this.
+%
+% What it does to the bar number depends on the barline:
+%   "|", "||" and others   a new number
+%   "!" (dotted)           a new number if the usul is at least as long as long-usul, above
+%   ""  (invisible)        no new number
+% In Adam's original, all of them started a new number.
+%
+% Because the beats start again, a bar check (|) at the end of the whole cycle fails after a
+% dotted \nibar. \dottedBars, below, numbers the sections in the same way and keeps the checks.
 nibar =
 #(define-music-function (type) (string?)
    (define (start-counting-again context)
