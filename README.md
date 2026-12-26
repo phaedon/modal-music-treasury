@@ -158,7 +158,8 @@ Adam Good" at the bottom left of the first page.
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
 In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
-and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count. New scores of long usuls use
+and not with `\bar`. Dotted barlines, `\nibar "!"`, start a new number too if the usul is 20/4
+or longer, so that every section can be counted. New scores of long usuls use
 `\dottedBars` instead, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. Bar checks work with it.
 
 ### Adding a name

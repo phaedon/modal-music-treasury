@@ -240,7 +240,8 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
   `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
 - The library prints a bar number at the start of each line. Leave them on, and check that
-  they go up by one for each full bar.
+  they go up by one for each full bar. In an usul of 20/4 or longer, they go up by one for
+  each section between dotted barlines instead.
 - Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For
   a long usul, turn off automatic breaks and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:
