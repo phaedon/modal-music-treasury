@@ -80,13 +80,10 @@ hanefour = \relative c'' {
 % The endings are each the last 4/4 of the teslim's bar.
 lastCell = { \set Timing.measurePosition = #(ly:make-moment 28 4) }
 
-% A dotted barline as in \MuhammesBars, but without ending the measure: the \nibar in
-MuhammesCycle = \dottedBars 4 4,4,4,4,4,4,4,4
-
 BarlinesForm = {
-  \repeat unfold 3 \MuhammesCycle
+  \repeat unfold 3 \MuhammesBars
   s1*3
-  \repeat unfold 6 \MuhammesCycle
+  \repeat unfold 6 \MuhammesBars
 }
 
 % Each bar takes three lines: 3, 3 and 2 of the usul's eight groups of 4/4.

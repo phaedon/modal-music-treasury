@@ -59,20 +59,19 @@ hanefourBfirstending = \relative c' {
 
 hanefourBsecondending = \relative c' {
   r8 a'4 b8 c b a gb
-  %\nibar "dashed"
   a [b] c [d] e [fb] g [a8]-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
 BarlinesForm = {
   \MuhammesBars
   \MuhammesBars
-  \MuhammesBars s1 \nibar "|"
+  \MuhammesBars \partial 1 s1
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars
-  s1 \nibar "||"
+  \partial 1 s1
   \MuhammesBars
   s1 \bar "!"
   %\repeat unfold 4 { \MuhammesBars }

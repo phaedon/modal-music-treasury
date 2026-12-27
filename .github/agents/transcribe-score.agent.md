@@ -234,11 +234,11 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   köçekçe suite (köçek takımı), which is complex enough for them to help.
 - For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
   `\DevriHindiBars` prevent a break at the dotted barline.
-- The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
-  at every dotted barline, so **every `|` in the music then fails**. Don't drop the `|`.
-  Use `\dottedBars` instead, with the numbers from the helper, such as
-  `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
+- If the usul has no helper, or the piece divides it differently, use `\dottedBars` with the
+  groups, such as `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
   `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
+- When a second ending replaces only the end of a cycle, put `\partial` before it, with its
+  length, such as `\partial 1` for 4/4. Otherwise it's taken for the start of a new cycle.
 - The library prints a bar number at the start of each line. Leave them on, and check that
   they go up by one for each full bar. In an usul of 20/4 or longer, they go up by one for
   each section between dotted barlines instead.

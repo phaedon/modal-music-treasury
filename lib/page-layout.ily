@@ -14,7 +14,7 @@
     \Score
     % Small bar numbers at the start of each line. They take up no room, so that they
     % never move the music or add a page. A number in brackets means that the line goes on
-    % with a bar from the line before. Long usuls number each section: see \nibar.
+    % with a bar from the line before. Long usuls number each section: see \dottedLine.
     barNumberVisibility = #first-bar-number-invisible
     \override BarNumber.font-size = #-3
     \override BarNumber.outside-staff-priority = ##f
