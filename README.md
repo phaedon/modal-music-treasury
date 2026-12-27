@@ -157,7 +157,7 @@ Adam Good" at the bottom left of the first page.
 
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
-In an usul of 20/4 or longer, dotted barlines start a new number too, so that every section can
+In an usul of 16/4 or longer, dotted barlines start a new number too, so that every section can
 be counted.
 
 **Dotted barlines** come from the usul's helper, such as `\SakilBars`, or from `\dottedBars`
