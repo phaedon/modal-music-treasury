@@ -80,7 +80,7 @@ SofyanVelvele = \drummode {
 %%%%%%%%%% Türk Aksağı: 2+3
 
 TurkAksagi = { \time 5/8 \set Timing.beatStructure = 2,2,1 }
-TurkAksagiBars = \usulBars 8 2,3
+TurkAksagiBars = \dottedBars 8 2,3
 
 TurkAksagiPattern = \drummode {
   kdl4^\DUUM
@@ -160,7 +160,7 @@ DevriTuranVelvele = \drummode {
 %%%%%%%%%% Düyek: 4+4
 
 Duyek = { \time 8/8 \set Timing.beatStructure = 1,2,1,2,2 \beamGroups 1/16 4,4,4,4 }
-DuyekBars = \usulBars 8 4,4
+DuyekBars = \dottedBars 8 4,4
 
 DuyekPattern = \drummode {
   kdl8^\DUM kdh4_\TEEK kdh8_\TEK
@@ -175,7 +175,7 @@ DuyekVelvele = \drummode {
 %%%%%%%%%% Ağır Düyek: 4+4
 
 AgirDuyek = { \time 8/4 \quarterBeams }
-AgirDuyekBars = \usulBars 4 4,4
+AgirDuyekBars = \dottedBars 4 4,4
 
 AgirDuyekVelvele = \drummode {
   kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
@@ -227,7 +227,7 @@ AksakVelvele = \drummode {
 %%%%%%%%%% Ağır Aksak: 4+5
 
 AgirAksak = { \time 9/4 \quarterBeams }
-AgirAksakBars = \usulBars 4 4,5
+AgirAksakBars = \dottedBars 4 4,5
 
 AgirAksakPattern = \drummode {
   kdl2^\DUUM
@@ -351,7 +351,7 @@ CurcunaPattern = \drummode {
 %%%%%%%%%% Ağır Aksak Semâî: 5+5
 
 AgirAksakSemai = { \time 10/4 \quarterBeams }
-AgirAksakSemaiBars = \usulBars 4 5,5
+AgirAksakSemaiBars = \dottedBars 4 5,5
 
 AgirAksakSemaiPattern = \drummode {
   kdl2^\DUUM kdl4^\TE
@@ -363,7 +363,7 @@ AgirAksakSemaiPattern = \drummode {
 %%%%%%%%%% Çeng-i Harbi: 2+2+3+3
 
 CengiHarbi = { \time 10/8 \set Timing.beatStructure = 1,1,1,1,1,1,1,1,1,1 }
-CengiHarbiBars = \usulBars 8 2,2,3,3
+CengiHarbiBars = \dottedBars 8 2,2,3,3
 
 CengiHarbiPattern = \drummode {
   kdl8^\DUM kdh_\TEK
@@ -375,14 +375,14 @@ CengiHarbiPattern = \drummode {
 %%%%%%%%%% Nim Fahte: 6+4
 
 NimFahte = { \time 10/8 \set Timing.beatStructure = 2,2,2,2,2 }
-NimFahteBars = \usulBars 8 6,4
+NimFahteBars = \dottedBars 8 6,4
 
 %%%%%%%%%% Lenk Fahte: 6+4
 
 LenkFahte = { \time 10/4 \quarterBeams }
-LenkFahteBars = \usulBars 4 6,4
+LenkFahteBars = \dottedBars 4 6,4
 LenkFahteEight = { \time 10/8 \set Timing.beatStructure = 2,2,2,2,2 }
-LenkFahteEightBars = \usulBars 8 6,4
+LenkFahteEightBars = \dottedBars 8 6,4
 
 LenkFahtePattern = \drummode {
   kdl2^\DUUM kdh2._\TEEEK kdl4^\DUM
@@ -392,7 +392,7 @@ LenkFahtePattern = \drummode {
 %%%%%%%%%% Tek Vuruş: 5+6
 
 TekVurus = { \time 11/8 \set Timing.beatStructure = 2,2,1,2,2,2 }
-TekVurusBars = \usulBars 8 5,6
+TekVurusBars = \dottedBars 8 5,6
 
 TekVurusPattern = \drummode {
   kdl4^\DUUM kdh_\TEEK kdh8_\TEK
@@ -402,9 +402,9 @@ TekVurusPattern = \drummode {
 %%%%%%%%%% Firenkçîn: 3+3+2+2+2
 
 Firenkcin = { \time 12/8 \set Timing.beatStructure = 1,2,1,2,1,1,1,1,1,1 }
-FirenkcinBars = \usulBars 8 3,3,2,2,2
+FirenkcinBars = \dottedBars 8 3,3,2,2,2
 FirenkcinFour = { \time 12/4 \quarterBeams }
-FirenkcinFourBars = \usulBars 4 3,3,2,2,2
+FirenkcinFourBars = \dottedBars 4 3,3,2,2,2
 
 FirenkcinPattern = \drummode {
   kdl8^\DUM kdl4^\DUUM
@@ -425,7 +425,7 @@ FirenkcinFourPattern = \drummode {
 %%%%%%%%%% İkiz Aksak: 7+5
 
 IkizAksak = { \time 12/8 \set Timing.beatStructure = 1,1,1,2,2,2,2,1 }
-IkizAksakBars = \usulBars 8 7,5
+IkizAksakBars = \dottedBars 8 7,5
 
 IkizAksakPattern = \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK kdl4^\DUUM kdh_\TEEK
@@ -435,9 +435,9 @@ IkizAksakPattern = \drummode {
 %%%%%%%%%% Nim Çenber: 4+6+2
 
 NimCenber = { \time 12/8 \set Timing.beatStructure = 2,1,1,2,2,2,1,1 }
-NimCenberBars = \usulBars 8 4,6,2
+NimCenberBars = \dottedBars 8 4,6,2
 NimCenberFour = { \time 12/4 \quarterBeams }
-NimCenberFourBars = \usulBars 4 4,6,2
+NimCenberFourBars = \dottedBars 4 4,6,2
 
 NimCenberPattern = \drummode {
   kdl4^\DUUM kdl8^\TE kdh_\KE
@@ -454,17 +454,17 @@ NimCenberFourPattern = \drummode {
 %%%%%%%%%% Bileşik Sofyân: 6+6
 
 BilesikSofyan = { \time 12/8 \set Timing.beatStructure = 3,3,3,3 }
-BilesikSofyanBars = \usulBars 8 6,6
+BilesikSofyanBars = \dottedBars 8 6,6
 
 %%%%%%%%%% Çenber Ağır: 4+4+4
 
 CenberAgir = { \time 12/4 \quarterBeams }
-CenberAgirBars = \usulBars 4 4,4,4
+CenberAgirBars = \dottedBars 4 4,4,4
 
 %%%%%%%%%% Nim Evsat: 5+4+4
 
 NimEvsat = { \time 13/8 \set Timing.beatStructure = 1,1,1,2,4,4 }
-NimEvsatBars = \usulBars 8 5,4,4
+NimEvsatBars = \dottedBars 8 5,4,4
 
 NimEvsatPattern = \drummode {
   kdl8^\TE kdh_\KE kdl^\TE kdh4_\KAA
@@ -475,9 +475,9 @@ NimEvsatPattern = \drummode {
 %%%%%%%%%% Şarkı Devr-i Revânı: 3+4+4+2
 
 SarkiDevriRevani = { \time 13/8 \set Timing.beatStructure = 1,1,1,2,2,2,2,1,1 }
-SarkiDevriRevaniBars = \usulBars 8 3,4,4,2
+SarkiDevriRevaniBars = \dottedBars 8 3,4,4,2
 SarkiDevriRevaniFour = { \time 13/4 \quarterBeams }
-SarkiDevriRevaniFourBars = \usulBars 4 3,4,4,2
+SarkiDevriRevaniFourBars = \dottedBars 4 3,4,4,2
 
 SarkiDevriRevaniPattern = \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK
@@ -496,7 +496,7 @@ SarkiDevriRevaniFourPattern = \drummode {
 %%%%%%%%%% Bektaşî Devr-i Revânı: 4+5+4
 
 BektasiDevriRevani = { \time 13/8 \set Timing.beatStructure = 2,1,1,2,2,1,2,1,1 }
-BektasiDevriRevaniBars = \usulBars 8 4,5,4
+BektasiDevriRevaniBars = \dottedBars 8 4,5,4
 
 BektasiDevriRevaniPattern = \drummode {
   kdl4^\DUUM kdh8_\TE kdh_\KE
@@ -508,7 +508,7 @@ BektasiDevriRevaniPattern = \drummode {
 
 AyinDevriRevani = { \time 14/8 \set Timing.beatStructure = 2,1,2,2,2,1,2,2 }
 AyinDevriRevaniSixteen = { \time 14/16 \set Timing.beatStructure = 3,4,3,4 }
-AyinDevriRevaniBars = \usulBars 8 3,4,3,4
+AyinDevriRevaniBars = \dottedBars 8 3,4,3,4
 
 AyinDevriRevaniPattern = \drummode {
   kdl4.^\DUUUM
@@ -527,7 +527,7 @@ AyinDevriRevaniVelvele = \drummode {
 %%%%%%%%%% Devr-i Revân: 7+7
 
 DevriRevan = { \time 14/8 \set Timing.beatStructure = 2,1,2,2,1,2,2,2 }
-DevriRevanBars = \usulBars 8 7,7
+DevriRevanBars = \dottedBars 8 7,7
 
 DevriRevanKantemir = \drummode {
   kdl8. kdl8 kdh
@@ -537,7 +537,7 @@ DevriRevanKantemir = \drummode {
 %%%%%%%%%% Raksân: 3+5+4+3
 
 Raksan = { \time 15/8 \set Timing.beatStructure = 1,1,1,2,1,2,2,2,1,2 }
-RaksanBars = \usulBars 8 3,5,4,3
+RaksanBars = \dottedBars 8 3,5,4,3
 
 RaksanPattern = \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK
@@ -549,14 +549,14 @@ RaksanPattern = \drummode {
 %%%%%%%%%% Nim Berefşân: 3+5+4+4
 
 NimBerefsan = { \time 16/8 \set Timing.beatStructure = 2,1,2,1,2,2,2,2,2 }
-NimBerefsanBars = \usulBars 8 3,5,4,4
+NimBerefsanBars = \dottedBars 8 3,5,4,4
 NimBerefsanFour = { \time 16/4 \quarterBeams }
-NimBerefsanFourBars = \usulBars 4 3,5,4,4
+NimBerefsanFourBars = \dottedBars 4 3,5,4,4
 
 %%%%%%%%%% Çifte Düyek: 4+4+4+4
 
 CifteDuyek = { \time 16/4 \quarterBeams }
-CifteDuyekBars = \usulBars 4 4,4,4,4
+CifteDuyekBars = \dottedBars 4 4,4,4,4
 
 CifteDuyekPattern = \drummode {
   kdl2^\DUM kdh1_\TEK kdh2_\TEK
@@ -584,7 +584,7 @@ CifteDuyekVelveleTimucin = \drummode {
 %%%%%%%%%% Fer: 4+4+4+4
 
 Fer = { \time 16/4 \quarterBeams }
-FerBars = \usulBars 4 4,4,4,4
+FerBars = \dottedBars 4 4,4,4,4
 
 FerPattern = \drummode {
   kdl2 kdl4 kdh
@@ -596,9 +596,9 @@ FerPattern = \drummode {
 %%%%%%%%%% Fahte: 4+6+6+4
 
 Fahte = { \time 20/4 \quarterBeams }
-FahteBars = \usulBars 4 4,6,6,4
+FahteBars = \dottedBars 4 4,6,6,4
 AgirFahte = { \time 20/2 \quarterBeams }
-AgirFahteBars = \usulBars 2 4,6,6,4
+AgirFahteBars = \dottedBars 2 4,6,6,4
 
 FahtePattern = \drummode {
   kdl2^\DUM kdl4^\DUM kdl^\DUM
@@ -628,9 +628,9 @@ FahteKantemir = \drummode {
 %%%%%%%%%% Çenber: 4+4+6+6+4
 
 Cenber = { \time 24/4 \quarterBeams }
-CenberBars = \usulBars 4 4,4,6,6,4
+CenberBars = \dottedBars 4 4,4,6,6,4
 AgirCenber = { \time 24/2 \quarterBeams }
-AgirCenberBars = \usulBars 2 4,4,6,6,4
+AgirCenberBars = \dottedBars 2 4,4,6,6,4
 
 CenberPattern = \drummode {
   kdl2^\DUM kdl4^\TE kdh_\KE
@@ -681,7 +681,7 @@ AgirCenberVelvele = \drummode {
 %%%%%%%%%% Nim Sakîl: 4+6+6+4+4
 
 NimSakil = { \time 24/4 \quarterBeams }
-NimSakilBars = \usulBars 4 4,6,6,4,4
+NimSakilBars = \dottedBars 4 4,6,6,4,4
 
 NimSakilPattern = \drummode {
   kdl2 kdl4 kdh
@@ -702,7 +702,7 @@ NimSakilKantemir = \drummode {
 %%%%%%%%%% Devr-i Revân: 5+4+4+5+4+4
 
 BesteDevriRevan = { \time 26/4 \quarterBeams }
-BesteDevriRevanBars = \usulBars 4 5,4,4,5,4,4
+BesteDevriRevanBars = \dottedBars 4 5,4,4,5,4,4
 
 BesteDevriRevanPattern = \drummode {
   kdl1 ~ kdl4
@@ -716,7 +716,7 @@ BesteDevriRevanPattern = \drummode {
 %%%%%%%%%% Evsat: 5+4+4+5+4+4
 
 Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1 }
-EvsatBars = \usulBars 8 5,4,4,5,4,4
+EvsatBars = \dottedBars 8 5,4,4,5,4,4
 
 EvsatPattern = \drummode {
   kdl8 kdh kdl kdh4
@@ -739,9 +739,9 @@ EvsatKantemir = \drummode {
 %%%%%%%%%% Devr-i Kebîr: 6+4+4+6+4+4
 
 DevriKebir = { \time 28/4 \quarterBeams }
-DevriKebirBars = \usulBars 4 6,4,4,6,4,4
+DevriKebirBars = \dottedBars 4 6,4,4,6,4,4
 DevriKebirFourteen = { \time 14/4 \quarterBeams }
-DevriKebirFourteenBars = \usulBars 4 7,7
+DevriKebirFourteenBars = \dottedBars 4 7,7
 
 DevriKebirPattern = \drummode {
   kdl2^\DUM kdl^\DUM kdh_\TEK
@@ -790,7 +790,7 @@ DevriKebirVelveleThree = \drummode {
 
 % One cycle over 14 whole notes, twice as long as in 28/4.
 DevriKebirFourteenOne = { \time 14/1 \quarterBeams }
-DevriKebirFourteenOneBars = \usulBars 1 3,2,2,3,2,2
+DevriKebirFourteenOneBars = \dottedBars 1 3,2,2,3,2,2
 
 DevriKebirKantemir = \drummode {
   kdl8 kdl kdh
@@ -831,7 +831,7 @@ DevriKebirVelveleFaisal = \drummode {
 %%%%%%%%%% Muzaaf Devr-i Kebîr: two Devr-i Kebîrs
 
 MuzaafDevriKebir = { \time 28/4 \quarterBeams }
-MuzaafDevriKebirBars = \usulBars 4 4,4,4,4,4,4,4
+MuzaafDevriKebirBars = \dottedBars 4 4,4,4,4,4,4,4
 
 MuzaafDevriKebirVelvele = {
   \DevriKebirVelvele
@@ -863,9 +863,9 @@ MuzaafDevriKebirVelveleTwo = \drummode {
 %%%%%%%%%% Remel: 4+6+4+6+4+4
 
 Remel = { \time 28/2 \quarterBeams }
-RemelBars = \usulBars 2 4,6,4,6,4,4
+RemelBars = \dottedBars 2 4,6,4,6,4,4
 RemelFour = { \time 28/4 \quarterBeams }
-RemelFourBars = \usulBars 4 4,6,4,6,4,4
+RemelFourBars = \dottedBars 4 4,6,4,6,4,4
 
 RemelPattern = \drummode {
   kdl2 kdl4 kdh
@@ -897,11 +897,11 @@ RemelKantemir = \drummode {
 %%%%%%%%%% Hafîf: 4, eight times
 
 Hafif = { \time 32/4 \quarterBeams }
-HafifBars = \usulBars 4 4,4,4,4,4,4,4,4
+HafifBars = \dottedBars 4 4,4,4,4,4,4,4,4
 HafifTwo = { \time 16/2 \quarterBeams }
-HafifTwoBars = \usulBars 2 2,2,2,2,2,2,2,2
+HafifTwoBars = \dottedBars 2 2,2,2,2,2,2,2,2
 HafifEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2 }
-HafifEightBars = \usulBars 8 16,16
+HafifEightBars = \dottedBars 8 16,16
 
 HafifPattern = \drummode {
   kdl4^\DUM kdh_\TEK kdh2_\TEK
@@ -972,11 +972,11 @@ HafifPatternThree = \drummode {
 %%%%%%%%%% Muhammes: 4, eight times
 
 Muhammes = { \time 32/4 \quarterBeams }
-MuhammesBars = \usulBars 4 4,4,4,4,4,4,4,4
+MuhammesBars = \dottedBars 4 4,4,4,4,4,4,4,4
 MuhammesSixteenFour = { \time 16/4 \quarterBeams }
-MuhammesSixteenFourBars = \usulBars 4 4,4,4,4
+MuhammesSixteenFourBars = \dottedBars 4 4,4,4,4
 MuhammesSixteenTwo = { \time 16/2 \quarterBeams }
-MuhammesSixteenTwoBars = \usulBars 2 4,4,4,4
+MuhammesSixteenTwoBars = \dottedBars 2 4,4,4,4
 
 MuhammesPattern = \drummode {
   kdl2^\DUM kdl4^\TE kdh_\KE
@@ -1025,7 +1025,7 @@ MuhammesKantemir = \drummode {
 %%%%%%%%%% Berefşân: 6+6+4+4+4+4+4
 
 Berefsan = { \time 32/4 \quarterBeams }
-BerefsanBars = \usulBars 4 6,6,4,4,4,4,4
+BerefsanBars = \dottedBars 4 6,6,4,4,4,4,4
 
 BerefsanPattern = \drummode {
   kdl1^\DUM kdh2_\TEK
@@ -1048,7 +1048,7 @@ BerefsanVelvele = \drummode {
 }
 
 BerefsanEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
-BerefsanEightBars = \usulBars 8 6,6,4,4,4,4,4
+BerefsanEightBars = \dottedBars 8 6,6,4,4,4,4,4
 
 BerefsanPatternTwo = \drummode {
   kdl2^\DUM kdh4_\TEK
@@ -1083,9 +1083,9 @@ BerefsanVelveleTimucin = \drummode {
 %%%%%%%%%% Sakîl: 4+6+4+6+6+6+4+4+4+4
 
 Sakil = { \time 48/4 \quarterBeams }
-SakilBars = \usulBars 4 4,6,4,6,6,6,4,4,4,4
+SakilBars = \dottedBars 4 4,6,4,6,6,6,4,4,4,4
 AgirSakil = { \time 48/2 \quarterBeams }
-AgirSakilBars = \usulBars 2 4,6,4,6,6,6,4,4,4,4
+AgirSakilBars = \dottedBars 2 4,6,4,6,6,6,4,4,4,4
 
 SakilPattern = \drummode {
   kdl2^\DUM kdl4^\TE kdh_\KE
@@ -1129,7 +1129,7 @@ SakilKantemir = \drummode {
 %%%%%%%%%% Hâvi: 4+4+6+6, then 4 eleven times
 
 Havi = { \time 64/4 \quarterBeams }
-HaviBars = \usulBars 4 4,4,6,6,4,4,4,4,4,4,4,4,4,4,4
+HaviBars = \dottedBars 4 4,4,6,6,4,4,4,4,4,4,4,4,4,4,4
 
 HaviPattern = \drummode {
   kdl2^\DUM kdl4^\TE kdh_\KE
@@ -1152,7 +1152,7 @@ HaviPattern = \drummode {
 %%%%%%%%%% Darb-ı Fetîh
 
 DarbiFetih = { \time 88/4 \quarterBeams }
-DarbiFetihBars = \usulBars 4 4,6,4,4,4,4,6,6,4,4,6,4,4,4,4,4,4,4,4,4
+DarbiFetihBars = \dottedBars 4 4,6,4,4,4,4,6,6,4,4,6,4,4,4,4,4,4,4,4,4
 
 %%%%%%%%%% Darbeyn: two Remels and a Muhammes
 

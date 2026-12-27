@@ -23,21 +23,14 @@ quarterBeams = {
 
 %%%%%%%%%% Barlines
 
+% The full barlines come from \time. These are the dotted ones, inside an usul.
+
 % In a long usul, every section gets a bar number, so that they are easy to count. This is how
 % long the usul has to be, 20/4. In a shorter one, only whole bars get a number.
 #(define long-usul 20/4)
 
-% Whether a barline of this type starts a new bar number: an invisible one ("") never does, and
-% a dotted one ("!") only in a long usul.
-#(define (new-number? context type)
-   (cond ((string-null? type) #f)
-         ((string=? type "!")
-          (>= (ly:context-property context 'measureLength) long-usul))
-         (else #t)))
-
-% Starts a new bar number where a bar doesn't end by itself. With measureStartNow, a number at
-% the start of a line isn't in brackets, as if inside a bar. It also shows that another staff
-% has counted this barline already.
+% Starts a new bar number inside a bar. With measureStartNow, a number at the start of a line
+% isn't in brackets. It also shows that another staff has counted this barline already.
 #(define (add-bar-number context)
    (let ((timing (ly:context-property-where-defined context 'currentBarNumber)))
      (if (not (eq? #t (ly:context-property context 'measureStartNow)))
@@ -46,64 +39,29 @@ quarterBeams = {
                                     (1+ (ly:context-property context 'currentBarNumber)))
           (ly:context-set-property! timing 'measureStartNow #t)))))
 
-% \nibar "|" puts a barline anywhere, even in the middle of a bar, and starts counting beats
-% again after it. LilyPond's own \bar only draws the line.
-%
-% The name: probably "number-increasing bar", but that's a guess, and Adam hasn't confirmed it.
-% It comes from Adam's library, and has been here since the first commit, in 2014, without an
-% explanation. There it did two things: \bar, and then a helper called \increaseBarNumber, which
-% is now part of \nibar. If you know what it stands for, please correct this.
-%
-% What it does to the bar number depends on the barline:
-%   "|", "||" and others   a new number
-%   "!" (dotted)           a new number if the usul is at least as long as long-usul, above
-%   ""  (invisible)        no new number
-% In Adam's original, all of them started a new number.
-%
-% Because the beats start again, a bar check (|) at the end of the whole cycle fails after a
-% dotted \nibar. \dottedBars, below, numbers the sections in the same way and keeps the checks.
-nibar =
-#(define-music-function (type) (string?)
-   (define (start-counting-again context)
-     (define (set name value)
-       (ly:context-set-property!
-        (ly:context-property-where-defined context name) name value))
-     (define (add-one name)
-       (set name (1+ (ly:context-property context name))))
-     (let ((position (ly:context-property context 'measurePosition)))
-       (if (< 0 (ly:moment-main-numerator position))
-           (begin
-            (add-one 'internalBarNumber)
-            (if (new-number? context type) (add-bar-number context))
-            (set 'measurePosition
-                 (ly:make-moment 0 1
-                   (ly:moment-grace-numerator position)
-                   (ly:moment-grace-denominator position)))))))
-   #{ \bar $type \applyContext #start-counting-again #})
-
-% The barlines of one cycle: \usulBars 4 6,4,4 is a dotted barline after 6 and after 4
-% more quarter notes, and a full one at the end.
-usulBars =
-#(define-music-function (unit groups) (index? number-list?)
-   (define (group beats type)
-     #{ \skip $(ly:make-duration (ly:intlog2 unit) 0 beats) \nibar $type #})
-   (make-sequential-music
-    (append (map (lambda (beats) (group beats "!")) (drop-right groups 1))
-            (list (group (last groups) "|")))))
-
-% A dotted barline that doesn't start counting beats again, unlike \nibar, so that bar checks at
-% the end of the cycle still work. An accidental lasts only as far as the next one.
+% One dotted barline. The bar goes on, so bar checks (|) at the end of the cycle still work. An
+% accidental lasts only as far as the next dotted barline.
 dottedLine = {
   \bar "!"
   \context Staff \applyContext
   #(lambda (context)
-     (if (new-number? context "!") (add-bar-number context))
+     (if (>= (ly:context-property context 'measureLength) long-usul)
+         (add-bar-number context))
      (ly:context-set-property! context 'localAlterations
                                (ly:context-property context 'keyAlterations)))
 }
 
-% The dotted barlines of one cycle, with the same numbers as \usulBars. The full barline at
-% the end comes from the time signature.
+% The dotted barlines of one cycle: \dottedBars 4 6,4,4 has one after 6 quarter notes and one
+% after 4 more. The helpers in usul-notation.ily, such as \SakilBars, are made with it.
+%
+% When a second ending replaces only the end of a cycle, put \partial before it, with its length.
+% Otherwise LilyPond takes it for the start of a new cycle.
+%
+% This replaces \nibar, from Adam's library. It drew any barline anywhere, added one to the bar
+% number and started counting beats again, so bar checks failed after it. The name was never
+% explained. It was probably short for "number-increasing bar", because it called a helper named
+% \increaseBarNumber. To convert an old score, use the usul's helper or \dottedBars for
+% \nibar "!", nothing for \nibar "|" at the end of a cycle, and \partial for a short ending.
 dottedBars =
 #(define-music-function (unit groups) (index? number-list?)
    (define (skip beats) #{ \skip $(ly:make-duration (ly:intlog2 unit) 0 beats) #})

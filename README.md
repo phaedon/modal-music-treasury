@@ -157,10 +157,13 @@ Adam Good" at the bottom left of the first page.
 
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
-In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
-and not with `\bar`. Dotted barlines, `\nibar "!"`, start a new number too if the usul is 20/4
-or longer, so that every section can be counted. New scores of long usuls use
-`\dottedBars` instead, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. Bar checks work with it.
+In an usul of 20/4 or longer, dotted barlines start a new number too, so that every section can
+be counted.
+
+**Dotted barlines** come from the usul's helper, such as `\SakilBars`, or from `\dottedBars`
+with the usul's groups, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. The full barlines come
+from the time signature. When a second ending replaces only the end of a cycle, put `\partial`
+before it, with its length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
 
 ### Adding a name
 
