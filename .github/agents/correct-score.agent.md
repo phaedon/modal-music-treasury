@@ -52,7 +52,7 @@ Build the score, turn its pages into images and look at them:
 
 - "Bar 12" is the printed bar number: the small number at the start of a line belongs to
   that line's first bar. First and second endings count as separate bars, and an upbeat
-  isn't counted. In an usul of 20/4 or longer, every dotted barline starts a new number too.
+  isn't counted. In an usul of 16/4 or longer, every dotted barline starts a new number too.
   In a shorter one it doesn't, and a number in brackets means that the line goes on with that
   bar. If the PDF has no numbers, count in
   the same way, and delete the score's `\remove "Bar_number_engraver"` line to print them.

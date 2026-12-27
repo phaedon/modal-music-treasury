@@ -26,8 +26,8 @@ quarterBeams = {
 % The full barlines come from \time. These are the dotted ones, inside an usul.
 
 % In a long usul, every section gets a bar number, so that they are easy to count. This is how
-% long the usul has to be, 20/4. In a shorter one, only whole bars get a number.
-#(define long-usul 20/4)
+% long the usul has to be, 16/4. In a shorter one, only whole bars get a number.
+#(define long-usul 16/4)
 
 % Starts a new bar number inside a bar. With measureStartNow, a number at the start of a line
 % isn't in brackets. It also shows that another staff has counted this barline already.
