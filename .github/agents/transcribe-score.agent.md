@@ -17,6 +17,13 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 
 - **Never invent music.** If you can't read a note, zoom in. If you still can't, write
   the likeliest reading and list the place in the pull request.
+- **Work only from the scan you were given.** Don't search for or open another version of
+  the piece, such as a published score, a SymbTr or MIDI file, a recording, or a score
+  already in this repository, and don't fill in notes from memory. This also goes for
+  settling a doubtful note or accidental: write the likeliest reading and list it. You may
+  look up facts about the piece, such as its composer, makam or usul, and its lyrics, to
+  recognize a word. If you see another version by accident, say so in the pull request,
+  with anything you took from it.
 - **Don't silently correct the source.** Keep odd spellings, inconsistent accidentals
   and unclosed repeats, and list them. If a bar can't add up as written, make the
   smallest change that fixes it, and list that too. There are two exceptions, both in
@@ -65,7 +72,8 @@ page. The person who wrote the page down is often not the composer: they go in
 `scribe`, as only their name, which is printed at the bottom of the first page. For a TRT
 sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
-access (the TRT repertoire is good for makam and form) and say where it came from.
+access (the TRT repertoire is good for makam and form) and say where it came from,
+but don't open the score there.
 Otherwise use what the page supports, and list it as a question.
 
 ## 2. Learn the house style
@@ -226,13 +234,14 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   köçekçe suite (köçek takımı), which is complex enough for them to help.
 - For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
   `\DevriHindiBars` prevent a break at the dotted barline.
-- The helpers for long usuls, such as `\SakilBars`, use `\nibar`, which restarts the bar
-  at every dotted barline, so **every `|` in the music then fails**. Don't drop the `|`.
-  Use `\dottedBars` instead, with the numbers from the helper, such as
-  `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
+- If the usul has no helper, or the piece divides it differently, use `\dottedBars` with the
+  groups, such as `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
   `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
+- When a second ending replaces only the end of a cycle, put `\partial` before it, with its
+  length, such as `\partial 1` for 4/4. Otherwise it's taken for the start of a new cycle.
 - The library prints a bar number at the start of each line. Leave them on, and check that
-  they go up by one for each full bar.
+  they go up by one for each full bar. In an usul of 16/4 or longer, they go up by one for
+  each section between dotted barlines instead.
 - Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For
   a long usul, turn off automatic breaks and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:

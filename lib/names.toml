@@ -1000,7 +1000,7 @@ NihalErkutun = { name = "Nihâl Erkutun", died = 1989 }
 NihatACar = { name = "Nihat Açar" }
 NihatAdlim = { name = "Nihat Adlim" }
 NihatOzdemir = { name = "Nihat Özdemir" }
-NikogosAga = { name = "Nikoğos Ağa", died = 1885 }
+NikogosAga = { name = "Nikoğos Ağa", born = 1836, died = 1885 }
 Nikolaki = { name = "Nikolâki", died = 1915 }
 NilgunAygulBingOl = { name = "Nilgün Aygül Bingöl" }
 NilKurt = { name = "Nil Kurt" }
@@ -1160,7 +1160,7 @@ SedatErgintug = { name = "Sedat Ergintuğ", died = 1981 }
 SedatOztoprak = { name = "Sedat Öztoprak", born = 1890, died = 1942 }
 SefikGurmeriC = { name = "Şefik Gürmeriç", born = 1904, died = 1967 }
 SehzadeKorkut = { name = "Şehzade Korkut", born = 1467, died = 1513 }
-SekerciCemilBey = { name = "Şekerci Cemil Bey", died = 1928 }
+SekerciCemilBey = { name = "Şekerci Cemil Bey", born = 1867, died = 1928 }
 SekipAyhanOzisik = { name = "Şekip Ayhan Özışık", died = 1981 }
 SekipMemduhBey = { name = "Şekip Memduh Bey", died = 1938 }
 SelahaddinDemirtas = { name = "Selahaddin Demirtaş" }

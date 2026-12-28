@@ -88,7 +88,8 @@ BarlinesForm = {
   \repeat unfold 4 { \CifteDuyekBars }
 
   \CifteDuyekBars \CifteDuyekBars
-  s1 \nibar "||" s1 \nibar "||" s1 \nibar "||"
+  % Three more endings, each in place of the last 4/4 of the teslim.
+  \repeat unfold 3 { \partial 1 s1 }
 
   \repeat unfold 4 { \CifteDuyekBars }
   \repeat unfold 4 { \CifteDuyekBars }

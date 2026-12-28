@@ -67,6 +67,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
+| `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the script for `names.toml`, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 
@@ -156,9 +157,13 @@ Adam Good" at the bottom left of the first page.
 
 **Bar numbers** are printed at the start of each line by the library. Every full barline
 starts a new number, and so does each first or second ending that has a barline before it.
-In a long usul, end the bar with `\nibar "|"`, or `\nibar "||"` at the end of a section,
-and not with `\bar`. Dotted barlines, `\nibar "!"`, don't count. New scores of long usuls use
-`\dottedBars` instead, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. Bar checks work with it.
+In an usul of 16/4 or longer, dotted barlines start a new number too, so that every section can
+be counted.
+
+**Dotted barlines** come from the usul's helper, such as `\SakilBars`, or from `\dottedBars`
+with the usul's groups, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. The full barlines come
+from the time signature. When a second ending replaces only the end of a cycle, put `\partial`
+before it, with its length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
 
 ### Adding a name
 
@@ -213,6 +218,10 @@ GitHub Actions runs `bazel build //...` on every pull request and every push to 
 New scores appear on the site automatically, with an image of their first line. The
 makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
+
+A score with a `collection` in its `\header` is also listed on that collection's own page,
+such as `kereakoglow.html`. To add a collection, add its name, an introduction and
+further reading to `COLLECTIONS` in `site/make_index.py`.
 
 ### The usul page
 

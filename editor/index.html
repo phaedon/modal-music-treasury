@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Score editor – Modal Music Treasury</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <h1 class="versions" hidden><label for="version">Version</label></h1>
+      <select id="version" class="versions" hidden></select>
+      <h1><label for="score">Score</label></h1>
+      <select id="score"></select>
+      <p id="status" role="status">Loading LilyPond…</p>
+      <button id="undo" disabled>Undo</button>
+    </header>
+    <main>
+      <div id="pages" tabindex="0" aria-label="Score. Arrow keys select notes and rests, and move notes."></div>
+      <aside>
+        <p class="touch"><b>Tap a note or rest</b>, then use these buttons. To add, remove or change notes and rests,
+          select the ones to replace and type the new ones.</p>
+        <p class="keys"><b>Click a note or rest</b>, then press <kbd>↑</kbd> <kbd>↓</kbd> to move a note, or
+          <kbd>←</kbd> <kbd>→</kbd> to select another. <kbd>⇧</kbd> <kbd>↑</kbd> moves it an octave.</p>
+        <p class="keys"><b>To add, remove or change notes and rests</b>, shift-click to select more of them, then press
+          <kbd>⏎</kbd> and type.</p>
+        <p id="selected"></p>
+        <p id="actions">
+          <button data-key="ArrowUp">↑ Higher</button>
+          <button data-key="ArrowDown">↓ Lower</button>
+          <button data-key="ArrowRight" data-shift>Select next too</button>
+          <button data-key="Enter">Replace…</button>
+        </p>
+        <fieldset id="accidentals" disabled>
+          <legend>Accidental, in commas <span class="keys">(<kbd>−</kbd> lower, <kbd>+</kbd> higher)</span></legend>
+        </fieldset>
+        <h2>Changes</h2>
+        <p id="unchanged">None yet.</p>
+        <div id="diff"></div>
+        <button id="propose" hidden>Create pull request…</button>
+        <details id="problem" hidden><summary>LilyPond reported a problem</summary><pre></pre></details>
+        <footer>
+          Drawn by <a href="https://lilypond.org">LilyPond</a>, which is free software under the
+          <a href="vendor/LICENSE">GNU GPL 3</a>.
+          <a href="https://github.com/phaedon/lilypond-wasm">Source of this version</a> ·
+          <a href="vendor/licenses/THIRD-PARTY-NOTICES.txt">Other licenses</a>
+        </footer>
+      </aside>
+    </main>
+    <form id="replace" hidden>
+      <label for="typed">Replace with</label>
+      <textarea id="typed" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <p id="check" role="status"></p>
+      <div><button type="button" id="cancel">Cancel</button> <button id="apply">Replace</button></div>
+    </form>
+    <dialog id="proposal" aria-labelledby="proposal-heading">
+      <h2 id="proposal-heading">Create a pull request</h2>
+      <form id="proposal-form">
+        <label>Title <input id="pr-title" required maxlength="200" /></label>
+        <label>What was wrong? (optional)
+          <textarea id="pr-note" rows="3" maxlength="2000" placeholder="The third note should be B koma flat."></textarea></label>
+        <p>The changed lines are added below your note.</p>
+      </form>
+      <p id="signed-in" hidden>Signed in as <b id="reader"></b>. <button type="button" id="sign-out">Sign out</button></p>
+      <p id="sign-in-note" hidden>Sign in with GitHub first. It only tells us who you are, so that the
+        correction has your name on it. Your GitHub name will be public there.</p>
+      <p id="proposal-status" role="status"></p>
+      <div class="buttons">
+        <button type="button" id="proposal-close">Close</button>
+        <button type="button" id="sign-in" hidden>Sign in with GitHub</button>
+        <button id="send" form="proposal-form">Create pull request</button>
+      </div>
+    </dialog>
+  </body>
+</html>

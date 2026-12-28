@@ -52,8 +52,9 @@ Build the score, turn its pages into images and look at them:
 
 - "Bar 12" is the printed bar number: the small number at the start of a line belongs to
   that line's first bar. First and second endings count as separate bars, and an upbeat
-  isn't counted. In a long usul, dotted barlines don't start a new bar, and a number in
-  brackets means that the line goes on with that bar. If the PDF has no numbers, count in
+  isn't counted. In an usul of 16/4 or longer, every dotted barline starts a new number too.
+  In a shorter one it doesn't, and a number in brackets means that the line goes on with that
+  bar. If the PDF has no numbers, count in
   the same way, and delete the score's `\remove "Bar_number_engraver"` line to print them.
 - "Line 2, bar 3" is counted on the page of the PDF, not in the LilyPond file.
 - Older comments may count differently. Check that the notes at that place fit what is said

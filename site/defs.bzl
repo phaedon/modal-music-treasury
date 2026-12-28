@@ -8,6 +8,7 @@ FirstLineInfo = provider(
     fields = {
         "images": "A depset of .preview.svg files.",
         "lilypond": "LilyPond, as a list of FilesToRunProviders.",
+        "lilypond_files": "A depset of the files that come with LilyPond.",
         "library": "A depset of the files that scores include.",
     },
 )
@@ -18,6 +19,7 @@ def _merge(targets):
         images = depset(transitive = [info.images for info in infos]),
         # They're all the same one.
         lilypond = [info.lilypond[0] for info in infos if info.lilypond][:1],
+        lilypond_files = depset(transitive = [info.lilypond_files for info in infos]),
         library = depset(transitive = [info.library for info in infos]),
     )
 
@@ -28,10 +30,16 @@ def _first_line_aspect_impl(target, ctx):
 
     library = depset(transitive = [dep[LilyPondProvider].includes for dep in attr.deps])
     lilypond = attr._lilypond[DefaultInfo].files_to_run
+    lilypond_files = attr._lilypond[DefaultInfo].default_runfiles.files
 
     # One image per score is enough.
     if target.label.name.endswith("_a4"):
-        return FirstLineInfo(images = depset(), lilypond = [lilypond], library = library)
+        return FirstLineInfo(
+            images = depset(),
+            lilypond = [lilypond],
+            lilypond_files = lilypond_files,
+            library = library,
+        )
 
     images = []
     for src in ctx.rule.files.srcs:
@@ -62,7 +70,12 @@ def _first_line_aspect_impl(target, ctx):
             progress_message = "Rendering first line %{output}",
         )
         images.append(image)
-    return FirstLineInfo(images = depset(images), lilypond = [lilypond], library = library)
+    return FirstLineInfo(
+        images = depset(images),
+        lilypond = [lilypond],
+        lilypond_files = lilypond_files,
+        library = library,
+    )
 
 _first_line_aspect = aspect(
     doc = "Engraves the first line of each score as an image.",
@@ -191,25 +204,65 @@ def _usul_images(ctx, info):
     )
     return images
 
+def _editor(ctx, info):
+    """Makes the score editor. Returns its folder."""
+    files = {}
+    for file in ctx.files._editor_page:
+        files[file.basename] = file
+    for file in ctx.files._engine:
+        # Its path from the top of its own repository.
+        files["vendor/" + file.short_path.split("/", 2)[2]] = file
+    for file in ctx.files._engine_files:
+        files["vendor/dist/" + file.basename] = file
+    for file in ctx.files.scores + info.library.to_list():
+        if file.is_source and file.extension in ["ly", "ily"] and not file.owner.repo_name:
+            files[file.short_path] = file
+
+    out = ctx.actions.declare_directory(ctx.label.name + "_editor")
+    args = ctx.actions.args()
+    args.add(ctx.file._editor_script)
+    args.add_all([out], expand_directories = False)
+    args.add_all(["%s=%s" % (path, file.path) for path, file in files.items()])
+    ctx.actions.run_shell(
+        outputs = [out],
+        inputs = files.values() + [ctx.file._editor_script, ctx.file._editor_scores],
+        command = 'exec python3 "$@"',
+        arguments = [args],
+        use_default_shell_env = True,
+        mnemonic = "ScoreEditor",
+        progress_message = "Assembling the score editor",
+    )
+    return out
+
+# Century Schoolbook, as in the scores. They use LilyPond's C059, whose license doesn't
+# allow for websites. This is the same design, and comes with LilyPond too.
+_FONTS = ["texgyreschola-regular.otf", "texgyreschola-italic.otf"]
+
 def _score_site_impl(ctx):
     info = _merge(ctx.attr.scores)
     usul_images = _usul_images(ctx, info)
+    editor = _editor(ctx, info)
+    fonts = [file for file in info.lilypond_files.to_list() if file.basename in _FONTS]
+    if len(fonts) != len(_FONTS):
+        fail("LilyPond should come with %s, but has %s" % (_FONTS, fonts))
     page_files = [ctx.file._script, ctx.file._names, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
     out = ctx.actions.declare_directory(ctx.label.name)
     args = ctx.actions.args()
+    args.add_all([editor], expand_directories = False)
     args.add(ctx.file._script)
     args.add_all([out], expand_directories = False)
     args.add_all([ctx.file._names, ctx.file._texts, ctx.file._notation])
     args.add_all([usul_images], expand_directories = False)
     args.add_all(ctx.files.scores)
     args.add_all(info.images)
+    args.add_all(fonts)
     ctx.actions.run_shell(
         outputs = [out],
         inputs = depset(
-            ctx.files.scores + page_files,
+            ctx.files.scores + page_files + fonts + [editor],
             transitive = [info.images],
         ),
-        command = 'exec python3 "$@"',
+        command = 'editor=$1; shift; python3 "$@" && cp -RL "$editor" "$2/editor"',
         arguments = [args],
         use_default_shell_env = True,
         mnemonic = "ScoreSite",
@@ -245,6 +298,24 @@ score_site = rule(
         "_usuls": attr.label(
             default = "//site:usuls.py",
             allow_single_file = True,
+        ),
+        "_editor_page": attr.label(default = "//editor:page"),
+        "_editor_script": attr.label(
+            default = "//editor:make_site.py",
+            allow_single_file = True,
+        ),
+        "_editor_scores": attr.label(
+            doc = "What make_site.py imports.",
+            default = "//editor:scores.py",
+            allow_single_file = True,
+        ),
+        "_engine": attr.label(default = "@lilypond_wasm//:files"),
+        "_engine_files": attr.label_list(
+            default = [
+                "@lilypond_wasm_loader//file",
+                "@lilypond_wasm_program//file",
+                "@lilypond_wasm_data//file",
+            ],
         ),
         "_page_files": attr.label_list(
             doc = "Files that make_index.py expects next to it.",
