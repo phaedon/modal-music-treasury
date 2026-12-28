@@ -74,7 +74,7 @@ hanefour = \relative c'' {
   e8.~ e8~ e~ e8. |
   d16[(\f e fb g a)] bfc[( c d c bfc)] |
   a8-.[ f'16( e d)] c[ d e8 a,16] |
-  a16[( b c d e] fb[ g a8)] a,16-.( |
+  a16[( bfc c d e] fb[ g a8)] a,16-.( |
   d8)[ efb16( d c)] bfc[ c d8 a16] |
   d16[( fb efb d c)] bfc[ c d8 a16] |
   bfc8.~ bfc8 c8~ c8.-\MySegno #'(-0.0 . -0.0) |
