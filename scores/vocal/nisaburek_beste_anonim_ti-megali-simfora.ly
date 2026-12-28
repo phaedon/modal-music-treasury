@@ -227,32 +227,32 @@ MelodyForm = {
 }
 
 TerennumLyrics = \lyricmode {
-  vay vey __ lu __ vay vey lu vey lu __ vay __ vey __
-  lu vay __ vay vay __ vey __ lu __ vay vey lu vey lu __ vay __ vey __ lu
+  βαϊ βεϊ __ λου __ βαϊ βεϊ λου βεϊ λου __ βαϊ __ βεϊ __
+  λου βαϊ __ βαϊ βαϊ __ βεϊ __ λου __ βαϊ βεϊ λου βεϊ λου __ βαϊ __ βεϊ __ λου
 }
 
 LyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % stichosOne
-    Ti __ me -- ga -- li __ sim -- fo -- ra, __ ti __ i -- me -- ra, __ ti i -- di -- sis,
-    ti __ me -- ga -- li __ sim -- fo -- ra, __ ti __ i -- me -- ra, __ ti i -- di -- sis
-    pre -- pi pya __ na __ me __ thri -- ni __ ke __ a -- na -- to -- li __ ke di -- sis.
+    Τί __ με -- γά -- λη __ συμ -- φο -- ρά, __ τί __ η -- μέ -- ρα, __ τί ει -- δή -- σεις,
+    τί __ με -- γά -- λη __ συμ -- φο -- ρά, __ τί __ η -- μέ -- ρα, __ τί ει -- δή -- σεις
+    πρέ -- πει πια __ να __ με __ θρη -- νή __ και __ α -- να -- το -- λή __ και δύ -- σις.
     \TerennumLyrics
     % stichosTwo
-    U -- te el -- pi -- za po -- te, __ u -- t'el -- pi -- zo __ na~a -- na -- sa -- no,
-    u -- te el -- pi -- za po -- te, __ u -- t'el -- pi -- zo __ na~a -- na -- sa -- no,
-    in' __ to i -- dyo __ na __ tha -- ro __ pos __ a -- ra -- pin __ tha __ lef -- ka -- no.
+    Ού -- τε έλ -- πι -- ζα πο -- τέ, __ ού -- "τ' ελ" -- πί -- ζω __ να~α -- να -- σά -- νω,
+    ού -- τε έλ -- πι -- ζα πο -- τέ, __ ού -- "τ' ελ" -- πί -- ζω __ να~α -- να -- σά -- νω,
+    είν' __ το ί -- διο __ να __ θαρ -- ρώ __ πως __ α -- ρά -- πην __ θα __ λευ -- κά -- νω.
     \TerennumLyrics
     % stichosThree
-    Den __ te -- lyo -- ni __ mya __ pli -- yi __ ke __ tin di -- a -- de -- hon -- t'al -- les,
-    den __ te -- lyo -- ni __ mya __ pli -- yi __ ke __ tin di -- a -- de -- hon -- t'al -- les,
-    ke __ san paf -- sun __ i __ mi -- kres, __ ar -- hi -- nun __ i __ pyo __ me -- ga -- les,
-    ke __ san paf -- sun __ i __ mi -- kres, __ ar -- hi -- nun __ i __ pyo __ me -- ga -- les.
+    Δεν __ τε -- λιό -- νει __ μια __ πλη -- γή __ και __ την δι -- α -- δέ -- χον -- "τ' άλ" -- λαις,
+    δεν __ τε -- λιό -- νει __ μια __ πλη -- γή __ και __ την δι -- α -- δέ -- χον -- "τ' άλ" -- λαις,
+    και __ σαν παύ -- σουν __ η __ μι -- κραίς, __ αρ -- χι -- νούν __ η __ πιο __ με -- γάλ -- λαις,
+    και __ σαν παύ -- σουν __ η __ μι -- κραίς, __ αρ -- χι -- νούν __ η __ πιο __ με -- γάλ -- λαις.
     \TerennumLyrics
     % stichosFour
-    Den __ i -- kse -- vro __ ti di -- li, __ is __ to hi -- ron __ na __ pro -- ve -- no,
-    den __ i -- kse -- vro __ ti di -- li, __ is __ to hi -- ron __ na __ pro -- ve -- no,
-    i -- ne kyal -- li __ dis -- ti -- his, __ ma __ e -- go __ tus __ i -- per -- ve -- no.
+    Δεν __ η -- ξεύ -- ρω __ τί δη -- λοί, __ εις __ το χεί -- ρον __ να __ προ -- βαί -- νω,
+    δεν __ η -- ξεύ -- ρω __ τί δη -- λοί, __ εις __ το χεί -- ρον __ να __ προ -- βαί -- νω,
+    εί -- ναι κι~άλ -- λοι __ δυ -- στυ -- χείς, __ μα __ ε -- γώ __ τους __ υ -- περ -- βαί -- νω.
     \TerennumLyrics
   }
 }
@@ -260,17 +260,6 @@ LyricsOne = {
 LyricsPrint = \markuplist {
   \vspace #1
   \fill-line {
-    \column {
-      "Ti megali simfora, ti imera, ti idisis"
-      "Prepi pya na me thrini ke anatoli ke disis"
-      "Ute elpiza pote, ut'elpizo na anasano"
-      "İn' to idyo na tharo pos arapin tha lefkano"
-      \vspace #0.5
-      "Den telyoni mya pliyi ke tin diadehont'alles"
-      "Ke san pafsun i mikres, arhinun i pyo megales"
-      "Den iksevro ti dili, is to hiron na proveno"
-      "İne kyalli distihis, ma ego tus iperveno"
-    }
     \column {
       "Τί μεγάλη συμφορά, τί ημέρα, τί ειδήσεις"
       "Πρέπει πια να με θρηνή και ανατολή και δύσις"
