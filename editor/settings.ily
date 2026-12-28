@@ -1,8 +1,8 @@
-%% Read before the score, only in the editor. It links every note on the page to its place in
-%% the source.
+%% Read before the score, only in the editor. It links every note and rest on the page to its
+%% place in the source.
 %%
-%% LilyPond's fast SVG output has no links. So each note head gets a color of its own, too
-%% close to black to see, and the log says which note has which color. Accidentals get the
+%% LilyPond's fast SVG output has no links. So each note head and rest gets a color of its
+%% own, too close to black to see, and the log says which one has which color. Accidentals get the
 %% color of their note, plus one in blue.
 
 \version "2.26.0"
@@ -25,13 +25,13 @@
            (/ (logand (ash index -5) 31) 255.0)
            (/ (+ 16 extra (* 2 (logand (ash index -10) 7))) 255.0))))
 
-#(define (editor-note-head-color grob)
+#(define ((editor-place-color kind) grob)
    (let* ((event (event-cause grob))
           (origin (and event (ly:event-property event 'origin)))
           (place (and (ly:input-location? origin) (ly:input-file-line-char-column origin))))
      (if place
          (let ((color (editor-event-color event 0)))
-           (editor-log "note" (hashq-ref editor-note-colors event)
+           (editor-log kind (hashq-ref editor-note-colors event)
              (second place) (third place)
              (exact->inexact (ly:moment-main (grob::when grob)))
              (* (ly:output-def-lookup (ly:grob-layout grob) 'output-scale)
@@ -62,7 +62,9 @@
 \layout {
   \context {
     \Score
-    \override NoteHead.color = #editor-note-head-color
+    \override NoteHead.color = #(editor-place-color "note")
+    \override Rest.color = #(editor-place-color "rest")
+    \override MultiMeasureRest.color = #(editor-place-color "rest")
     \override Accidental.color = #editor-accidental-color
     \override KeySignature.color = #editor-key-color
   }

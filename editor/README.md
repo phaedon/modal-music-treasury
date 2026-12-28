@@ -1,8 +1,8 @@
 # Score editor prototype
 
 Click a note in the browser, move it with the arrow keys, and choose its accidental. To add,
-remove or change notes, shift-click to select some, press Enter and type. The note moves at
-once, and LilyPond, which also runs in the browser, redraws the page.
+remove or change notes and rests, shift-click to select some, press Enter and type. The note
+moves at once, and LilyPond, which also runs in the browser, redraws the page.
 
 ## On the website
 
@@ -28,7 +28,7 @@ your correction to it as a commit.
 
 ## Files
 
-`source.mjs` changes the source, `settings.ily` links notes on the page to it, and `app.mjs`
+`source.mjs` changes the source, `settings.ily` links notes and rests on the page to it, and `app.mjs`
 is the page. `serve.py` serves it here, and `make_site.py` writes it for the website. LilyPond comes from [our fork](https://github.com/phaedon/lilypond-wasm) of
 [goodgriefgnome/lilypond-wasm](https://github.com/goodgriefgnome/lilypond-wasm).
 

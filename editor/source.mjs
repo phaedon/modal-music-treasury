@@ -48,10 +48,19 @@ function relativeBlocks(code) {
 
 const countMarks = (marks) => (marks[0] === ',' ? -marks.length : marks.length)
 
+/** Whether there is a rest at `offset`, and not a note. */
+export const isRest = (text, offset) => /^[rR](?![a-zA-Z])/.test(text.slice(offset, offset + 2))
+
+/** The \relative block around `offset`, if it has no chords. */
+function plainBlock(code, blocks, offset) {
+  const block = blocks.findLast((b) => b.start <= offset && offset < b.end)
+  return block && !/<(?!<)[^<>]*[a-g][^<>]*>(?!>)/.test(code.slice(block.start, block.end)) ? block : undefined
+}
+
 /**
- * The notes at the given offsets, which LilyPond reports, in source order. `step` is the note's
- * height in staff steps, and `before` is the one that its octave is relative to. Notes that
- * this prototype can't change, such as those in chords, have no `step`.
+ * The notes at the given offsets, which LilyPond reports, in source order, without the
+ * rests. `step` is the note's height in staff steps, and `before` is the one that its octave is
+ * relative to. Notes that this prototype can't change, such as those in chords, have no `step`.
  */
 export function readNotes(text, offsets) {
   const code = blank(text)
@@ -62,8 +71,8 @@ export function readNotes(text, offsets) {
     const match = NOTE.exec(code)
     if (!match) continue
     const note = { offset, name: match[1], marks: match[2], length: match[0].length }
-    const block = blocks.findLast((b) => b.start <= offset && offset < b.end)
-    if (block && !/<(?!<)[^<>]*[a-g][^<>]*>(?!>)/.test(code.slice(block.start, block.end))) {
+    const block = plainBlock(code, blocks, offset)
+    if (block) {
       const previous = notes.findLast((n) => n.block === block)
       note.block = block
       note.before = previous ? previous.step : block.from
@@ -148,9 +157,10 @@ function lengthOf(duration) {
   return length
 }
 
-/** The notes and rests of a \relative block, each with the duration that it has or takes over. */
+/** The notes and rests of a \relative block, each with the duration that it has or takes over. `notes` are
+ * the notes of the block. */
 function blockItems(code, block, notes) {
-  const items = notes.filter((note) => note.block === block).map((note) => note.offset)
+  const items = notes.map((note) => note.offset)
   for (const rest of code.slice(block.start, block.end).matchAll(/(?<![\\a-zA-Z#'-])[rsR](?![a-zA-Z])/g))
     items.push(block.start + rest.index)
   let current
@@ -199,22 +209,24 @@ function readTyped(typed) {
 }
 
 /**
- * The part of the source from the note at `first` to the one at `last`, ready to be replaced.
+ * The part of the source from the note or rest at `first` to the one at `last`, ready to be
+ * replaced. `near` is the pitch that the first note typed is close to, and `before` is the one
+ * that its octave is relative to.
  * `typed` is how to show it: the first note is as close as possible to the pitch it has now, so
  * it needs no octave marks, and always has its length. Returns a `problem` if it can't be done.
  */
 export function readPassage(text, offsets, first, last) {
   const code = blank(text)
-  const notes = readNotes(text, offsets)
-  const from = notes.find((note) => note.offset === first)
-  const to = notes.find((note) => note.offset === last)
-  if (from?.step === undefined || to?.step === undefined)
+  const blocks = relativeBlocks(code)
+  const block = plainBlock(code, blocks, first)
+  const lastBlock = plainBlock(code, blocks, last)
+  if (!block || !lastBlock)
     return { problem: 'This prototype can’t replace notes in a passage with chords.' }
-  if (from.block !== to.block) return { problem: 'Select notes from one section only.' }
-  const { block } = from
-  if (offsets.some((o) => o >= block.start && o < block.end && !/[a-g]/.test(code[o])))
+  if (block !== lastBlock) return { problem: 'Select notes from one section only.' }
+  if (offsets.some((o) => o >= block.start && o < block.end && !/[a-grR]/.test(code[o])))
     return { problem: 'This prototype can’t replace notes in a passage with lengths on their own.' }
 
+  const notes = readNotes(text, offsets).filter((note) => note.block?.start === block.start)
   const items = blockItems(code, block, notes)
   const start = items.find((item) => item.offset === first)
   const { end: noteEnd } = items.find((item) => item.offset === last)
@@ -224,22 +236,27 @@ export function readPassage(text, offsets, first, last) {
     return { problem: 'There is more than notes in this selection, such as a tuplet or text. Select fewer notes.' }
   if (/\\(grace|slashedGrace|acciaccatura|appoggiatura)\s*$/.test(code.slice(0, first)))
     return { problem: 'This prototype can’t replace a grace note.' }
-  if (!start.duration) return { problem: 'The first note takes its length from another section.' }
+  if (!start.duration) return { problem: 'The first note or rest takes its length from another section.' }
 
   const inside = items.filter((item) => item.offset >= first && item.offset < end)
-  const name = from.name + code.slice(first + from.length, start.end - (start.own?.length ?? 0))
+  const firstNote = notes.find((note) => note.offset >= first && note.offset < end)
+  const before = notes.findLast((note) => note.offset < first)?.step ?? block.from
+  // Without the octave marks of the first note, and with the length of the first note or rest.
+  const marks = firstNote ? firstNote.offset + firstNote.name.length : end
+  const shown = (a, b) => text.slice(a, Math.min(b, marks)) + text.slice(Math.max(a, marks + (firstNote?.marks.length ?? 0)), b)
   return {
     first,
     end,
-    from,
+    before,
+    near: firstNote?.step ?? before,
     inherited: start.inherited,
     duration: start.duration,
     length: inside.map((item) => lengthOf(item.duration)).reduce(add),
-    count: inside.filter((item) => notes.some((n) => n.offset === item.offset)).length,
+    count: notes.filter((note) => note.offset >= first && note.offset < end).length,
     lastDuration: inside.at(-1).duration,
-    nextNote: notes.find((note) => note.offset >= end && note.block === block),
+    nextNote: notes.find((note) => note.offset >= end),
     nextItem: items.find((item) => item.offset >= end),
-    typed: name + start.duration + text.slice(start.end, end),
+    typed: shown(first, start.end) + (start.own ? '' : start.duration) + shown(start.end, end),
   }
 }
 
@@ -254,7 +271,7 @@ export function replacePassage(text, passage, typed) {
   if (problem) return { problem }
 
   const edits = [] // in `typed`
-  let step = passage.from.before
+  let step = passage.before
   let duration = passage.duration
   let length = [0, 1]
   let firstNote = true
@@ -264,7 +281,7 @@ export function replacePassage(text, passage, typed) {
     let { marks } = item
     if (!item.rest) {
       const letter = LETTERS.indexOf(item.name[0])
-      const pitch = nearest(firstNote ? passage.from.step : step, letter) + 7 * countMarks(marks)
+      const pitch = nearest(firstNote ? passage.near : step, letter) + 7 * countMarks(marks)
       if (firstNote) marks = octaveMarks((pitch - nearest(step, letter)) / 7)
       firstNote = false
       step = pitch
@@ -279,7 +296,7 @@ export function replacePassage(text, passage, typed) {
   const added = []
   for (const edit of edits) {
     inserted += typed.slice(at, edit.at)
-    if (!edit.rest) added.push(passage.first + inserted.length)
+    if (!/^s/.test(edit.name)) added.push(passage.first + inserted.length) // spaces aren’t on the page
     inserted += edit.text
     at = edit.at + edit.length
   }
@@ -313,7 +330,7 @@ export function replacePassage(text, passage, typed) {
     text: result,
     added,
     difference: add(length, [-passage.length[0], passage.length[1]]),
-    countChange: added.length - passage.count,
+    countChange: items.filter((item) => !item.rest).length - passage.count,
     moved: (o) =>
       o >= passage.first && o < passage.end
         ? undefined
