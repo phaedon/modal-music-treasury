@@ -55,16 +55,16 @@ haneThree = \relative c'' {
   d16 e d cb d8 e d4. r8 fb16 g fb e fb8 g fb4 e8 fb
   g4 a a8 g16 a g8 fb16 g fb e fb8 d4 e16 fb e8 fb16 g fb g
   fb a g4 a8 g a g a fb4 a8 bfc g4 g8 a g16 fb e8 fb g a2 |
-  fb16 g fb8 g16 a g8 a4. bfc8 c4 d c d8 c
+  fb16 g fb8 g16 a g8 a4. bfc8 c4 d c d8 c bfc4 c8 bfc
 }
 
 haneThreeEndOne = \relative c''' {
-  bfc4 c8 bfc a4 bfc8 a g a bfc4 bfc8. a16 bfc8 c
+  a4 bfc8 a g a bfc4 bfc8. a16 bfc8 c
   bfc c bfc a a bfc a g g a g fb fb4 a8. bfc16 a8 g16 a g8 fb16 g fb e fb8 d4 |
 }
 
 haneThreeEndTwo = \relative c''' {
-  bfc4 c8 bfc a4 bfk8 a g4 afk8 g f4. afk8
+  a4 bfk8 a g4 afk8 g f4. afk8
   g4. afk8 f4. g8 e4. r8 dfb8. c16 bfc8 c bfc dfb c4~ c c8 c |
 }
 
@@ -118,9 +118,10 @@ BarlinesForm = {
   \CycleBars \forgetAccidentals s1
   % II. Hâne, Mülâzime
   \repeat unfold 4 \CycleBars \forgetAccidentals s1 \dottedLine s1
-  % III. Hâne. The second ending starts inside the usul's second group.
+  % III. Hâne. The second ending starts at the usul's third group. The source starts both
+  % endings three notes earlier, but those are the same in both.
   \repeat unfold 2 \CycleBars \forgetAccidentals
-  s2 \dottedLine s1 \dottedLine s1. \dottedLine s1 \dottedLine s1
+  s1 \dottedLine s1. \dottedLine s1 \dottedLine s1
   % Mülâzime
   \repeat unfold 2 \CycleBars \forgetAccidentals s1 \dottedLine s1
   % IV. Hâne, Mülâzime
@@ -135,7 +136,7 @@ TheBreaks = {
   \repeat unfold 3 \CycleLines
   s2*7 \break s2*9 \break
   \repeat unfold 4 \CycleLines s1*2 \break
-  \repeat unfold 2 \CycleLines s1*5 \break
+  \repeat unfold 2 \CycleLines s2*9 \break
   \repeat unfold 2 \CycleLines s1*2 \break
   \repeat unfold 6 \CycleLines
 }
