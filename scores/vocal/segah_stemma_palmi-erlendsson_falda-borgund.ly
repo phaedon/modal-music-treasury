@@ -8,16 +8,18 @@
 % D = A sharp bakiye, E flat = B koma flat, F with a reversed flat = C,
 % G with a reversed flat = D, A flat = E koma flat.
 %
-% The source has no time signature. Its bars have 12, 12, 12 and 15 eighths, so the
-% time signatures here are only for the bar checks, and don't print.
+% The source has no time signature; the 6/4 is editorial. The last bar is three eighths
+% longer, for the held final note. Its time signature is only for the bar check, and
+% doesn't print.
 
 faldaBorgund = \relative c'' {
   % Source page 1
-  \time 12/8
+  \time 6/4
   \tempo 4 = 77
   d4 d8 d4 d8 d4 c8 bfc4. |
   ab8[( bfc) c] c8[( bfc) bfc16( ab)] ab4( bfc8) bfc4( c8) |
   d8.[ d16( efc8)] d4 d8 d4 c8 bfc4. \breathe |
+  \once \omit Staff.TimeSignature
   \time 15/8
   ab8[( bfc) c] c8[( bfc) bfc16( ab)] bfc8[( c) ab16( bfc~] bfc2.) |
   \bar "|."
@@ -31,7 +33,6 @@ TheBreaks = {
 }
 
 MelodyForm = {
-  \omit Staff.TimeSignature
   \key bfc \segah
   \faldaBorgund
 }
