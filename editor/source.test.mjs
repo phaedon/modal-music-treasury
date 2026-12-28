@@ -6,6 +6,7 @@ import {
   changedLines,
   describeChanges,
   hasLyrics,
+  isRest,
   moveNote,
   onlyNotesDiffer,
   readNotes,
@@ -84,6 +85,33 @@ test('lengths and octaves carry over', () => {
   assert.equal(replace(text, 0, 0, 'g').text, text)
   assert.equal(replace(text, 0, 0, 'r').text, "\\relative c' { r8 a' r c,4 d }")
   assert.equal(replace(text, 2, 3, 'c2').text, "\\relative c' { g'8 a r c,2 }")
+})
+
+test('replaces rests, and passages that start or end with one', () => {
+  const text = "\\relative c' { g'8 r a, r4 r c'8 }"
+  const places = [...text.matchAll(/(?<= )(?:[a-g]|r(?!e))/g)].map((m) => m.index).filter((i) => i > text.indexOf('{'))
+  assert.deepEqual(places.map((place) => isRest(text, place)), [false, true, false, true, true, false])
+  const change = (first, last, typed) => {
+    const passage = readPassage(text, places, places[first], places[last])
+    return passage.problem ? passage : { shown: passage.typed, ...replacePassage(text, passage, typed ?? passage.typed) }
+  }
+  // What the box shows at first changes nothing, but it writes the first length out.
+  assert.equal(change(1, 1).shown, 'r8')
+  assert.equal(change(1, 2).shown, 'r8 a')
+  assert.equal(change(1, 2).text, text.replace('r a', 'r8 a'))
+  assert.equal(change(3, 5).shown, 'r4 r c8')
+  assert.equal(change(3, 5).text, text)
+  assert.equal(change(4, 4).shown, 'r4')
+  assert.equal(change(4, 4).text, text.replace('r c', 'r4 c'))
+
+  assert.equal(change(1, 1, 'f').text, "\\relative c' { g'8 f a, r4 r c'8 }")
+  assert.equal(change(1, 1, 'r16 g').text, "\\relative c' { g'8 r16 g a,8 r4 r c'8 }")
+  assert.equal(change(0, 1, 'g4').text, "\\relative c' { g'4 a,8 r4 r c'8 }")
+  assert.equal(change(3, 4, 'r2').text, "\\relative c' { g'8 r a, r2 c'8 }")
+  const rests = change(1, 2, 'r8 r')
+  assert.equal(rests.text, "\\relative c' { g'8 r8 r r4 r c8 }")
+  assert.equal(rests.countChange, -1)
+  assert.equal(rests.added.length, 2)
 })
 
 test('measures the difference', () => {

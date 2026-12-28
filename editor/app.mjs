@@ -3,6 +3,7 @@ import {
   changedLines,
   describeChanges,
   hasLyrics,
+  isRest,
   moveNote,
   readNotes,
   readPassage,
@@ -23,11 +24,11 @@ let current // the path of the score on the page
 let openings = 0 // how many times a score has been opened
 let original
 let files
-// `places` are the offsets of the notes on the page. The selection goes from `anchor` to
+// `places` are the offsets of the notes and rests on the page. The selection goes from `anchor` to
 // `selected`, in either direction.
 let state
 let undos = []
-let heads = [] // the note heads on the page: { place, elements, accidentals, space, when }
+let heads = [] // the note heads and rests on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
 let engraving = false
 let engraved // the text of the page that LilyPond drew last
@@ -67,16 +68,17 @@ function readLog(logs, text) {
     const [tag, kind, ...rest] = log.trim().split(' ')
     if (tag !== '@editor') continue
     if (kind === 'key') signatures.push({ when: Number(rest[0]), names: rest.slice(1) })
-    if (kind === 'note' && rest[5].endsWith('/score.ly')) {
+    if ((kind === 'note' || kind === 'rest') && rest[5].endsWith('/score.ly')) {
       const [index, line, column, when, space] = rest.map(Number)
       const place = lines[line - 1] + column
+      if (kind === 'rest' && !isRest(text, place)) continue // such as d4\rest
       notes.set(index, { place, when, space: space * POINTS_PER_MM, elements: [], accidentals: [] })
     }
   }
   return { notes, signatures: signatures.sort((a, b) => a.when - b.when) }
 }
 
-/** Put the pages on screen, and find the note heads by their colors. See settings.ily. */
+/** Put the pages on screen, and find the note heads and rests by their colors. See settings.ily. */
 function showPages(output, notes) {
   const names = Object.keys(output)
     .filter((name) => name.endsWith('.svg'))
@@ -154,6 +156,8 @@ const selectedNote = () =>
     ? readNotes(state.text, state.places).find((note) => note.offset === state.selected)
     : undefined
 
+const counted = (count, name) => (count ? `${count} ${name}${count === 1 ? '' : 's'}` : '')
+
 function showSelection() {
   const [first, last] = range()
   for (const head of heads)
@@ -163,14 +167,18 @@ function showSelection() {
   showAccidentals(note)
   for (const button of document.querySelectorAll('[data-key]'))
     button.disabled = state.selected === undefined || (/Up|Down/.test(button.dataset.key) && !note)
-  const count = state.places.filter((place) => place >= first && place <= last).length
+  const chosen = state.places.filter((place) => place >= first && place <= last)
+  const rests = chosen.filter((place) => isRest(state.text, place)).length
+  const line = `line ${state.text.slice(0, state.selected).split('\n').length}`
   $('selected').textContent = !note
-    ? count > 1
-      ? `Selected: ${count} notes`
-      : ''
+    ? chosen.length > 1
+      ? `Selected: ${[counted(chosen.length - rests, 'note'), counted(rests, 'rest')].filter(Boolean).join(' and ')}`
+      : rests
+        ? `Selected: rest, ${line}`
+        : ''
     : note.step === undefined
       ? `Selected: ${note.name}. This prototype can’t move it.`
-      : `Selected: ${note.name}, line ${state.text.slice(0, note.offset).split('\n').length}`
+      : `Selected: ${note.name}, ${line}`
 }
 
 /** The buttons show the selected note's accidental. The highest is at the top, as on a staff. */
@@ -302,7 +310,7 @@ function closeReplace() {
   $('pages').focus({ preventScroll: true })
 }
 
-/** Below the selected note, or above it if there is no room. */
+/** Below the selected note or rest, or above it if there is no room. */
 function placeReplace() {
   const head = heads.find((h) => h.place === state.selected)
   if (!head) return
