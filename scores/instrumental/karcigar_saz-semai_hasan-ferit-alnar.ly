@@ -31,8 +31,8 @@ teslim = \relative c'' {
 hanetwo = \relative c'' {
   \Hane "II." ""
   r8 a16[(\p bfk)] a[( bfk)] a8[ g] r8 g16[( a)] g8[ f efb] |
-  d8[ efb d] a'4~ a32[ bfk a g f g f efk] d4 r8 |
-  d16[(\mf\< efk f g] a[ bfc])\! c8[( bfc16 a)] bfc8[( c)] d8[(\> efb16 d] c8-.)\! |
+  d8[ efb d] a'4~ a32[ bfk a g f g f efb] d4 r8 |
+  d16[(\mf\< efb f g] a[ bfc])\! c8[( bfc16 a)] bfc8[( c)] d8[(\> efb16 d] c8-.)\! |
   f8[\> efc d]\! a'8--[ a32( g f16)] f16[( g) g32( f efc\< d)] efc4( d8)\!-\MySegno #'(-0.0 . -0.0) |
 }
 
