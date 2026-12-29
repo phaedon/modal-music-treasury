@@ -13,6 +13,16 @@ beamGroups =
 #(define-music-function (note groups) (fraction? number-list?)
    #{ \set Timing.beamExceptions = #`((end . ((,note . ,groups)))) #})
 
+% The beams of an usul, in a note value other than the beat of its time signature:
+% \beatGroups 1/8 2,1,2,2,2,1 counts in eighths, also in 5/4. Goes after \time.
+beatGroups =
+#(define-music-function (note groups) (fraction? number-list?)
+   #{
+     \set Timing.beatBase = #(/ (car note) (cdr note))
+     \set Timing.beatStructure = #groups
+     \set Timing.beamExceptions = #'()
+   #})
+
 % Beams that never go past a quarter note, whatever the time signature counts in. There are
 % enough beats for the longest usul, Zencîr. Goes after \time.
 quarterBeams = {
@@ -26,10 +36,11 @@ quarterBeams = {
 % The same usul can be written in several time signatures. Each one has its own line:
 %
 %   \usulTime AksakSemai 10/8 2,1,2,2,2,1
-%   \usulTime AksakSemai 5/4 1,1,1,1,1
+%   \usulTime AksakSemai 5/4 \beatGroups 1/8 2,1,2,2,2,1
 %   \usulTime DevriKebir 14/2 \quarterBeams
 %
-% The numbers are how to group the beams, in beats of that time signature.
+% The numbers are how to group the beams. LilyPond counts them in beats of that time
+% signature, eighths in 10/8 but quarters in 5/4, unless \beatGroups says otherwise.
 #(define usul-times '())
 
 usulTime =
