@@ -39,8 +39,9 @@ let engraving = false
 let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
 
-const get = async (path) => {
-  const response = await fetch(path)
+/** A file as it is now, and not a copy that the browser kept, unless `cache` allows that. */
+const get = async (path, cache = 'no-cache') => {
+  const response = await fetch(path, { cache })
   if (!response.ok) {
     const { problem } = await response.json().catch(() => ({}))
     throw new Error(problem ?? `${path}: ${response.status}`)
@@ -48,8 +49,8 @@ const get = async (path) => {
   return response.text()
 }
 
-/** A file from the commit of a version. */
-const getAt = ({ files, commit }, path) => get(files ? files + path : `at/${commit}/${path}`)
+/** A file from the commit of a version. It never changes, so the browser may keep it. */
+const getAt = ({ files, commit }, path) => get(files ? files + path : `at/${commit}/${path}`, 'default')
 
 /** The library files that scores include, from the same commit as the scores. */
 async function loadLibrary(from) {
@@ -713,6 +714,7 @@ function showScores(scores, changed) {
 }
 
 let versions
+let unlisted = false // whether the open pull requests couldn't be loaded
 let choices = 0 // how many times a version has been chosen
 
 /** What the menu shows for a score. A new one goes by the name of its file. */
@@ -725,6 +727,19 @@ function scoreOf(path, published) {
   return published.find((score) => score.path === path) ?? { path, title, composer: others.join(' – ') }
 }
 
+/**
+ * On the website, the browser may have kept this page from before an update. Then load it again.
+ * Only once for each update: the website's own copies can be out of step for a moment.
+ */
+async function loadLatestPage() {
+  const { page } = versions[0]
+  if (!page || page === new URL(import.meta.url).searchParams.get('page')) return
+  if (stored('page') === page) return
+  store('page', page)
+  location.reload()
+  await new Promise(() => {}) // do nothing more here
+}
+
 /** On the website, the open pull requests come from the service. Without them, main still works. */
 async function addPullRequests() {
   const { service } = versions[0]
@@ -733,6 +748,7 @@ async function addPullRequests() {
     const pulls = JSON.parse(await get(`${service}/pulls`))
     versions.push(...pulls.map((pull) => ({ ...pull, service })))
   } catch (error) {
+    unlisted = true
     console.warn('No pull requests:', error)
   }
 }
@@ -741,6 +757,8 @@ async function addPullRequests() {
 async function openVersion(branch, path) {
   const choice = ++choices
   const chosen = versions.find((v) => v.branch === branch)
+  if (!chosen && unlisted)
+    throw new Error('The open pull requests couldn’t be loaded. Check your connection, then reload the page.')
   if (!chosen) throw new Error(`There is no open pull request with scores from the branch ${branch}.`)
   $('version').value = branch
   $('status').textContent = 'Getting the scores from GitHub…'
@@ -779,12 +797,13 @@ $('version').addEventListener('change', () => {
 })
 
 try {
+  versions = JSON.parse(await get('versions.json'))
+  await loadLatestPage()
   const preloaded = compiler.preload({
     onProgress: ({ loadedBytes, totalBytes }) => {
       $('status').textContent = `Loading LilyPond… ${Math.round((100 * loadedBytes) / totalBytes)}%`
     },
   })
-  versions = JSON.parse(await get('versions.json'))
   await addPullRequests()
   $('version').append(
     ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
