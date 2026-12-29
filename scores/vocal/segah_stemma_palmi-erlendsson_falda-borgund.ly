@@ -133,7 +133,7 @@ LyricsPrint = \markuplist {
           \TheBreaks
         >>
         \new Voice = "MelodyForm" <<
-          \StaffOverides \MelodyForm
+          \StaffOverrides \MelodyForm
         >>
         \LyricsOne
       >>
