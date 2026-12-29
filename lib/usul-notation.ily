@@ -121,6 +121,8 @@ SenginSemaiPattern = \drummode {
 DevriHindi = { \time 7/8 \set Timing.beatStructure = 2,1,2,2 }
 % For short usuls: no line break at the dotted barline.
 DevriHindiBars = { s4. \bar "!" \noBreak s2 }
+DevriHindiFour = { \time 7/4 \quarterBeams }
+DevriHindiFourBars = { s2. \bar "!" \noBreak s1 }
 
 DevriHindiPattern = \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK
