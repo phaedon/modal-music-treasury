@@ -21,7 +21,9 @@ const $ = (id) => document.getElementById(id)
 const compiler = createReusableCompiler()
 
 const drafts = new Map() // the scores opened earlier, with their changes
-let version // { branch, commit, changed }, and for a pull request { number, title, url }
+// { branch, commit, changed, scores }, and for a pull request { number, title, url }. On the website also
+// the `service` that takes corrections and, for a pull request, the address of its `files`.
+let version
 let current // the path of the score on the page
 let openings = 0 // how many times a score has been opened
 let original
@@ -46,14 +48,17 @@ const get = async (path) => {
   return response.text()
 }
 
+/** A file from the commit of a version. */
+const getAt = ({ files, commit }, path) => get(files ? files + path : `at/${commit}/${path}`)
+
 /** The library files that scores include, from the same commit as the scores. */
-async function loadLibrary(commit) {
+async function loadLibrary(from) {
   const main = 'lib/makam-includes.ily'
-  const source = await get(`at/${commit}/${main}`)
+  const source = await getAt(from, main)
   const names = [...source.matchAll(/^\\include "([^"]+)"/gm)]
     .map((m) => m[1])
     .filter((name) => name !== 'turkish-makam.ly') // ships with LilyPond
-  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await get(`at/${commit}/lib/${n}`)]))
+  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await getAt(from, `lib/${n}`)]))
   return Object.fromEntries([
     [main, source],
     ...parts,
@@ -205,7 +210,6 @@ function showQuestions() {
     .map((question, i) => ({ ...question, i, ...known(i) }))
     .sort((a, b) => (a.order === b.order ? a.i - b.i : a.order - b.order))
   $('questions').hidden = questions.length === 0
-  $('questions').querySelector('.answering').hidden = Boolean(version.service)
   $('questions').querySelector('ol').replaceChildren(
     ...questions.map((question, n) => {
       const item = document.createElement('li')
@@ -219,14 +223,11 @@ function showQuestions() {
       find.append(where, question.text)
       find.addEventListener('click', () => findQuestion(question))
       item.append(find)
-      // The function behind the website doesn't accept this yet.
-      if (!version.service) {
-        const done = document.createElement('button')
-        done.textContent = 'Answered'
-        done.setAttribute('aria-label', `Answered: ${question.text}`)
-        done.addEventListener('click', () => answerQuestion(question))
-        item.append(done)
-      }
+      const done = document.createElement('button')
+      done.textContent = 'Answered'
+      done.setAttribute('aria-label', `Answered: ${question.text}`)
+      done.addEventListener('click', () => answerQuestion(question))
+      item.append(done)
       return item
     }),
   )
@@ -555,6 +556,7 @@ function signIn() {
   const changed = [...drafts].filter(([, draft]) => draft.original !== draft.state.text)
   store('waiting', {
     nonce,
+    branch: version.branch,
     score: $('score').value,
     title: $('pr-title').value,
     note: $('pr-note').value,
@@ -665,7 +667,7 @@ async function openScore(path) {
   let draft = drafts.get(scoreKey())
   if (!draft) {
     current = undefined // there is nothing to keep until it has loaded
-    const text = await get(`at/${version.commit}/scores/${path}`)
+    const text = await getAt(version, `scores/${path}`)
     if (opening !== openings) return // another score was chosen in the meantime
     current = path
     draft = {
@@ -713,6 +715,28 @@ function showScores(scores, changed) {
 let versions
 let choices = 0 // how many times a version has been chosen
 
+/** What the menu shows for a score. A new one goes by the name of its file. */
+function scoreOf(path, published) {
+  const [title, ...others] = path
+    .split('/')[1]
+    .replace(/\.ly$/, '')
+    .split('_')
+    .map((part) => part[0].toUpperCase() + part.slice(1).replaceAll('-', ' '))
+  return published.find((score) => score.path === path) ?? { path, title, composer: others.join(' – ') }
+}
+
+/** On the website, the open pull requests come from the service. Without them, main still works. */
+async function addPullRequests() {
+  const { service } = versions[0]
+  if (!service) return
+  try {
+    const pulls = JSON.parse(await get(`${service}/pulls`))
+    versions.push(...pulls.map((pull) => ({ ...pull, service })))
+  } catch (error) {
+    console.warn('No pull requests:', error)
+  }
+}
+
 /** Show the scores of main or a pull request, as they are on GitHub now. */
 async function openVersion(branch, path) {
   const choice = ++choices
@@ -720,13 +744,13 @@ async function openVersion(branch, path) {
   if (!chosen) throw new Error(`There is no open pull request with scores from the branch ${branch}.`)
   $('version').value = branch
   $('status').textContent = 'Getting the scores from GitHub…'
-  let { commit } = chosen
-  if (!commit) {
+  if (!chosen.scores) {
     const latest = JSON.parse(await get(`scores.json?${new URLSearchParams({ branch })}`))
-    Object.assign(chosen, latest)
-    commit = latest.commit
+    // The website only knows main. For a pull request it shows the scores that this one changes.
+    if (chosen.files) chosen.scores = chosen.changed.map((path) => scoreOf(path, latest.scores))
+    else Object.assign(chosen, latest)
   }
-  const library = await loadLibrary(commit)
+  const library = await loadLibrary(chosen)
   if (choice !== choices) return
   closeReplace()
   if (version) keepDraft()
@@ -761,6 +785,7 @@ try {
     },
   })
   versions = JSON.parse(await get('versions.json'))
+  await addPullRequests()
   $('version').append(
     ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
   )
@@ -768,7 +793,7 @@ try {
   await preloaded
   const asked = new URLSearchParams(location.search)
   const waiting = returnFromSignIn()
-  await openVersion(asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
+  await openVersion(waiting?.branch ?? asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
   if (waiting) {
     openProposal()
     if (!$('proposal-form').hidden) {

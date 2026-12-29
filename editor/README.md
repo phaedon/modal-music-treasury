@@ -5,8 +5,7 @@ remove or change notes and rests, shift-click to select some, press Enter and ty
 moves at once, and LilyPond, which also runs in the browser, redraws the page.
 
 If the score has open questions, marked with `\question`, they are highlighted, and listed beside
-it. "Answered" removes a question from the source. On the website the list has no such button yet,
-because the function there doesn't accept it.
+it. "Answered" removes a question from the source.
 
 ## On the website
 
@@ -14,6 +13,9 @@ because the function there doesn't accept it.
 `lib/`. Readers sign in with GitHub to send a correction, which becomes a pull request. A small
 function does that: see [`worker/`](worker/README.md). Each score on the website has an
 "Edit" button that opens it in the editor.
+
+Under "Version" are also the open pull requests that have scores. The people in
+[`.github/score-editors.txt`](../.github/score-editors.txt) can add corrections to those.
 
 ## On your own computer
 

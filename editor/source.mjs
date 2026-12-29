@@ -437,14 +437,45 @@ function skeleton(text) {
   return parts
 }
 
+/** The parts of the source, with each \question and its text as one: `mark` is true for those. */
+function markedParts(text) {
+  const parts = []
+  for (const part of skeleton(text)) {
+    const last = parts.at(-1)
+    if (part[0] === '"' && last?.part === '\\question') Object.assign(last, { part: `\\question ${part}`, mark: true })
+    else parts.push({ part })
+  }
+  return parts
+}
+
 /**
- * Whether two versions of a score differ in their notes only. LilyPond files can hold programs,
- * so this keeps people from adding one, or anything else that the editor can't change.
+ * Whether two versions of a score differ only in their notes, and in questions that were answered:
+ * a \question can go, with the braces after it, but not come or change. LilyPond files can hold
+ * programs, so this keeps people from adding one, or anything else that the editor can't change.
  */
-export function onlyNotesDiffer(before, after) {
-  const old = skeleton(before)
-  const now = skeleton(after)
-  return old.length === now.length && old.every((part, i) => part === now[i])
+export function onlyCorrections(before, after) {
+  const old = markedParts(before)
+  const now = markedParts(after)
+  const braces = [] // for each one that is open: whether it was kept
+  let at = 0
+  let answered = false // whether the part before was a question that went
+  for (const { part, mark } of old) {
+    const kept = part === now[at]?.part
+    if (part === '}' && braces.length) {
+      if (braces.pop() !== kept) {
+        // A brace that went has to take its other half with it, even if there is another one here.
+        if (!kept) return false
+        answered = false
+        continue
+      }
+    } else if (part === '{') {
+      if (!kept && !answered) return false
+      braces.push(kept)
+    } else if (!kept && !mark) return false
+    if (kept) at++
+    answered = Boolean(mark && !kept)
+  }
+  return at === now.length
 }
 
 /** The description of the pull request: a note, then the changed lines. */

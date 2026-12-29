@@ -197,18 +197,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PDFS: ${{ needs.build.outputs.pdfs }}
           COMMIT: ${{ github.event.pull_request.head.sha }}
+          # The editor doesn't open pull requests from forks.
+          BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
             --jq '.artifacts[]' | jq --slurp --raw-output \
-              --argjson pdfs "$PDFS" --arg run "$RUN" --arg commit "${COMMIT:0:7}" '
+              --argjson pdfs "$PDFS" --arg run "$RUN" --arg commit "${COMMIT:0:7}" \
+              --arg branch "$BRANCH" '
             (map({(.name): .id}) | add // {}) as $ids
-            | def link($text; $file):
+            | def editor($file):
+                if $branch == "" then empty else
+                  "[open in the editor](https://phaedon.github.io/modal-music-treasury/editor/"
+                  + "?branch=\($branch | @uri)&score=\($file | @uri))" end;
+              def link($text; $file):
                 $ids[$file | split("/") | last]
                 | if . then "[\($text)](\($run)/artifacts/\(.))" else empty end;
               [ $pdfs[] | select(endswith("_a4.pdf") | not) | rtrimstr(".pdf")
                 | [link("US Letter"; . + ".pdf"), link("A4"; . + "_a4.pdf"),
-                   link("questions highlighted"; . + "_questions.pdf")] as $links
+                   link("questions highlighted"; . + "_questions.pdf"), editor(. + ".ly")] as $links
                 | select($links != [])
                 | "- `\(split("/") | last)`: \($links | join(" · "))" ]
             | if . == [] then empty else

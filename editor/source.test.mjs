@@ -8,7 +8,7 @@ import {
   hasLyrics,
   isRest,
   moveNote,
-  onlyNotesDiffer,
+  onlyCorrections,
   readNotes,
   readPassage,
   readQuestions,
@@ -150,9 +150,9 @@ test('tells changes to notes from others', () => {
     '% a note\nx = \\relative c\' { \\key a \\ussak g\'8 a-. #(f "c") \\tuplet 3/2 { b c d } }\n\\header { title = "a b" }'
   const change = ([from, to]) => {
     assert.ok(text.includes(from), from)
-    return onlyNotesDiffer(text, text.replace(from, () => to))
+    return onlyCorrections(text, text.replace(from, () => to))
   }
-  assert.equal(onlyNotesDiffer(text, text), true)
+  assert.equal(onlyCorrections(text, text), true)
   for (const pair of [
     ["g'8 a", "g'16 a( g~ fb) r8 a"],
     ['b c d', 'bfc4 [c8]'],
@@ -210,6 +210,43 @@ test('keeps braces that something else needs', () => {
     assert.equal(answer(`${before} \\question "Q" { c8 d } |`).text, `${before} { c8 d } |`, before)
   const comment = 'c4 \\question "Q" { c8 d % e\n } |'
   assert.equal(answer(comment).text, 'c4 { c8 d % e\n } |')
+})
+
+test('a correction can answer questions, but not ask or change them', () => {
+  const text =
+    'x = { \\question "One" { c8 d } | e4 \\question "Two" f \\question "Two" \\tuplet 3/2 { g8 a b } }\ny = { \\bar "|." }'
+  const change = (...pairs) => {
+    let after = text
+    for (const [from, to] of pairs) {
+      assert.ok(after.includes(from), from)
+      after = after.replace(from, () => to)
+    }
+    return onlyCorrections(text, after)
+  }
+  const one = ['\\question "One" { c8 d }', 'c8 e']
+  const two = ['\\question "Two" f', 'g']
+  const three = ['\\question "Two" \\tuplet', '\\tuplet']
+  for (const pairs of [[], [one], [two], [three], [one, two, three], [['\\question "One" {', '{']]])
+    assert.equal(change(...pairs), true, JSON.stringify(pairs))
+  for (const [index] of [0, 1, 2].entries()) assert.equal(onlyCorrections(text, answer(text, index).text), true)
+  for (const pair of [
+    ['"One"', '"Other"'],
+    ['"One"', '#(system "x")'],
+    ['"One" { c8 d }', '"One" c8 d'],
+    ['\\question "One" { c8 d }', '{ c8 d'],
+    ['\\question "One" { c8 d }', 'c8 d }'],
+    ['\\question "One"', '"One"'],
+    ['\\question "One"', '\\question'],
+    ['\\question "One"', '\\evil "One"'],
+    ['\\question "One"', '\\question "One" \\question "One"'],
+    ['e4', '\\question "New" e4'],
+    ['{ g8 a b }', 'g8 a b'],
+    ['\\tuplet 3/2 ', ''],
+    ['\\bar "|."', ''],
+    ['"|."', ''],
+  ])
+    assert.equal(change(pair), false, pair.join(' -> '))
+  assert.equal(onlyCorrections(answer(text).text, text), false)
 })
 
 test('knows whether there are lyrics', () => {
