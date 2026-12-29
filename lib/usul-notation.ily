@@ -320,7 +320,7 @@ AgirZeybek = { \time 9/4 \quarterBeams }
 
 %%%%%%%%%% Aksak Semâi: 5+5
 
-AksakSemai = { \time 10/8 \set Timing.beatStructure = 2,1,2,2,2,1 }
+AksakSemai = 2,1,2,2,2,1
 
 AksakSemaiPattern = \drummode {
   kdl4^\DUUM kdl8^\TE
