@@ -101,6 +101,8 @@ def _name_problems(name):
         problems.append("it has %d parts, but 4 is the most: use hyphens between the words of one part" % len(parts))
     if parts[-1] == "a4":
         problems.append("the ending _a4 is reserved for the A4 version, which is made automatically")
+    if parts[-1] == "questions":
+        problems.append("the ending _questions is reserved for the version with the questions highlighted")
     for part in parts:
         if not part:
             problems.append("it has an underscore with nothing before or after it")
@@ -130,7 +132,8 @@ def _check_names(names):
 def score_folder():
     """Makes PDF targets for the .ly files here, plus :scores for the website.
 
-    x.ly gives :x on US Letter paper and :x_a4 on A4.
+    x.ly gives :x on US Letter paper and :x_a4 on A4. There is also :x_questions, with the
+    doubtful places highlighted, which is only made when it's asked for: it isn't published.
     """
     sources = native.glob(["*.ly"])
     names = [source.removesuffix(".ly") for source in sources]
@@ -154,6 +157,21 @@ def score_folder():
             name = name + "_a4",
             srcs = [name + "_a4.ly"],
             deps = ["//lib"],
+        )
+
+        # The same score, with every \question highlighted. See lib/questions.ily.
+        native.genrule(
+            name = name + "_questions_source",
+            srcs = [name + ".ly"],
+            outs = [name + "_questions.ly"],
+            cmd = "(printf '#(define showQuestions #t) '; cat $<) > $@",
+            tags = ["manual"],
+        )
+        lilypond_pdf(
+            name = name + "_questions",
+            srcs = [name + "_questions.ly"],
+            deps = ["//lib"],
+            tags = ["manual"],
         )
     native.filegroup(
         name = "scores",
