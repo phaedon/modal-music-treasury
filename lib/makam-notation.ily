@@ -7,7 +7,7 @@
 %%%%%%%%%% Staff style
 
 % Every score starts its melody with this.
-StaffOverides = {
+StaffOverrides = {
   % The key and time signature aren't announced at the end of the line before, and
   % natural signs don't cancel the old key.
   \set Staff.explicitKeySignatureVisibility = #end-of-line-invisible
@@ -40,6 +40,9 @@ StaffOverides = {
   \override Score.RehearsalMark.font-size = #-0.1
 }
 
+% The old spelling, which existing scores use.
+StaffOverides = \StaffOverrides
+
 %%%%%%%%%% Tuplets
 
 % Brackets above the staff, one for each quarter note. Goes before a \tuplet.
@@ -51,12 +54,12 @@ TupletStringSixteenths = { \tupletSpan 8 \tupletUp }
 % Triplets, with a bracket for each quarter: \Triplet { c8 d e }
 Triplet =
 #(define-music-function (music) (ly:music?)
-   #{ \tupletSpan 4 \tupletUp \tuplet 3/2 $music #})
+   #{ \TupletString \tuplet 3/2 #music #})
 
 % Triplets, with a bracket for each eighth: \TripletSixteen { c16 d e }
 TripletSixteen =
 #(define-music-function (music) (ly:music?)
-   #{ \tupletSpan 8 \tupletUp \tuplet 3/2 $music #})
+   #{ \TupletStringSixteenths \tuplet 3/2 #music #})
 
 %%%%%%%%%% Endings
 
@@ -81,27 +84,27 @@ markAtClef =
      \once \override Score.RehearsalMark.X-offset = #(car offset)
      \once \override Score.RehearsalMark.Y-offset = #(cdr offset)
      \once \override Score.RehearsalMark.font-size = 0
-     \mark $text
+     \mark #text
    #})
 
 % The number of a hâne, with any text after it: \Hane "IV." \SenginSemaiText
 Hane =
 #(define-music-function (number text) (string? string?)
-   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { $number \HaneText $text } #})
+   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { #number \HaneText #text } #})
 
 % The same, without the word "Hâne": \HaneNoText "Taksim" ""
 HaneNoText =
 #(define-music-function (name text) (string? string?)
-   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { $name $text } #})
+   #{ \markAtClef #'(2 . 1) \markup \raise #4.5 \italic { #name #text } #})
 
 % A sign with two texts after it.
 signAtClef =
 #(define-music-function (sign offset name instruction)
    (string? number-pair? string? string?)
    #{
-     \markAtClef $offset \markup {
-       \raise #1 \normalsize \musicglyph $sign
-       \raise #0.5 \italic { \hspace #0.2 $name \hspace #0.2 $instruction }
+     \markAtClef #offset \markup {
+       \raise #1 \normalsize \musicglyph #sign
+       \raise #0.5 \italic { \hspace #0.2 #name \hspace #0.2 #instruction }
      }
    #})
 
@@ -115,19 +118,19 @@ MyCoda = \mark \markup \musicglyph "scripts.coda"
 % Over a note, moved by a pair of distances: d4-\MySegno #'(1 . 0)
 MySegno =
 #(define-event-function (offset) (number-pair?)
-   #{ ^\markup { \hspace #0 \translate $offset \musicglyph "scripts.segno" } #})
+   #{ ^\markup { \hspace #0 \translate #offset \musicglyph "scripts.segno" } #})
 
 %%%%%%%%%% Text
 
 % Small italic text by a note, moved by a pair of distances: d4-\MyRehearse #'(0 . 0) "Fine"
 MyRehearse =
 #(define-event-function (offset text) (number-pair? string?)
-   #{ -\markup { \hspace #0 \translate $offset \italic \fontsize #-1 $text } #})
+   #{ -\markup { \hspace #0 \translate #offset \italic \fontsize #-1 #text } #})
 
 % Italic text above the staff, where a tempo mark would be.
 MessageMU =
 #(define-music-function (text) (string?)
-   #{ \tempo \markup \override #'(font-series . normal) \italic $text #})
+   #{ \tempo \markup \override #'(font-series . normal) \italic #text #})
 
 % A dashed line with a text at its start, for passages such as "(SAZ)". The passage itself
 % is marked with \startTextSpan and \stopTextSpan.
@@ -135,16 +138,16 @@ spanText =
 #(define-music-function (direction hook padding text)
    (ly:dir? number? number? string?)
    #{
-     \override TextSpanner.direction = $direction
+     \override TextSpanner.direction = #direction
      \once \override TextSpanner.style = #'dashed-line
      \once \override TextSpanner.font-shape = #'italic
-     \once \override TextSpanner.bound-details.left.text = \markup \small $text
+     \once \override TextSpanner.bound-details.left.text = \markup \small #text
      \once \override TextSpanner.bound-details.left.stencil-align-dir-y =
        #(if (= direction DOWN) CENTER #f)
      \once \override TextSpanner.bound-details.left.padding = #-0.7
      \once \override TextSpanner.bound-details.right.text =
        \markup \draw-line #(cons 0 hook)
-     \once \override TextSpanner.bound-details.right.padding = $padding
+     \once \override TextSpanner.bound-details.right.padding = #padding
    #})
 
 SpanTextUp = \spanText #UP #-2 #-1.5 \etc
@@ -155,7 +158,7 @@ SpanTextDown = \spanText #DOWN #1 #-1 \etc
 % A number of whole notes of empty music.
 MySkip =
 #(define-music-function (count) (integer?)
-   #{ \repeat unfold $count { \skip 1 } #})
+   #{ \repeat unfold #count { \skip 1 } #})
 
 % Scores choose one of each pair, to turn all their breaks after an usul or a section on
 % or off in one place.

@@ -22,12 +22,12 @@
 #(define questions-in-score '())
 
 #(define ((note-question place) grob origin context)
-   (if (eq? (grob::name grob) 'TextScript)
-       (let ((bar (ly:context-property context 'currentBarNumber))
-             (bars (or (assv-ref questions-in-score place) '())))
-         (if (not (memv bar bars))
-             (set! questions-in-score
-                   (assv-set! questions-in-score place (cons bar bars)))))))
+   (when (eq? (grob::name grob) 'TextScript)
+     (let ((bar (ly:context-property context 'currentBarNumber))
+           (bars (or (assv-ref questions-in-score place) '())))
+       (unless (memv bar bars)
+         (set! questions-in-score
+               (assv-set! questions-in-score place (cons bar bars)))))))
 
 % Only for when the pages are made, after all of the music has been read.
 #(define (question-number place)

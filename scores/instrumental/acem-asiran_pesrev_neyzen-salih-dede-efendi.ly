@@ -38,7 +38,7 @@ HaneFour = \relative c' {
 }
 
 BarlinesForm = {
-  \repeat unfold 4 { \dottedBars 1 3,2,2,3,2,2 }
+  \repeat unfold 4 \DevriKebirFourteenOneBars
 }
 
 TheBreaks = {
