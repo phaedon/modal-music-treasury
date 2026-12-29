@@ -102,6 +102,10 @@ A few things that go wrong easily:
 - After a rhythm change the bar must still add up. Keep every `|`.
 - In lyrics, keep one syllable for each sung note.
 
+If a point answers a `\question` in the score, delete that `\question` and its text, also when
+the notes were right. Leave the others. Their numbers change from build to build, so go by the
+bar.
+
 ## 4. Check
 
     tools/format_scores.py scores/<folder>/<name>.ly

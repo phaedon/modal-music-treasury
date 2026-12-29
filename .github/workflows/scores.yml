@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       pdfs: ${{ steps.new.outputs.pdfs }}
+      questions: ${{ steps.questions.outputs.questions }}
+      all: ${{ steps.questions.outputs.all }}
       compare: ${{ steps.changes.outputs.compare }}
     steps:
       - uses: actions/checkout@v7
@@ -60,6 +62,35 @@ jobs:
               '"pdfs=" + (split("\n") | map(select(. != "")) | tojson)' --raw-output \
             >> "$GITHUB_OUTPUT"
 
+      # For new scores with a \question, the version that highlights them. It isn't part of the
+      # website, so it's attached separately.
+      - name: Highlight the questions in the new scores
+        id: questions
+        if: github.event_name == 'pull_request' && steps.new.outputs.pdfs != '[]'
+        env:
+          PDFS: ${{ steps.new.outputs.pdfs }}
+        run: |
+          mkdir questions
+          jq --raw-output '.[] | select(endswith("_a4.pdf") | not) | rtrimstr(".pdf")' <<< "$PDFS" |
+            while read -r score; do
+              if grep -qE '^[^%]*\\question\b' "scores/$score.ly"; then
+                bazel build "//scores/$(dirname "$score"):$(basename "$score")_questions" < /dev/null
+                mkdir -p "questions/$(dirname "$score")"
+                cp "bazel-bin/scores/${score}_questions.pdf" "questions/$(dirname "$score")/"
+              fi
+            done
+          (cd questions && find . -name '*.pdf' | sed 's|^\./||' | sort) |
+            jq --raw-input --slurp --raw-output --argjson pdfs "$PDFS" '
+              split("\n") | map(select(. != ""))
+              | "questions=\(tojson)", "all=\($pdfs + . | tojson)"' >> "$GITHUB_OUTPUT"
+
+      - name: Attach the highlighted PDFs to this run
+        if: steps.questions.outputs.questions && steps.questions.outputs.questions != '[]'
+        uses: actions/upload-artifact@v7
+        with:
+          name: questions
+          path: questions/
+
       # The PDFs can only change with something outside these paths. Anything new is compared,
       # unless it's added here.
       - name: Check whether the PDFs could have changed
@@ -87,11 +118,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pdf: ${{ fromJSON(needs.build.outputs.pdfs || '[]') }}
+        pdf: ${{ fromJSON(needs.build.outputs.all || '[]') }}
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: scores
+          path: scores
+      - uses: actions/download-artifact@v8
+        if: endsWith(matrix.pdf, '_questions.pdf')
+        with:
+          name: questions
           path: scores
       - uses: actions/upload-artifact@v7
         with:
@@ -150,6 +186,12 @@ jobs:
           pipx run tools/compare_pdfs.py "$RUNNER_TEMP/before/bazel-bin/site" \
             "$RUNNER_TEMP/after" score-changes.html > summary.md
 
+      - uses: actions/download-artifact@v8
+        if: needs.build.outputs.questions && needs.build.outputs.questions != '[]'
+        with:
+          name: questions
+          path: ${{ runner.temp }}/questions
+
       - name: Link to the new PDFs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -165,13 +207,24 @@ jobs:
                 $ids[$file | split("/") | last]
                 | if . then "[\($text)](\($run)/artifacts/\(.))" else empty end;
               [ $pdfs[] | select(endswith("_a4.pdf") | not) | rtrimstr(".pdf")
-                | [link("US Letter"; . + ".pdf"), link("A4"; . + "_a4.pdf")] as $links
+                | [link("US Letter"; . + ".pdf"), link("A4"; . + "_a4.pdf"),
+                   link("questions highlighted"; . + "_questions.pdf")] as $links
                 | select($links != [])
                 | "- `\(split("/") | last)`: \($links | join(" · "))" ]
             | if . == [] then empty else
                 "**PDFs of the new scores**, as of commit \($commit) "
                 + "(sign in to GitHub to open them):\n\n" + join("\n") + "\n"
               end' > pdfs.md
+          if [ -d "$RUNNER_TEMP/questions" ]; then
+            {
+              echo
+              find "$RUNNER_TEMP/questions" -name '*.pdf' -print0 | sort -z |
+                xargs -0 pipx run tools/list_questions.py
+              echo "Proofread the plain PDF first: these are only the doubts that were noticed, and" \
+                "other notes may be wrong too. When you answer, give the bar, because the numbers change."
+              echo
+            } >> pdfs.md
+          fi
           cat pdfs.md summary.md >> "$GITHUB_STEP_SUMMARY"
 
       # Not zipped, so it opens in the browser.

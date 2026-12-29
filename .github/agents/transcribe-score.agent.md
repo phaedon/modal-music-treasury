@@ -16,7 +16,7 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 ## Rules
 
 - **Never invent music.** If you can't read a note, zoom in. If you still can't, write
-  the likeliest reading and list the place in the pull request.
+  the likeliest reading and mark the place with `\question`, as the README describes.
 - **Work only from the scan you were given.** Don't search for or open another version of
   the piece, such as a published score, a SymbTr or MIDI file, a recording, or a score
   already in this repository, and don't fill in notes from memory. This also goes for
@@ -299,8 +299,9 @@ Title: `Add the <piece>`. The commit should contain the score and any additions 
 
 - what the source is, how many pages it has, and where the makam, form and composer
   came from
-- **To check:** every doubtful reading, as `page.stave` of the source, with what you
-  wrote and what else it could be
+- **To check:** only doubts about the whole piece, such as its composer. Every doubtful reading
+  gets a `\question` in the score instead, with its `page.stave` in the source and what else it
+  could be. A comment on the pull request lists those
 - **Kept as written:** oddities in the source that you left alone
 - **Editorial choices:** anything you changed, added or left out
 - anything added to `lib/`

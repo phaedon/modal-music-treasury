@@ -7,6 +7,7 @@
 
 \include "page-layout.ily"
 \include "makam-notation.ily"
+\include "questions.ily"
 \include "usul-engraving.ily"
 \include "usul-notation.ily"
 \include "makam-names.ily"

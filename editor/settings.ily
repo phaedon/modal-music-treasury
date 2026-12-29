@@ -7,6 +7,9 @@
 
 \version "2.26.0"
 
+% Highlight the doubtful places. See lib/questions.ily.
+#(define showQuestions #t)
+
 #(define editor-note-count 0)
 #(define editor-note-colors (make-hash-table))
 
