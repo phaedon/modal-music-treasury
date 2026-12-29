@@ -7,6 +7,8 @@ import {
   moveNote,
   readNotes,
   readPassage,
+  readQuestions,
+  removeQuestion,
   replacePassage,
   setAccidental,
 } from './source.mjs'
@@ -30,6 +32,7 @@ let state
 let undos = []
 let heads = [] // the note heads and rests on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
+let asked = [] // for each question in the source: its { order, bars } on the page, if known
 let engraving = false
 let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
@@ -64,9 +67,12 @@ function readLog(logs, text) {
   for (let i = text.indexOf('\n'); i >= 0; i = text.indexOf('\n', i + 1)) lines.push(i + 1)
   const notes = new Map()
   const signatures = []
+  const questions = []
   for (const log of logs) {
     const [tag, kind, ...rest] = log.trim().split(' ')
     if (tag !== '@editor') continue
+    if (kind === 'question')
+      questions[Number(rest[0])] = { order: questions.filter(Boolean).length, bars: rest.slice(1) }
     if (kind === 'key') signatures.push({ when: Number(rest[0]), names: rest.slice(1) })
     if ((kind === 'note' || kind === 'rest') && rest[5].endsWith('/score.ly')) {
       const [index, line, column, when, space] = rest.map(Number)
@@ -75,7 +81,7 @@ function readLog(logs, text) {
       notes.set(index, { place, when, space: space * POINTS_PER_MM, elements: [], accidentals: [] })
     }
   }
-  return { notes, signatures: signatures.sort((a, b) => a.when - b.when) }
+  return { notes, questions, signatures: signatures.sort((a, b) => a.when - b.when) }
 }
 
 /** Put the pages on screen, and find the note heads and rests by their colors. See settings.ily. */
@@ -124,12 +130,14 @@ async function engrave() {
           backend: 'cairo',
         })
         if (stale()) continue
-        const { notes, signatures } = readLog(logs, text)
+        const { notes, questions, signatures } = readLog(logs, text)
         heads = showPages(output, notes)
         keys = signatures
+        asked = questions
         engraved = text
         state.places = [...new Set(heads.map((head) => head.place))]
         $('problem').hidden = true
+        showQuestions()
         $('status').textContent = `Engraved in ${((performance.now() - start) / 1000).toFixed(1)} s`
         showSelection()
       } catch (error) {
@@ -188,6 +196,55 @@ function showAccidentals(note) {
     button.setAttribute('aria-pressed', String(note?.name.slice(1) === button.dataset.suffix))
     button.querySelector('code').textContent = note ? note.name[0] + button.dataset.suffix : ''
   }
+}
+
+/** The open questions, in the order of the score and with the numbers that they have there. */
+function showQuestions() {
+  const known = (i) => asked[i] ?? { order: Infinity, bars: [] }
+  const questions = readQuestions(state.text)
+    .map((question, i) => ({ ...question, i, ...known(i) }))
+    .sort((a, b) => (a.order === b.order ? a.i - b.i : a.order - b.order))
+  $('questions').hidden = questions.length === 0
+  $('questions').querySelector('.answering').hidden = Boolean(version.service)
+  $('questions').querySelector('ol').replaceChildren(
+    ...questions.map((question, n) => {
+      const item = document.createElement('li')
+      const find = document.createElement('button')
+      find.className = 'find'
+      const where = document.createElement('b')
+      const bars = question.bars.length
+        ? `${question.bars.length > 1 ? 'Bars' : 'Bar'} ${question.bars.join(', ')}: `
+        : ''
+      where.textContent = `${n + 1}. ${bars}`
+      find.append(where, question.text)
+      find.addEventListener('click', () => findQuestion(question))
+      item.append(find)
+      // The function behind the website doesn't accept this yet.
+      if (!version.service) {
+        const done = document.createElement('button')
+        done.textContent = 'Answered'
+        done.setAttribute('aria-label', `Answered: ${question.text}`)
+        done.addEventListener('click', () => answerQuestion(question))
+        item.append(done)
+      }
+      return item
+    }),
+  )
+}
+
+/** Select the first note or rest that a question is about, and show it. */
+function findQuestion({ end }) {
+  const place = state.places.filter((p) => p >= end).sort((a, b) => a - b)[0]
+  if (place === undefined) return
+  select(place)
+  heads.find((head) => head.place === place)?.elements[0].scrollIntoView({ block: 'center' })
+  $('pages').focus({ preventScroll: true })
+}
+
+function answerQuestion(question) {
+  closeReplace()
+  asked = asked.toSpliced(question.i, 1)
+  apply(removeQuestion(state.text, question))
 }
 
 function showChanges() {
@@ -269,6 +326,7 @@ function apply(change) {
         element.setAttribute('opacity', '0.25')
   }
   showSelection()
+  showQuestions()
   showChanges()
   engrave()
 }
@@ -280,7 +338,10 @@ function undo() {
   // The heads move back when LilyPond has redrawn the page.
   for (const head of heads) head.place = previous.back.get(head.place)
   state = previous.state
+  // If a question came back, their bars are known again when LilyPond has redrawn the page.
+  if (readQuestions(state.text).length !== asked.length) asked = []
   showSelection()
+  showQuestions()
   showChanges()
   engrave()
 }
@@ -617,10 +678,12 @@ async function openScore(path) {
   engraved = undefined
   heads = []
   keys = []
+  asked = []
   $('pages').replaceChildren()
   $('pages').scrollTop = 0
   $('problem').hidden = true
   showSelection()
+  showQuestions()
   showChanges()
   running?.abort() // the last score can take seconds
   await engrave()

@@ -11,6 +11,8 @@ import {
   onlyNotesDiffer,
   readNotes,
   readPassage,
+  readQuestions,
+  removeQuestion,
   replacePassage,
   setAccidental,
 } from './source.mjs'
@@ -174,6 +176,40 @@ test('tells changes to notes from others', () => {
     ['a-.', 'a.'],
   ])
     assert.equal(change(pair), false, pair[1])
+})
+
+const answer = (text, index = 0) => removeQuestion(text, readQuestions(text)[index])
+
+test('finds the open questions', () => {
+  const text = '% \\question "no" c\nx = { \\question "2.8: a \\"b\\" % c" d4 \\question\n  "Second" { c8 c } \\questions "no" }'
+  assert.deepEqual(readQuestions(text).map((q) => q.text), ['2.8: a "b" % c', 'Second'])
+})
+
+test('removes one mark and keeps the music', () => {
+  const text = "\\relative c' {\n  c4 d\n  \\question \"One\" { e8 f } | \\question \"Two\" g4 a\n}"
+  const places = [...text.matchAll(/(?<= )[a-g](?=\d| |\n)/g)].map((m) => m.index).filter((i) => i > 14)
+  const { text: after, moved } = answer(text)
+  assert.equal(after, "\\relative c' {\n  c4 d\n  e8 f | \\question \"Two\" g4 a\n}")
+  assert.deepEqual(places.map((p) => after[moved(p)]), places.map((p) => text[p]))
+  assert.equal(places.map((p) => text[p]).join(''), 'cdefga')
+  assert.equal(moved(undefined), undefined)
+  assert.equal(answer(text, 1).text, text.replace('\\question "Two" ', ''))
+})
+
+test('keeps braces that something else needs', () => {
+  for (const before of [
+    "x = \\relative c''",
+    '\\transpose c d',
+    '\\afterGrace c1',
+    '\\tuplet 3/2',
+    '\\repeat volta 2',
+    '\\alternative {',
+    '<<',
+    'x =',
+  ])
+    assert.equal(answer(`${before} \\question "Q" { c8 d } |`).text, `${before} { c8 d } |`, before)
+  const comment = 'c4 \\question "Q" { c8 d % e\n } |'
+  assert.equal(answer(comment).text, 'c4 { c8 d % e\n } |')
 })
 
 test('knows whether there are lyrics', () => {

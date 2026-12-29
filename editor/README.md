@@ -4,6 +4,10 @@ Click a note in the browser, move it with the arrow keys, and choose its acciden
 remove or change notes and rests, shift-click to select some, press Enter and type. The note
 moves at once, and LilyPond, which also runs in the browser, redraws the page.
 
+If the score has open questions, marked with `\question`, they are highlighted, and listed beside
+it. "Answered" removes a question from the source. On the website the list has no such button yet,
+because the function there doesn't accept it.
+
 ## On the website
 
 `bazel build //:site` puts the editor in `editor/`, with LilyPond and a copy of the scores and

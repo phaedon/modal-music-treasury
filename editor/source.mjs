@@ -233,7 +233,7 @@ export function readPassage(text, offsets, first, last) {
   const end = noteEnd + readAt(ATTACHED, code, noteEnd)[0].length
   const source = text.slice(first, end)
   if (/[\\{}<>#%"^_]|-/.test(source))
-    return { problem: 'There is more than notes in this selection, such as a tuplet or text. Select fewer notes.' }
+    return { problem: 'There is more than notes in this selection, such as a tuplet, text or an open question. Select fewer notes.' }
   if (/\\(grace|slashedGrace|acciaccatura|appoggiatura)\s*$/.test(code.slice(0, first)))
     return { problem: 'This prototype can’t replace a grace note.' }
   if (!start.duration) return { problem: 'The first note or rest takes its length from another section.' }
@@ -335,6 +335,53 @@ export function replacePassage(text, passage, typed) {
       o >= passage.first && o < passage.end
         ? undefined
         : all.reduce((sum, e) => sum + (e.offset < o || (e === all[0] && e.offset <= o) ? e.text.length - e.length : 0), o),
+  }
+}
+
+/** Every \question in the source, in order: its text, and where the mark starts and ends. */
+export function readQuestions(text) {
+  return [...blank(text).matchAll(/\\question(?![a-zA-Z])/g)].flatMap((match) => {
+    const string = readAt(/\s*"((?:\\[\s\S]|[^"\\])*)"\s*/y, text, match.index + match[0].length)
+    if (!string) return []
+    const end = match.index + match[0].length + string[0].length
+    return [{ start: match.index, end, text: string[1].replace(/\\([\s\S])/g, '$1') }]
+  })
+}
+
+// Music that braces can follow without belonging to it, unlike those after \relative c'.
+const IN_PASSING = new RegExp(
+  String.raw`(?:\||(?<!\\(?:relative|transpose\s+\S+|afterGrace|key)\s+)(?<![\w\\'",.:/-])${ITEM.source}[~()[\]]*)\s*$`,
+)
+
+/**
+ * Remove one of the marks that `readQuestions` finds, and leave its music. Braces that only held
+ * the marked notes together go too, so that the notes around them can be selected together.
+ */
+export function removeQuestion(text, { start, end }) {
+  const code = blank(text)
+  const cuts = [[start, end]]
+  if (code[end] === '{' && IN_PASSING.test(code.slice(0, start))) {
+    let close = end + 1
+    for (let depth = 1; close < code.length; close++) {
+      if (code[close] === '{') depth++
+      if (code[close] === '}' && --depth === 0) break
+    }
+    const inside = text.slice(end + 1, close)
+    // A comment before the brace would run on over what follows it.
+    const simple = code.slice(end + 1, close) === inside && inside.trim() && /^[\s|~]/.test(code.slice(close + 1))
+    if (simple) {
+      cuts[0][1] = end + 1 + inside.match(/^\s*/)[0].length
+      cuts.push([close - inside.match(/\s*$/)[0].length, close + 1])
+    }
+  }
+  let result = text
+  for (const [from, to] of [...cuts].reverse()) result = result.slice(0, from) + result.slice(to)
+  return {
+    text: result,
+    moved: (place) =>
+      place === undefined
+        ? undefined
+        : cuts.reduce((sum, [from, to]) => sum - (to <= place ? to - from : 0), place),
   }
 }
 
