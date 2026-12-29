@@ -17,8 +17,9 @@ eyGaziler = \relative c'' {
   \repeat volta 2 {
     % Source page 1
     \tempo 4 = 104
+    \bar ".|:"
     g4 d' c d4. \Tut e8 d e d c |
-    \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc \bar "||"
+    \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc |
     \NimSofyan \quarterBeams
     bfc4 \Son bfc8 c |
     d4~ d |
@@ -35,7 +36,7 @@ daglarTaslar = \relative c'' {
   \repeat volta 2 {
     \DevriHindiFour
     f4 f f8 \Tut e \Son f \Tut e f g g f e d |
-    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc \bar "||"
+    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc |
     \NimSofyan \quarterBeams
     bfc4 \Son bfc8 c |
     d4~ d |
@@ -54,14 +55,15 @@ benimAhuzarima = \relative c'' {
   \Son e8 \Tut d c bfc |
   bfc8 a c \Son bfc16 \Tut a |
   \Son a4~ a~ |
-  a4 r \bar "||"
+  a4 r
+  \bar ".|:-||"
 }
 
 dunGece = \relative c'' {
   \DevriHindiFour
   \question "Source 5.1: there is no opening repeat sign. The repeat after “taş idi” probably goes back to here"
   g4 d' c d4. \Tut e8 d e d c |
-  \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc \bar "||"
+  \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc |
   \NimSofyan \quarterBeams
   bfc4 \Son bfc8 c |
   d4~ d |
@@ -76,7 +78,7 @@ altimToprak = \relative c'' {
   \repeat volta 2 {
     \DevriHindiFour
     f4 f f8 \Tut e \Son f \Tut e f g g f e d |
-    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc \bar "||"
+    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc |
     \NimSofyan \quarterBeams
     bfc4 \Son bfc8 c |
     d4~ d |
