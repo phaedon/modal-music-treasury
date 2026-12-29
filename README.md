@@ -38,6 +38,7 @@ needs `python3`. From anywhere in the repo:
     bazel build //...                                                    # everything
     bazel build //scores/instrumental:ussak_saz-semai_neyzen-aziz-dede   # a single score
     bazel build //:site                                                  # the website
+    bazel build //lib:usul-tests                                         # the tests of the usuls
 
 Every score is made on US Letter paper and, with `_a4` added to its name, on A4. The
 build fails if the two have different numbers of pages. To fix that, adjust the
@@ -79,6 +80,7 @@ The library:
 | `makam-notation.ily` | Staff style, section names, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
+| `usul-tests.ly` | Tests that each usul's barlines, beams and patterns fit its time signature |
 | `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
 | `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
 | `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
