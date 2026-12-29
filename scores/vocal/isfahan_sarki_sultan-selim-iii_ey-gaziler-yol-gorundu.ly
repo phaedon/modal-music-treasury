@@ -61,7 +61,6 @@ benimAhuzarima = \relative c'' {
 
 dunGece = \relative c'' {
   \DevriHindiFour
-  \question "Source 5.1: there is no opening repeat sign. The repeat after “taş idi” probably goes back to here"
   g4 d' c d4. \Tut e8 d e d c |
   \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc |
   \NimSofyan \quarterBeams
