@@ -17,8 +17,11 @@ faldaBorgund = \relative c'' {
   \time 6/4
   \tempo 4 = 77
   d4 d8 d4 d8 d4 c8 bfc4. |
+  \question "All the A sharps here and in bar 4: read as bakiye, segâh's leading note, because the source has a semitone below the final. Is that the right size?"
   ab8[( bfc) c] c8[( bfc) bfc16( ab)] ab4( bfc8) bfc4( c8) |
-  d8.[ d16( efc8)] d4 d8 d4 c8 bfc4. \breathe |
+  d8.[ d16(
+  \question "Source 1.2: E koma flat, a perfect fourth above the final, as in the source. But the source's step up from D is narrower, about 150 cents against 181 here. Should it be lower?"
+  efc8)] d4 d8 d4 c8 bfc4. \breathe |
   \once \omit Staff.TimeSignature
   \time 15/8
   ab8[( bfc) c] c8[( bfc) bfc16( ab)] bfc8[( c) ab16( bfc~] bfc2.) |
