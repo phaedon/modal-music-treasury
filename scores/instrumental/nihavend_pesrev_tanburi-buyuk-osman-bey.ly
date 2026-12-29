@@ -11,7 +11,7 @@ measures={}
 sectionOne = \relative c'' {
   % Source page 16, from the fourth staff
   c4 d2 \tuplet 3/2 { c8[ bfk c] } |
-  bfk4. bfk8 f'[ g f efk] |
+  bfk4. bfk8 g'8[ f efb efk] |
   efk8[( f efk d)] d[( efk d c)] |
   bfk4 f'8[ efk] d16[( c bfk a)] bfk4 |
   r4 d8[ efk] d[ efk d c] |
