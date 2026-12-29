@@ -16,6 +16,13 @@ aside { width: 360px; overflow: auto; padding: 1rem; background: #fff; border-le
 aside p { margin: 0 0 .75rem; }
 kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #f6f6f6; }
 .selected { fill: #0a66d8; }
+#questions { margin-bottom: 1.5rem; }
+#questions h2 { margin-top: 0; }
+#questions ol { margin: 0; padding: 0; list-style: none; }
+#questions li { display: flex; align-items: flex-start; gap: .5rem; margin-bottom: .4rem; }
+#questions li button { flex: none; }
+#questions .find { flex: 1; padding: .25rem .5rem; border: 0; border-left: 4px solid #ffdb59; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+#questions .find:hover { background: #f0f0f0; }
 #diff div { margin-bottom: .75rem; }
 #diff pre, #problem pre { margin: 0; padding: .25rem .5rem; white-space: pre-wrap; font: 12px/1.5 ui-monospace, monospace; }
 #diff .before { background: #ffebe9; }
