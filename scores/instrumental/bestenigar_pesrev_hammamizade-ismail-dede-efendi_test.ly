@@ -16,7 +16,7 @@ haneOne = \relative c' {
   fb8 r c' bfc16 dfb c4. dfb8 c8. bfc16 a4~ a8 r c bfc
   bfc a a g a8. c16 bfc8 a a g fb r fb4 g
   a8 bfc a16 bfc a8 bfc c bfc16 c bfc8 c8. dfb16 c8 dfb16 e dfb8 c c16 bfc a8 bfc8. dfb16 c4~ c
-  \question "Source 1.2: faint marks could be a tie on these two notes" { c8 c } |
+  c8 c |
   g4 a16 g a8 g fb g4 dfb'16 c bfc8 c dfb c dfb e c
   dfb e f e16 g f8. afk16 g8 f e16 f e dfb c4~ c8 r g'16 afk g f
   e4 f16 g f e dfb4 e16 f e dfb c4 c16 dfb e f e dfb c dfb c bfc a8 bfc8. dfb16 c4~ c c8 c |
@@ -38,7 +38,7 @@ endLow = \relative c'' { bfc16 dfb c4 bfc8 a g fb4 | }
 
 endHigh = \relative c'' {
   c16 bfc a g fb4~ fb8 r g'16 fb eb fb eb g fb4.
-  \question "Source 2.4, 2.13: these are F sharp bakiye, but the source prints a sharp only on E" { fb8 fb fb4 } |
+  fb8 fb fb4 |
 }
 
 haneTwo = \relative c' {
@@ -81,7 +81,7 @@ haneFour = \relative c' {
   r8 fb4 g8 a bfb a cb bfb2 fb4 g8 a
   g4 a g a8 bfb a g fb4~ fb8 r d' d
   d4 c c8 d c b
-  \question "Source 3.3: takes the flat of the signature, but follows a B natural, so it may be natural too" bfc c bfc a a8. g16 fb4 r8 fb4 a8 g4 a |
+  b c b a a8. g16 fb4 r8 fb4 a8 g4 a |
   fb4. g8 a g a bfc a g fb eb r4 fb8 g
   fb4 g a4. fb8 g fb a4~ a8 r cb d
   cb8. e16 d8 cb bfb8. d16 cb8 bfb a8. cb16 bfb8 a g4. a8 g4 a8 bfb a8. g16 fb4 |
