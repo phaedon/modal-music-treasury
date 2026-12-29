@@ -194,7 +194,7 @@ MelodyForm = {
   \score {
     \new Staff <<
       \new Voice = "BreaksForm" { \TheBreaks }
-      \new Voice = "MelodyForm" { \StaffOverides \MelodyForm }
+      \new Voice = "MelodyForm" { \StaffOverrides \MelodyForm }
     >>
     \layout {
     }

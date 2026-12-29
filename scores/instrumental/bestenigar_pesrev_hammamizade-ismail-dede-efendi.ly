@@ -225,7 +225,7 @@ usulcreate = {
           \TheBreaks
         >>
         \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverides \MelodyForm
+          \StaffOverrides \MelodyForm
         >>
         \LyricsOne \LyricsTwo \LyricsThree
       >>

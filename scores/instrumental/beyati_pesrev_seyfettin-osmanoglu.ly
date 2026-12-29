@@ -99,7 +99,7 @@ UsulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
         \new Voice = "BarlinesForm" \BarlinesForm
         \new Voice = "BreaksForm" \TheBreaks
         \new Voice = "MelodyForm" <<
-          \StaffOverides
+          \StaffOverrides
           \MelodyForm
         >>
       >>
