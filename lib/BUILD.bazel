@@ -1,9 +1,16 @@
-load("@rules_lilypond//lilypond:defs.bzl", "lilypond_library")
+load("@rules_lilypond//lilypond:defs.bzl", "lilypond_library", "lilypond_pdf")
 
 lilypond_library(
     name = "lib",
     srcs = glob(["*.ily"]),
     visibility = ["//scores:__subpackages__"],
+)
+
+# Tests of the usuls. They run while LilyPond makes this PDF, and a failed one stops the build.
+lilypond_pdf(
+    name = "usul-tests",
+    srcs = ["usul-tests.ly"],
+    deps = [":lib"],
 )
 
 # The website looks up titles, composers and usul patterns here.

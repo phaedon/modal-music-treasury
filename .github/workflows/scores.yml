@@ -40,7 +40,7 @@ jobs:
       - name: Test the score editor
         run: node --test editor/source.test.mjs editor/worker/worker.test.mjs
 
-      # Fails on any LilyPond warning.
+      # Fails on any LilyPond warning, or if a test in lib/usul-tests.ly fails.
       - run: bazel build //...
 
       - name: Attach PDFs to this run

@@ -9,6 +9,8 @@ the build.
   yourself, follow every step of `.github/agents/correct-score.agent.md`.
 - Build with `bazel build //...`. LilyPond warnings are errors: fix the cause, never
   the check.
+- `lib/usul-tests.ly` tests every usul in that build. If one of its tests fails, fix the usul,
+  not the test.
 - Run `tools/format_scores.py` on any score you change.
 - The key signature doesn't change note names. Each note carries its own accidental, and
   `fb` is F *sharp* bakiye.
