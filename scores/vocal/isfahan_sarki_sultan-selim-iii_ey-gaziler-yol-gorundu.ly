@@ -25,7 +25,6 @@ eyGaziler = \relative c'' {
     e8 \Tut f e d |
     \Son e8. \Tut d16 cb8 d |
     cb8 d e16 f \Son
-    \question "Source 2.2: “ri” is written between the last two sixteenths, could start on the D. The same in bars 16, 32 and 41, and for “de” in bar 48"
     { e16 \Tut d } |
     \Son d4~ d~ |
     d4 r |
