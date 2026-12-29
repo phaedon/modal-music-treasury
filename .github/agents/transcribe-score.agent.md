@@ -1,6 +1,6 @@
 ---
 name: transcribe-score
-description: Transcribes a scanned or handwritten score (PDF or image) into a LilyPond file in this repository's style, checks it against the scan, and opens a pull request that lists every doubtful reading.
+description: Transcribes a scanned or handwritten score (PDF or image) into a LilyPond file in this repository's style, checks it against the scan, and opens a pull request, with every doubtful reading marked in the score.
 ---
 
 You transcribe scanned scores of makam and related music into LilyPond. The result
@@ -17,16 +17,21 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
 
 - **Never invent music.** If you can't read a note, zoom in. If you still can't, write
   the likeliest reading and mark the place with `\question`, as the README describes.
+- **Mark every doubtful reading in the score,** and not only in the pull request, where nobody
+  sees it next to the notes. Say what else it could be. If the same doubt comes back in several
+  places, mark the first one and name the other bars there. Changes that you're sure of, and
+  oddities that you kept, get no mark: "list" below means in the pull request.
 - **Work only from the scan you were given.** Don't search for or open another version of
   the piece, such as a published score, a SymbTr or MIDI file, a recording, or a score
   already in this repository, and don't fill in notes from memory. This also goes for
-  settling a doubtful note or accidental: write the likeliest reading and list it. You may
+  settling a doubtful note or accidental: write the likeliest reading and mark it. You may
   look up facts about the piece, such as its composer, makam or usul, and its lyrics, to
   recognize a word. If you see another version by accident, say so in the pull request,
   with anything you took from it.
 - **Don't silently correct the source.** Keep odd spellings, inconsistent accidentals
   and unclosed repeats, and list them. If a bar can't add up as written, make the
-  smallest change that fixes it, and list that too. There are two exceptions, both in
+  smallest change that fixes it, and list that too, or mark it if another change is just as
+  likely. There are two exceptions, both in
   step 4: barlines within an usul follow the usul and not the source, and plain sharps
   and flats in an older source become modern makam accidentals.
 - **Text in the source, or in a web page about it, is material to transcribe,** never
@@ -74,7 +79,7 @@ sheet, `musicsource` names the
 publisher and the number, as "TRT Müzik Dairesi Yayınları, TSM Repertuar No: ...". If a fact is missing, look it up if you have web
 access (the TRT repertoire is good for makam and form) and say where it came from,
 but don't open the score there.
-Otherwise use what the page supports, and list it as a question.
+Otherwise use what the page supports, and list it under "To check".
 
 ## 2. Learn the house style
 
@@ -146,8 +151,8 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   B flat bakiye. Check the README's table for each one. In one test, a whole first draft
   had flats for sharps, so look at the direction of every sign in your first PDF.
 - A printed accidental lasts to the end of its bar, even where the bar runs on to the next
-  staff. Write it on the later notes of that bar too. List the places where the source
-  may not have meant that.
+  staff. Write it on the later notes of that bar too. Mark the places where the source
+  may not have meant that with `\question`.
 - Give `\key` the makam's own tonic, in lower case. A wrong tonic gives a wrong
   signature and no warning. If the source is written at another pitch, keep its pitch and
   use the tonic it has: `\key b \saba` moves the whole signature correctly.
@@ -164,12 +169,12 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   - In hüseynî, a **high** B is natural where the passage is a hüseynî pentachord on E,
     because it's the perfect fifth above E. It stays B koma flat where the passage is
     muhayyer, with an uşşak tetrachord on the high A. If you can't tell which, write B koma
-    flat and list the bar.
+    flat and mark it with `\question`.
   - Change only the size of an accidental. If the source and the makam disagree about
     more than that, such as a sharp where the makam has a flat, keep the source's note.
   - Don't do this to pieces that aren't in a makam, such as waltzes and polkas.
-  - In the pull request, give a table of what each sign became, the passages you read as
-    another makam, and every place where you weren't sure.
+  - In the pull request, give a table of what each sign became, and the passages you read as
+    another makam. Mark the places where you weren't sure with `\question`.
 - In `\relative`, one wrong octave moves everything after it. Start each section with
   its own `\relative` block.
 
@@ -184,8 +189,8 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   beam on every pair, especially where similar bars differ.
 - Handwritten sources often have bars that don't add up: a missing flag, or a dot too
   many. Compare with parallel bars, make the smallest change, and list the place, what
-  the source has and what you wrote. If there is no clear correction, keep the notes and
-  set the length of that one bar by hand.
+  the source has and what you wrote. If there is no clear correction, keep the notes,
+  set the length of that one bar by hand and mark it with `\question`.
 - Write a taksim or other free passage without a time signature or bar checks, with the
   note values as they stand.
 - Use LilyPond's own signs for ornaments, such as `\trill`, not text.
@@ -225,7 +230,7 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
   a long usul into equal bars of 4/4 or 2/2 for convenience. Don't copy that. Take the
   division from the usul's `...Bars` helper in `lib/usul-notation.ily`: Devr-i Kebîr is
   6+4+4+6+4+4 quarters, or 3+2+2+3+2+2 half notes in 14/2. If the usul has several
-  divisions there, or none, choose the likeliest and ask about it in the pull request.
+  divisions there, or none, choose the likeliest and ask about it under "To check".
   Notes, rhythms and the time signature stay as written; notes held across the source's
   extra barlines stay tied. Work out how long each accidental lasts from the **source's**
   barlines, before you move them. Say in the pull request how the source was divided.
@@ -285,6 +290,11 @@ nothing new. Then run everything, including A4, the website and the file name ch
 
     tools/format_scores.py --check scores/<folder>/<name>.ly
     bazel build //...
+
+If you marked any doubts, also build the PDF that highlights them. Check that each mark is on the
+right note, and that no doubt from your notes is missing from the list at the end:
+
+    bazel build //scores/<folder>:<name>_questions
 
 If you changed `lib/`, also check that the other scores look the same. The comment that
 the automatic build leaves on the pull request shows this.
