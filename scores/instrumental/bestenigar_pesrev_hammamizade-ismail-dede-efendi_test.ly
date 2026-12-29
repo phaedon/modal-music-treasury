@@ -63,12 +63,12 @@ haneThree = \relative c'' {
 haneThreeEndOne = \relative c''' {
   a4 bfc8 a g a bfc4 bfc8. a16 bfc8 c
   bfc c bfc a a bfc a g g a g fb fb4 a8. bfc16 a8 g16 a g8 fb16 g fb e fb8
-  \question "Source 2.8: the sign is faded, read as natural" d4 |
+  d4 |
 }
 
 haneThreeEndTwo = \relative c''' {
   a4 bfk8 a g4 afk8 g f4.
-  \question "Source 2.9: read as A flat küçük mücenneb, carried over the staff break" afk8
+  afk8
   g4. afk8 f4. g8 e4. r8 dfb8. c16 bfc8 c bfc dfb c4~ c c8 c |
 }
 
