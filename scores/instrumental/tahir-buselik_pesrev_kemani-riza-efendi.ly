@@ -186,7 +186,7 @@ UsulFormMidi = \repeat unfold 8 {
       \new Voice = "BarlinesForm" { \BarlinesForm }
       \new Voice = "TheBreaks" { \TheBreaks }
       \new Voice = "MelodyForm" {
-        \transpose g g { \StaffOverides \MelodyForm }
+        \transpose g g { \StaffOverrides \MelodyForm }
       }
       \LyricsOne \LyricsTwo \LyricsThree
     >>

@@ -40,9 +40,6 @@ StaffOverrides = {
   \override Score.RehearsalMark.font-size = #-0.1
 }
 
-% The old spelling, which existing scores use.
-StaffOverides = \StaffOverrides
-
 %%%%%%%%%% Tuplets
 
 % Brackets above the staff, one for each quarter note. Goes before a \tuplet.

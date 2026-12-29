@@ -125,7 +125,7 @@ LyricsPrint = \markup {
         \new Voice = "BarlinesForm" \BarlinesForm
         \new Voice = "BreaksForm" \TheBreaks
         \new Voice = "MelodyForm" <<
-          \StaffOverides
+          \StaffOverrides
           \MelodyForm
         >>
         \LyricsOne
