@@ -250,7 +250,7 @@ build stops if a pattern doesn't add up to its time signature.
 
 Some usuls in the library aren't on the page, because they have no pattern yet or only
 a copy of another usul's: Beste Devr-i Revân, Darb-ı Fetîh, Darbeyn, Evsat, Karşılama,
-Lenk Fahte, Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
+Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
 
 ## Seeing what changed
 

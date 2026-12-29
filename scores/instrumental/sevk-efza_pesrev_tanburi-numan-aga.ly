@@ -82,7 +82,7 @@ HaneFour = \relative c' {
 
 BarlinesForm = {
   % The second ending repeats the last part of the usul.
-  \repeat unfold 4 { \dottedBars 2 4,6,4,6,6,6,4,4,4,4 s2*4 }
+  \repeat unfold 4 { \AgirSakilBars s2*4 }
 }
 
 TheBreaks = {
