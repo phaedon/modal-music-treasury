@@ -715,7 +715,7 @@ BesteDevriRevanPattern = \drummode {
 
 %%%%%%%%%% Evsat: 5+4+4+5+4+4
 
-Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1 }
+Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1,2,2,2,2,2,2,1,2,2,2,2 }
 EvsatBars = \dottedBars 8 5,4,4,5,4,4
 
 EvsatPattern = \drummode {
