@@ -4,9 +4,6 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-% The source writes the usul in 5/4, not 10/8.
-aksakSemaiQuarters = { \time 5/4 }
-
 partOne = \relative c'' {
   % Source page 62
   a4 d8 e8.[ d16] e16[ g] fb[ g] e4 c8 |
@@ -89,7 +86,8 @@ breaksForm = {
 }
 
 melodyForm = {
-  \aksakSemaiQuarters
+  % The source writes the usul in 5/4, not 10/8
+  \usul AksakSemai 5/4
   \key a \huseyni
   \bar ".|:"
   \partOne

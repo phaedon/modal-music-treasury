@@ -21,6 +21,38 @@ quarterBeams = {
   \set Timing.beamExceptions = #'()
 }
 
+%%%%%%%%%% Time signatures
+
+% The same usul can be written in several time signatures. Each one has its own line:
+%
+%   \usulTime AksakSemai 10/8 2,1,2,2,2,1
+%   \usulTime AksakSemai 5/4 1,1,1,1,1
+%
+% The numbers are how to group the beams, in beats of that time signature.
+#(define usul-times '())
+
+usulTime =
+#(define-void-function (name signature beams) (symbol? fraction? number-list?)
+   (set! usul-times (acons (cons name signature) beams usul-times)))
+
+% \usul AksakSemai 5/4 is the time signature and beams of an usul. It's an error if the usul
+% has no such time signature.
+usul =
+#(define-music-function (name signature) (symbol? fraction?)
+   (let ((beams (assoc-ref usul-times (cons name signature))))
+     (if beams
+         #{ \time #beams #signature #}
+         (let ((known (filter-map
+                       (lambda (entry)
+                         (and (eq? name (caar entry))
+                              (format #f "~a/~a" (cadar entry) (cddar entry))))
+                       (reverse usul-times))))
+           (ly:parser-error
+            (format #f "The usul ~a has no time signature ~a/~a, only: ~a"
+                    name (car signature) (cdr signature) (string-join known ", "))
+            (*location*))
+           #{ \time #signature #}))))
+
 %%%%%%%%%% Barlines
 
 % The full barlines come from \time. These are the dotted ones, inside an usul.

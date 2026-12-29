@@ -11,7 +11,10 @@
 %%   \HafifKantemir  the pattern in Kantemir's treatise, in shorter note values
 %%
 %% A number at the end of a name (Eight, Four, Two...) is for the same usul in other note
-%% values. The website's usul page reads the patterns from this file; see site/usuls.py.
+%% values. Aksak Semâi does this without extra names: \usul AksakSemai 5/4 is the usul in
+%% another of the time signatures listed for it here.
+%%
+%% The website's usul page reads the patterns from this file; see site/usuls.py.
 
 \version "2.26.0"
 
@@ -322,7 +325,9 @@ AgirZeybek = { \time 9/4 \quarterBeams }
 
 %%%%%%%%%% Aksak Semâi: 5+5
 
-AksakSemai = { \time 10/8 \set Timing.beatStructure = 2,1,2,2,2,1 }
+\usulTime AksakSemai 10/8 2,1,2,2,2,1
+\usulTime AksakSemai 5/4 1,1,1,1,1
+AksakSemai = \usul AksakSemai 10/8
 
 AksakSemaiPattern = \drummode {
   kdl4^\DUUM kdl8^\TE

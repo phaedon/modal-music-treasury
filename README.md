@@ -151,6 +151,7 @@ wrong signature, and no warning.
 | | Example |
 | --- | --- |
 | Usul | `\AksakSemai` |
+| Usul in another time signature | `\usul AksakSemai 5/4` |
 | Barlines within an usul | `\DevriKebirBars` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 | Section name | `\Hane "I." ""`, `\Hane "IV." \SenginSemaiText` |
