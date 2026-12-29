@@ -42,5 +42,29 @@ def write_json(name, value):
     (OUT / name).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
 
 
-write_json("versions.json", [{"branch": "main", "changed": [], "service": SERVICE}])
+# Browsers may keep a file for ten minutes. So the page's own files get new addresses too, and
+# versions.json says which page is the latest: see loadLatestPage in app.mjs.
+digest = hashlib.sha256()
+for name, file in sorted(FILES.items()):
+    if name not in texts:
+        digest.update(name.encode() + hashlib.sha256(Path(file).read_bytes()).digest())
+page = digest.hexdigest()[:16]
+
+
+def add_page(name, *links):
+    """Add the version of the page to the links in a file."""
+    text = (OUT / name).read_text(encoding="utf-8")
+    for link in links:
+        before, quote = link[:-1], link[-1]
+        if text.count(link) != 1:
+            sys.exit(f"{name} should have {link} once.")
+        text = text.replace(link, f"{before}?page={page}{quote}")
+    (OUT / name).write_text(text, encoding="utf-8")
+
+
+add_page("index.html", 'href="style.css"', 'src="app.mjs"')
+add_page("app.mjs", "from './source.mjs'")
+
+main = {"branch": "main", "changed": [], "service": SERVICE, "page": page}
+write_json("versions.json", [main])
 write_json("scores.json", {"commit": version, "scores": scores(texts)})

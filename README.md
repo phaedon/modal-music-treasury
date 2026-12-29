@@ -68,7 +68,7 @@ the shared library as `lib/makam-includes.ily`.
 | `lib/` | Shared library |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
-| `tools/` | The score formatter, the script for `names.toml`, and the before-and-after comparison of PDFs |
+| `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 
 The library:
@@ -82,6 +82,7 @@ The library:
 | `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
 | `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
 | `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
+| `questions.ily` | `\question`, which marks doubtful places for whoever checks the score |
 | `makam-text.ily` | Other words with diacritics, such as "Hâne" and "Usûlü:" |
 
 Note names, accidentals and makam key signatures come from `turkish-makam.ly`,
@@ -165,6 +166,22 @@ with the usul's groups, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. The full 
 from the time signature. When a second ending replaces only the end of a cycle, put `\partial`
 before it, with its length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
 
+**Doubtful places** are marked with `\question` before the note, or before several in braces.
+Begin with the place in the source, as `page.staff`:
+
+```lilypond
+\question "Source 2.8: the sign is faded, could be sharp" d4
+\question "Source 1.2: faint marks could be a tie" { c8 c }
+```
+
+This prints nothing in the score, so it can stay until someone knows the answer. Then delete
+`\question` and its text. To see the places highlighted, with a list of the questions at the end:
+
+    bazel build //scores/instrumental:NAME_questions
+
+The [score editor](editor/README.md) highlights them too. If a question isn't about a note,
+such as a missing repeat sign, put it before the nearest one.
+
 ### Adding a name
 
 Makams, forms, usuls, composers and poets are in `lib/names.toml`, one on each line, in
@@ -209,7 +226,8 @@ easiest to find; in a long usul, one phrase per line may read better.
 GitHub Actions runs `bazel build //...` on every pull request and every push to `main`
 (see `.github/workflows/scores.yml`).
 
-- **Pull requests:** a comment links to the PDFs of new scores, and lists the pages of
+- **Pull requests:** a comment links to the PDFs of new scores, with their open questions and a
+  PDF that highlights them (see `\question` [above](#writing-a-score)). It also lists the pages of
   existing ones that look different, with a
   [before-and-after report](#seeing-what-changed). It's updated after every build. All the
   PDFs together are attached to the workflow run as `scores`.
@@ -232,7 +250,7 @@ build stops if a pattern doesn't add up to its time signature.
 
 Some usuls in the library aren't on the page, because they have no pattern yet or only
 a copy of another usul's: Beste Devr-i Revân, Darb-ı Fetîh, Darbeyn, Evsat, Karşılama,
-Lenk Fahte, Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
+Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
 
 ## Seeing what changed
 

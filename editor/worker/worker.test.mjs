@@ -21,17 +21,31 @@ const PATH = 'vocal/a_b_c.ly'
 const BEFORE = "% ş\nx = \\relative c' { a'4 b }\n"
 const AFTER = "% ş\nx = \\relative c' { a'4 c }\n"
 
+const PULL = {
+  number: 5,
+  title: 'Add A',
+  url: 'https://github.com/owner/scores/pull/5',
+  headRefName: 'copilot/add-a',
+  headRefOid: 'head-sha',
+  isCrossRepository: false,
+  files: { nodes: [{ path: `scores/${PATH}`, changeType: 'ADDED' }, { path: 'lib/x.ily', changeType: 'MODIFIED' }] },
+}
+
 let calls
 let github // what the pretend GitHub has
 beforeEach(() => {
   calls = []
-  github = { file: BEFORE, refs: [], user: { id: 12, login: 'reader' }, fail: undefined }
+  github = {
+    editors: '# People\n\nSomeone\nReader # that is them\n',
+    pulls: [PULL],
+    file: BEFORE, refs: [], user: { id: 12, login: 'reader' }, fail: undefined,
+  }
 })
 
 globalThis.fetch = async (url, { method = 'GET', headers, body } = {}) => {
-  const { pathname } = new URL(url)
+  const { pathname, searchParams } = new URL(url)
   const data = body && JSON.parse(body)
-  calls.push({ method, pathname, headers, data })
+  calls.push({ method, pathname, ref: searchParams.get('ref'), headers, data })
   const ok = (value) => Response.json(value)
   if (github.fail === `${method} ${pathname}`) return Response.json({ message: 'no' }, { status: 422 })
   if (pathname === '/login/oauth/access_token')
@@ -42,6 +56,12 @@ globalThis.fetch = async (url, { method = 'GET', headers, body } = {}) => {
   if (pathname.endsWith('/pulls') && method === 'GET')
     return ok(github.refs.map((ref) => ({ head: { ref } })))
   if (pathname.endsWith('/pulls')) return ok({ html_url: 'https://github.com/owner/scores/pull/1' })
+  if (pathname === '/graphql')
+    return ok(github.pulls ? { data: { repository: { pullRequests: { nodes: github.pulls } } } } : { errors: [] })
+  if (pathname.endsWith('/.github/score-editors.txt'))
+    return github.editors === undefined
+      ? Response.json({ message: 'Not Found' }, { status: 404 })
+      : ok({ content: Buffer.from(github.editors).toString('base64') })
   if (pathname.includes('/contents/') && method === 'GET')
     return github.file === undefined
       ? Response.json({ message: 'Not Found' }, { status: 404 })
@@ -80,7 +100,8 @@ async function send(change = {}, { token, origin = 'https://reader.example' } = 
   )
   return { status: response.status, ...(await response.json()) }
 }
-const writes = () => calls.filter((c) => c.method !== 'GET' && !c.pathname.startsWith('/app/'))
+const writes = () =>
+  calls.filter((c) => c.method !== 'GET' && !c.pathname.startsWith('/app/') && c.pathname !== '/graphql')
 
 test('signs a reader in', async () => {
   const { cookie, address } = await start()
@@ -149,6 +170,8 @@ test('refuses what the editor can’t do', async () => {
     [{ note: 'x'.repeat(3000) }, 400],
     [{ title: '@#' }, 400],
     [{ note: 3 }, 400],
+    [{ branch: 3 }, 400],
+    [{ branch: 'copilot/add-a', after: AFTER.replace('c }', '\\evil c }') }, 400],
     [{ after: 'x'.repeat(1_000_001) }, 413],
   ]) {
     const result = await send(change)
@@ -207,4 +230,76 @@ test('answers the browser’s question before a request', async () => {
   assert.equal(response.status, 204)
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://reader.example')
   assert.equal((await ask('https://evil.example')).status, 403)
+})
+
+test('lists the open pull requests with scores, except those from forks', async () => {
+  github.pulls = [
+    PULL,
+    { ...PULL, isCrossRepository: true },
+    { ...PULL, files: { nodes: [{ path: 'lib/x.ily', changeType: 'MODIFIED' }] } },
+    { ...PULL, files: { nodes: [{ path: `scores/${PATH}`, changeType: 'DELETED' }] } },
+    { ...PULL, files: null },
+  ]
+  const response = await visit('/pulls')
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), 'https://reader.example')
+  assert.deepEqual(await response.json(), [
+    {
+      number: 5,
+      title: 'Add A',
+      url: PULL.url,
+      branch: 'copilot/add-a',
+      commit: 'head-sha',
+      files: 'https://raw.githubusercontent.com/owner/scores/head-sha/',
+      changed: [PATH],
+    },
+  ])
+  // GitHub isn't asked again for a minute, unless a correction was added.
+  calls = []
+  await visit('/pulls')
+  assert.deepEqual(calls, [])
+  github.pulls = [PULL]
+  await send({ branch: 'copilot/add-a' })
+  github.pulls = undefined
+  assert.equal((await visit('/pulls')).status, 502)
+})
+
+test('adds a correction to an open pull request, for people on the list', async () => {
+  const note = 'See @someone, fixes #3, closes GH-4 and https://github.com/owner/scores/issues/5'
+  const result = await send({ branch: 'copilot/add-a', note })
+  assert.deepEqual(result, { status: 200, url: PULL.url })
+  const [commit, ...others] = writes()
+  assert.deepEqual(others, [])
+  assert.equal(commit.method, 'PUT')
+  assert.equal(commit.pathname, `/repos/owner/scores/contents/scores/${PATH}`)
+  assert.equal(commit.data.branch, 'copilot/add-a')
+  assert.equal(commit.data.sha, 'file-sha')
+  assert.equal(commit.data.author.name, 'reader')
+  assert.equal(Buffer.from(commit.data.content, 'base64').toString(), AFTER)
+  assert.doesNotMatch(commit.data.message, /[@#]\w|GH-|:\/\//)
+  assert.equal(calls.find((c) => c.pathname.includes('/scores/vocal/')).ref, 'copilot/add-a')
+  assert.equal(calls.find((c) => c.pathname.endsWith('editors.txt')).ref, 'main')
+})
+
+test('refuses to add to a pull request for anyone else', async () => {
+  for (const editors of ['', '# reader', 'reader2\nareader', 'rea der', undefined]) {
+    github.editors = editors
+    assert.equal((await send({ branch: 'copilot/add-a' })).status, 403, editors)
+  }
+  assert.deepEqual(writes(), [])
+  assert.equal((await send({ branch: 'main' })).status, 200) // which opens a new pull request
+})
+
+test('adds only to a score of an open pull request of this repository', async () => {
+  for (const [pull, status] of [
+    [{ isCrossRepository: true }, 404],
+    [{ headRefName: 'other' }, 404],
+    [{ files: { nodes: [{ path: 'scores/vocal/d_e_f.ly', changeType: 'ADDED' }, ...PULL.files.nodes.slice(1)] } }, 400],
+  ]) {
+    github.pulls = [{ ...PULL, ...pull }]
+    assert.equal((await send({ branch: 'copilot/add-a' })).status, status)
+  }
+  github.pulls = [PULL]
+  github.file = `${BEFORE}% newer`
+  assert.equal((await send({ branch: 'copilot/add-a' })).status, 409)
+  assert.deepEqual(writes(), [])
 })

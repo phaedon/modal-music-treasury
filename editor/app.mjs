@@ -7,6 +7,8 @@ import {
   moveNote,
   readNotes,
   readPassage,
+  readQuestions,
+  removeQuestion,
   replacePassage,
   setAccidental,
 } from './source.mjs'
@@ -19,7 +21,9 @@ const $ = (id) => document.getElementById(id)
 const compiler = createReusableCompiler()
 
 const drafts = new Map() // the scores opened earlier, with their changes
-let version // { branch, commit, changed }, and for a pull request { number, title, url }
+// { branch, commit, changed, scores }, and for a pull request { number, title, url }. On the website also
+// the `service` that takes corrections and, for a pull request, the address of its `files`.
+let version
 let current // the path of the score on the page
 let openings = 0 // how many times a score has been opened
 let original
@@ -30,12 +34,14 @@ let state
 let undos = []
 let heads = [] // the note heads and rests on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
+let asked = [] // for each question in the source: its { order, bars } on the page, if known
 let engraving = false
 let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
 
-const get = async (path) => {
-  const response = await fetch(path)
+/** A file as it is now, and not a copy that the browser kept, unless `cache` allows that. */
+const get = async (path, cache = 'no-cache') => {
+  const response = await fetch(path, { cache })
   if (!response.ok) {
     const { problem } = await response.json().catch(() => ({}))
     throw new Error(problem ?? `${path}: ${response.status}`)
@@ -43,14 +49,17 @@ const get = async (path) => {
   return response.text()
 }
 
+/** A file from the commit of a version. It never changes, so the browser may keep it. */
+const getAt = ({ files, commit }, path) => get(files ? files + path : `at/${commit}/${path}`, 'default')
+
 /** The library files that scores include, from the same commit as the scores. */
-async function loadLibrary(commit) {
+async function loadLibrary(from) {
   const main = 'lib/makam-includes.ily'
-  const source = await get(`at/${commit}/${main}`)
+  const source = await getAt(from, main)
   const names = [...source.matchAll(/^\\include "([^"]+)"/gm)]
     .map((m) => m[1])
     .filter((name) => name !== 'turkish-makam.ly') // ships with LilyPond
-  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await get(`at/${commit}/lib/${n}`)]))
+  const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await getAt(from, `lib/${n}`)]))
   return Object.fromEntries([
     [main, source],
     ...parts,
@@ -64,9 +73,12 @@ function readLog(logs, text) {
   for (let i = text.indexOf('\n'); i >= 0; i = text.indexOf('\n', i + 1)) lines.push(i + 1)
   const notes = new Map()
   const signatures = []
+  const questions = []
   for (const log of logs) {
     const [tag, kind, ...rest] = log.trim().split(' ')
     if (tag !== '@editor') continue
+    if (kind === 'question')
+      questions[Number(rest[0])] = { order: questions.filter(Boolean).length, bars: rest.slice(1) }
     if (kind === 'key') signatures.push({ when: Number(rest[0]), names: rest.slice(1) })
     if ((kind === 'note' || kind === 'rest') && rest[5].endsWith('/score.ly')) {
       const [index, line, column, when, space] = rest.map(Number)
@@ -75,7 +87,7 @@ function readLog(logs, text) {
       notes.set(index, { place, when, space: space * POINTS_PER_MM, elements: [], accidentals: [] })
     }
   }
-  return { notes, signatures: signatures.sort((a, b) => a.when - b.when) }
+  return { notes, questions, signatures: signatures.sort((a, b) => a.when - b.when) }
 }
 
 /** Put the pages on screen, and find the note heads and rests by their colors. See settings.ily. */
@@ -124,12 +136,14 @@ async function engrave() {
           backend: 'cairo',
         })
         if (stale()) continue
-        const { notes, signatures } = readLog(logs, text)
+        const { notes, questions, signatures } = readLog(logs, text)
         heads = showPages(output, notes)
         keys = signatures
+        asked = questions
         engraved = text
         state.places = [...new Set(heads.map((head) => head.place))]
         $('problem').hidden = true
+        showQuestions()
         $('status').textContent = `Engraved in ${((performance.now() - start) / 1000).toFixed(1)} s`
         showSelection()
       } catch (error) {
@@ -188,6 +202,51 @@ function showAccidentals(note) {
     button.setAttribute('aria-pressed', String(note?.name.slice(1) === button.dataset.suffix))
     button.querySelector('code').textContent = note ? note.name[0] + button.dataset.suffix : ''
   }
+}
+
+/** The open questions, in the order of the score and with the numbers that they have there. */
+function showQuestions() {
+  const known = (i) => asked[i] ?? { order: Infinity, bars: [] }
+  const questions = readQuestions(state.text)
+    .map((question, i) => ({ ...question, i, ...known(i) }))
+    .sort((a, b) => (a.order === b.order ? a.i - b.i : a.order - b.order))
+  $('questions').hidden = questions.length === 0
+  $('questions').querySelector('ol').replaceChildren(
+    ...questions.map((question, n) => {
+      const item = document.createElement('li')
+      const find = document.createElement('button')
+      find.className = 'find'
+      const where = document.createElement('b')
+      const bars = question.bars.length
+        ? `${question.bars.length > 1 ? 'Bars' : 'Bar'} ${question.bars.join(', ')}: `
+        : ''
+      where.textContent = `${n + 1}. ${bars}`
+      find.append(where, question.text)
+      find.addEventListener('click', () => findQuestion(question))
+      item.append(find)
+      const done = document.createElement('button')
+      done.textContent = 'Answered'
+      done.setAttribute('aria-label', `Answered: ${question.text}`)
+      done.addEventListener('click', () => answerQuestion(question))
+      item.append(done)
+      return item
+    }),
+  )
+}
+
+/** Select the first note or rest that a question is about, and show it. */
+function findQuestion({ end }) {
+  const place = state.places.filter((p) => p >= end).sort((a, b) => a - b)[0]
+  if (place === undefined) return
+  select(place)
+  heads.find((head) => head.place === place)?.elements[0].scrollIntoView({ block: 'center' })
+  $('pages').focus({ preventScroll: true })
+}
+
+function answerQuestion(question) {
+  closeReplace()
+  asked = asked.toSpliced(question.i, 1)
+  apply(removeQuestion(state.text, question))
 }
 
 function showChanges() {
@@ -269,6 +328,7 @@ function apply(change) {
         element.setAttribute('opacity', '0.25')
   }
   showSelection()
+  showQuestions()
   showChanges()
   engrave()
 }
@@ -280,7 +340,10 @@ function undo() {
   // The heads move back when LilyPond has redrawn the page.
   for (const head of heads) head.place = previous.back.get(head.place)
   state = previous.state
+  // If a question came back, their bars are known again when LilyPond has redrawn the page.
+  if (readQuestions(state.text).length !== asked.length) asked = []
   showSelection()
+  showQuestions()
   showChanges()
   engrave()
 }
@@ -494,6 +557,7 @@ function signIn() {
   const changed = [...drafts].filter(([, draft]) => draft.original !== draft.state.text)
   store('waiting', {
     nonce,
+    branch: version.branch,
     score: $('score').value,
     title: $('pr-title').value,
     note: $('pr-note').value,
@@ -604,7 +668,7 @@ async function openScore(path) {
   let draft = drafts.get(scoreKey())
   if (!draft) {
     current = undefined // there is nothing to keep until it has loaded
-    const text = await get(`at/${version.commit}/scores/${path}`)
+    const text = await getAt(version, `scores/${path}`)
     if (opening !== openings) return // another score was chosen in the meantime
     current = path
     draft = {
@@ -617,10 +681,12 @@ async function openScore(path) {
   engraved = undefined
   heads = []
   keys = []
+  asked = []
   $('pages').replaceChildren()
   $('pages').scrollTop = 0
   $('problem').hidden = true
   showSelection()
+  showQuestions()
   showChanges()
   running?.abort() // the last score can take seconds
   await engrave()
@@ -648,22 +714,61 @@ function showScores(scores, changed) {
 }
 
 let versions
+let unlisted = false // whether the open pull requests couldn't be loaded
 let choices = 0 // how many times a version has been chosen
+
+/** What the menu shows for a score. A new one goes by the name of its file. */
+function scoreOf(path, published) {
+  const [title, ...others] = path
+    .split('/')[1]
+    .replace(/\.ly$/, '')
+    .split('_')
+    .map((part) => part[0].toUpperCase() + part.slice(1).replaceAll('-', ' '))
+  return published.find((score) => score.path === path) ?? { path, title, composer: others.join(' – ') }
+}
+
+/**
+ * On the website, the browser may have kept this page from before an update. Then load it again.
+ * Only once for each update: the website's own copies can be out of step for a moment.
+ */
+async function loadLatestPage() {
+  const { page } = versions[0]
+  if (!page || page === new URL(import.meta.url).searchParams.get('page')) return
+  if (stored('page') === page) return
+  store('page', page)
+  location.reload()
+  await new Promise(() => {}) // do nothing more here
+}
+
+/** On the website, the open pull requests come from the service. Without them, main still works. */
+async function addPullRequests() {
+  const { service } = versions[0]
+  if (!service) return
+  try {
+    const pulls = JSON.parse(await get(`${service}/pulls`))
+    versions.push(...pulls.map((pull) => ({ ...pull, service })))
+  } catch (error) {
+    unlisted = true
+    console.warn('No pull requests:', error)
+  }
+}
 
 /** Show the scores of main or a pull request, as they are on GitHub now. */
 async function openVersion(branch, path) {
   const choice = ++choices
   const chosen = versions.find((v) => v.branch === branch)
+  if (!chosen && unlisted)
+    throw new Error('The open pull requests couldn’t be loaded. Check your connection, then reload the page.')
   if (!chosen) throw new Error(`There is no open pull request with scores from the branch ${branch}.`)
   $('version').value = branch
   $('status').textContent = 'Getting the scores from GitHub…'
-  let { commit } = chosen
-  if (!commit) {
+  if (!chosen.scores) {
     const latest = JSON.parse(await get(`scores.json?${new URLSearchParams({ branch })}`))
-    Object.assign(chosen, latest)
-    commit = latest.commit
+    // The website only knows main. For a pull request it shows the scores that this one changes.
+    if (chosen.files) chosen.scores = chosen.changed.map((path) => scoreOf(path, latest.scores))
+    else Object.assign(chosen, latest)
   }
-  const library = await loadLibrary(commit)
+  const library = await loadLibrary(chosen)
   if (choice !== choices) return
   closeReplace()
   if (version) keepDraft()
@@ -692,12 +797,14 @@ $('version').addEventListener('change', () => {
 })
 
 try {
+  versions = JSON.parse(await get('versions.json'))
+  await loadLatestPage()
   const preloaded = compiler.preload({
     onProgress: ({ loadedBytes, totalBytes }) => {
       $('status').textContent = `Loading LilyPond… ${Math.round((100 * loadedBytes) / totalBytes)}%`
     },
   })
-  versions = JSON.parse(await get('versions.json'))
+  await addPullRequests()
   $('version').append(
     ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
   )
@@ -705,7 +812,7 @@ try {
   await preloaded
   const asked = new URLSearchParams(location.search)
   const waiting = returnFromSignIn()
-  await openVersion(asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
+  await openVersion(waiting?.branch ?? asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
   if (waiting) {
     openProposal()
     if (!$('proposal-form').hidden) {

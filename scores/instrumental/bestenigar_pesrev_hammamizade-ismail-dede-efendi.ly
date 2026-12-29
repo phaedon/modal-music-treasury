@@ -98,13 +98,6 @@ mulazimeLast = \relative c'' {
 
 MulazimeMark = \HaneNoText \MulazimeText ""
 
-% An accidental lasts only as far as the next dotted barline.
-forgetAccidentals =
-\context Staff \applyContext
-#(lambda (context)
-   (ly:context-set-property! context 'localAlterations
-                             (ly:context-property context 'keyAlterations)))
-
 % One cycle, divided as the usul is: 3+2+2+3+2+2 half notes. The source has a dotted
 % barline after every two.
 CycleBars = {
@@ -232,7 +225,7 @@ usulcreate = {
           \TheBreaks
         >>
         \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverides \MelodyForm
+          \StaffOverrides \MelodyForm
         >>
         \LyricsOne \LyricsTwo \LyricsThree
       >>

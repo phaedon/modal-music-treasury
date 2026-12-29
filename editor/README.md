@@ -4,12 +4,18 @@ Click a note in the browser, move it with the arrow keys, and choose its acciden
 remove or change notes and rests, shift-click to select some, press Enter and type. The note
 moves at once, and LilyPond, which also runs in the browser, redraws the page.
 
+If the score has open questions, marked with `\question`, they are highlighted, and listed beside
+it. "Answered" removes a question from the source.
+
 ## On the website
 
 `bazel build //:site` puts the editor in `editor/`, with LilyPond and a copy of the scores and
 `lib/`. Readers sign in with GitHub to send a correction, which becomes a pull request. A small
 function does that: see [`worker/`](worker/README.md). Each score on the website has an
 "Edit" button that opens it in the editor.
+
+Under "Version" are also the open pull requests that have scores. The people in
+[`.github/score-editors.txt`](../.github/score-editors.txt) can add corrections to those.
 
 ## On your own computer
 

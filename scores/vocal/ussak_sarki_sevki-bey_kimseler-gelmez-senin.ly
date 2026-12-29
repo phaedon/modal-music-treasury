@@ -49,12 +49,12 @@ Aranagme = \relative c' {
 }
 
 BarlinesForm = {
-  \repeat unfold 16 { \dottedBars 4 4,5 }
+  \repeat unfold 16 \AgirAksakBars
   % One short bar leads into the aranağme.
   \omit Staff.TimeSignature
   \time 3/4 s4*3
   \AgirAksak
-  \repeat unfold 4 { \dottedBars 4 4,5 }
+  \repeat unfold 4 \AgirAksakBars
 }
 
 TheBreaks = {
@@ -130,7 +130,7 @@ LyricsPrint = \markup {
         \new Voice = "BarlinesForm" \BarlinesForm
         \new Voice = "BreaksForm" \TheBreaks
         \new Voice = "MelodyForm" <<
-          \StaffOverides
+          \StaffOverrides
           \MelodyForm
         >>
         \LyricsOne

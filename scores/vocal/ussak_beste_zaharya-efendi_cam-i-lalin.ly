@@ -46,7 +46,7 @@ Aranagme = \relative c' {
 }
 
 BarlinesForm = {
-  \repeat unfold 6 { \dottedBars 2 4,4,6,6,4 }
+  \repeat unfold 6 \AgirCenberBars
   % The aranağme is outside the usul, in short bars.
   \omit Staff.TimeSignature
   \time 4/4 \quarterBeams
@@ -125,7 +125,7 @@ LyricsPrint = \markup {
         \new Voice = "BarlinesForm" \BarlinesForm
         \new Voice = "BreaksForm" \TheBreaks
         \new Voice = "MelodyForm" <<
-          \StaffOverides
+          \StaffOverrides
           \MelodyForm
         >>
         \LyricsOne

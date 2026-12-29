@@ -715,7 +715,7 @@ BesteDevriRevanPattern = \drummode {
 
 %%%%%%%%%% Evsat: 5+4+4+5+4+4
 
-Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1 }
+Evsat = { \time 26/8 \set Timing.beatStructure = 2,2,1,2,2,2,2,2,2,1,2,2,2,2 }
 EvsatBars = \dottedBars 8 5,4,4,5,4,4
 
 EvsatPattern = \drummode {
@@ -743,6 +743,9 @@ DevriKebirBars = \dottedBars 4 6,4,4,6,4,4
 DevriKebirFourteen = { \time 14/4 \quarterBeams }
 DevriKebirFourteenBars = \dottedBars 4 7,7
 DevriKebirFourteenTwo = { \time 14/2 \quarterBeams }
+% One cycle over 14 whole notes, twice as long as in 28/4.
+DevriKebirFourteenOne = { \time 14/1 \quarterBeams }
+DevriKebirFourteenOneBars = \dottedBars 1 3,2,2,3,2,2
 
 DevriKebirPattern = \drummode {
   kdl2^\DUM kdl^\DUM kdh_\TEK
@@ -788,10 +791,6 @@ DevriKebirVelveleThree = \drummode {
   kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
   kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
-
-% One cycle over 14 whole notes, twice as long as in 28/4.
-DevriKebirFourteenOne = { \time 14/1 \quarterBeams }
-DevriKebirFourteenOneBars = \dottedBars 1 3,2,2,3,2,2
 
 DevriKebirKantemir = \drummode {
   kdl8 kdl kdh
@@ -1027,6 +1026,8 @@ MuhammesKantemir = \drummode {
 
 Berefsan = { \time 32/4 \quarterBeams }
 BerefsanBars = \dottedBars 4 6,6,4,4,4,4,4
+BerefsanEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
+BerefsanEightBars = \dottedBars 8 6,6,4,4,4,4,4
 
 BerefsanPattern = \drummode {
   kdl1^\DUM kdh2_\TEK
@@ -1047,9 +1048,6 @@ BerefsanVelvele = \drummode {
   kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
   kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
-
-BerefsanEight = { \time 32/8 \set Timing.beatStructure = 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2 }
-BerefsanEightBars = \dottedBars 8 6,6,4,4,4,4,4
 
 BerefsanPatternTwo = \drummode {
   kdl2^\DUM kdh4_\TEK

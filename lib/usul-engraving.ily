@@ -33,11 +33,18 @@ quarterBeams = {
 % isn't in brackets. It also shows that another staff has counted this barline already.
 #(define (add-bar-number context)
    (let ((timing (ly:context-property-where-defined context 'currentBarNumber)))
-     (if (not (eq? #t (ly:context-property context 'measureStartNow)))
-         (begin
-          (ly:context-set-property! timing 'currentBarNumber
-                                    (1+ (ly:context-property context 'currentBarNumber)))
-          (ly:context-set-property! timing 'measureStartNow #t)))))
+     (unless (eq? #t (ly:context-property context 'measureStartNow))
+       (ly:context-set-property! timing 'currentBarNumber
+                                 (1+ (ly:context-property context 'currentBarNumber)))
+       (ly:context-set-property! timing 'measureStartNow #t))))
+
+#(define (reset-accidentals context)
+   (ly:context-set-property! context 'localAlterations
+                             (ly:context-property context 'keyAlterations)))
+
+% The accidentals so far in the bar no longer count, as after a barline. \dottedLine does this
+% by itself.
+forgetAccidentals = \context Staff \applyContext #reset-accidentals
 
 % One dotted barline. The bar goes on, so bar checks (|) at the end of the cycle still work. An
 % accidental lasts only as far as the next dotted barline.
@@ -45,10 +52,9 @@ dottedLine = {
   \bar "!"
   \context Staff \applyContext
   #(lambda (context)
-     (if (>= (ly:context-property context 'measureLength) long-usul)
-         (add-bar-number context))
-     (ly:context-set-property! context 'localAlterations
-                               (ly:context-property context 'keyAlterations)))
+     (when (>= (ly:context-property context 'measureLength) long-usul)
+       (add-bar-number context))
+     (reset-accidentals context))
 }
 
 % The dotted barlines of one cycle: \dottedBars 4 6,4,4 has one after 6 quarter notes and one

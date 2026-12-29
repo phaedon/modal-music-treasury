@@ -184,7 +184,7 @@ UsulFormMidi = \repeat unfold 9 {
           \TheBreaks
         >>
         \new Voice = "MelodyForm" \transpose g g <<
-          \StaffOverides \MelodyForm
+          \StaffOverrides \MelodyForm
         >>
         \LyricsOne \LyricsTwo \LyricsThree
       >>

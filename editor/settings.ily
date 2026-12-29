@@ -25,6 +25,19 @@
            (/ (logand (ash index -5) 31) 255.0)
            (/ (+ 16 extra (* 2 (logand (ash index -10) 7))) 255.0))))
 
+% Highlight the doubtful places. See lib/questions.ily.
+#(define showQuestions #t)
+
+% Once the music has been read, the log lists the questions in the order of the score: which
+% \question in the source each one is, counted from 0, and its bars.
+#(let ((print-book toplevel-book-handler))
+   (set! toplevel-book-handler
+         (lambda (book)
+           (print-book book)
+           (for-each
+            (lambda (question) (apply editor-log "question" (car question) (reverse (cdr question))))
+            (reverse (module-ref (current-module) 'questions-in-score '()))))))
+
 #(define ((editor-place-color kind) grob)
    (let* ((event (event-cause grob))
           (origin (and event (ly:event-property event 'origin)))

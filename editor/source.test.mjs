@@ -8,9 +8,11 @@ import {
   hasLyrics,
   isRest,
   moveNote,
-  onlyNotesDiffer,
+  onlyCorrections,
   readNotes,
   readPassage,
+  readQuestions,
+  removeQuestion,
   replacePassage,
   setAccidental,
 } from './source.mjs'
@@ -148,9 +150,9 @@ test('tells changes to notes from others', () => {
     '% a note\nx = \\relative c\' { \\key a \\ussak g\'8 a-. #(f "c") \\tuplet 3/2 { b c d } }\n\\header { title = "a b" }'
   const change = ([from, to]) => {
     assert.ok(text.includes(from), from)
-    return onlyNotesDiffer(text, text.replace(from, () => to))
+    return onlyCorrections(text, text.replace(from, () => to))
   }
-  assert.equal(onlyNotesDiffer(text, text), true)
+  assert.equal(onlyCorrections(text, text), true)
   for (const pair of [
     ["g'8 a", "g'16 a( g~ fb) r8 a"],
     ['b c d', 'bfc4 [c8]'],
@@ -174,6 +176,77 @@ test('tells changes to notes from others', () => {
     ['a-.', 'a.'],
   ])
     assert.equal(change(pair), false, pair[1])
+})
+
+const answer = (text, index = 0) => removeQuestion(text, readQuestions(text)[index])
+
+test('finds the open questions', () => {
+  const text = '% \\question "no" c\nx = { \\question "2.8: a \\"b\\" % c" d4 \\question\n  "Second" { c8 c } \\questions "no" }'
+  assert.deepEqual(readQuestions(text).map((q) => q.text), ['2.8: a "b" % c', 'Second'])
+})
+
+test('removes one mark and keeps the music', () => {
+  const text = "\\relative c' {\n  c4 d\n  \\question \"One\" { e8 f } | \\question \"Two\" g4 a\n}"
+  const places = [...text.matchAll(/(?<= )[a-g](?=\d| |\n)/g)].map((m) => m.index).filter((i) => i > 14)
+  const { text: after, moved } = answer(text)
+  assert.equal(after, "\\relative c' {\n  c4 d\n  e8 f | \\question \"Two\" g4 a\n}")
+  assert.deepEqual(places.map((p) => after[moved(p)]), places.map((p) => text[p]))
+  assert.equal(places.map((p) => text[p]).join(''), 'cdefga')
+  assert.equal(moved(undefined), undefined)
+  assert.equal(answer(text, 1).text, text.replace('\\question "Two" ', ''))
+})
+
+test('keeps braces that something else needs', () => {
+  for (const before of [
+    "x = \\relative c''",
+    '\\transpose c d',
+    '\\afterGrace c1',
+    '\\tuplet 3/2',
+    '\\repeat volta 2',
+    '\\alternative {',
+    '<<',
+    'x =',
+  ])
+    assert.equal(answer(`${before} \\question "Q" { c8 d } |`).text, `${before} { c8 d } |`, before)
+  const comment = 'c4 \\question "Q" { c8 d % e\n } |'
+  assert.equal(answer(comment).text, 'c4 { c8 d % e\n } |')
+})
+
+test('a correction can answer questions, but not ask or change them', () => {
+  const text =
+    'x = { \\question "One" { c8 d } | e4 \\question "Two" f \\question "Two" \\tuplet 3/2 { g8 a b } }\ny = { \\bar "|." }'
+  const change = (...pairs) => {
+    let after = text
+    for (const [from, to] of pairs) {
+      assert.ok(after.includes(from), from)
+      after = after.replace(from, () => to)
+    }
+    return onlyCorrections(text, after)
+  }
+  const one = ['\\question "One" { c8 d }', 'c8 e']
+  const two = ['\\question "Two" f', 'g']
+  const three = ['\\question "Two" \\tuplet', '\\tuplet']
+  for (const pairs of [[], [one], [two], [three], [one, two, three], [['\\question "One" {', '{']]])
+    assert.equal(change(...pairs), true, JSON.stringify(pairs))
+  for (const [index] of [0, 1, 2].entries()) assert.equal(onlyCorrections(text, answer(text, index).text), true)
+  for (const pair of [
+    ['"One"', '"Other"'],
+    ['"One"', '#(system "x")'],
+    ['"One" { c8 d }', '"One" c8 d'],
+    ['\\question "One" { c8 d }', '{ c8 d'],
+    ['\\question "One" { c8 d }', 'c8 d }'],
+    ['\\question "One"', '"One"'],
+    ['\\question "One"', '\\question'],
+    ['\\question "One"', '\\evil "One"'],
+    ['\\question "One"', '\\question "One" \\question "One"'],
+    ['e4', '\\question "New" e4'],
+    ['{ g8 a b }', 'g8 a b'],
+    ['\\tuplet 3/2 ', ''],
+    ['\\bar "|."', ''],
+    ['"|."', ''],
+  ])
+    assert.equal(change(pair), false, pair.join(' -> '))
+  assert.equal(onlyCorrections(answer(text).text, text), false)
 })
 
 test('knows whether there are lyrics', () => {

@@ -38,11 +38,18 @@ PDF afterwards, because the agent can misunderstand.
 ## Checking a new score
 
 New transcriptions wait in a [pull request](https://github.com/phaedon/modal-music-treasury/pulls)
-until someone who knows the music has checked them. The description has a "To check" list
-of the places that were hard to read.
+until someone who knows the music has checked them.
 
 To see the score, scroll down to the comment by **github-actions** and click **US Letter**
 or **A4**. You have to be signed in. The links always lead to the latest version.
+
+The same comment lists the places that were hard to read, and **questions highlighted** shows
+them in yellow. Read the plain PDF first: other notes can be wrong too. When you answer a
+question, give the bar as well as its number, because the numbers change once some are answered.
+
+**Open in the editor** shows the score in your browser, where you can correct notes and mark
+questions as answered. If you're on the [list of score editors](.github/score-editors.txt), you can
+add your corrections to the pull request yourself. Ask Phaedon to put you on it.
 
 Compare it with the scan, which is in the issue that the pull request names. Then put all
 your corrections in one comment, in the same style as above. If everything is right, say

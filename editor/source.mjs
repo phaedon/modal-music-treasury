@@ -233,7 +233,7 @@ export function readPassage(text, offsets, first, last) {
   const end = noteEnd + readAt(ATTACHED, code, noteEnd)[0].length
   const source = text.slice(first, end)
   if (/[\\{}<>#%"^_]|-/.test(source))
-    return { problem: 'There is more than notes in this selection, such as a tuplet or text. Select fewer notes.' }
+    return { problem: 'There is more than notes in this selection, such as a tuplet, text or an open question. Select fewer notes.' }
   if (/\\(grace|slashedGrace|acciaccatura|appoggiatura)\s*$/.test(code.slice(0, first)))
     return { problem: 'This prototype can’t replace a grace note.' }
   if (!start.duration) return { problem: 'The first note or rest takes its length from another section.' }
@@ -338,6 +338,53 @@ export function replacePassage(text, passage, typed) {
   }
 }
 
+/** Every \question in the source, in order: its text, and where the mark starts and ends. */
+export function readQuestions(text) {
+  return [...blank(text).matchAll(/\\question(?![a-zA-Z])/g)].flatMap((match) => {
+    const string = readAt(/\s*"((?:\\[\s\S]|[^"\\])*)"\s*/y, text, match.index + match[0].length)
+    if (!string) return []
+    const end = match.index + match[0].length + string[0].length
+    return [{ start: match.index, end, text: string[1].replace(/\\([\s\S])/g, '$1') }]
+  })
+}
+
+// Music that braces can follow without belonging to it, unlike those after \relative c'.
+const IN_PASSING = new RegExp(
+  String.raw`(?:\||(?<!\\(?:relative|transpose\s+\S+|afterGrace|key)\s+)(?<![\w\\'",.:/-])${ITEM.source}[~()[\]]*)\s*$`,
+)
+
+/**
+ * Remove one of the marks that `readQuestions` finds, and leave its music. Braces that only held
+ * the marked notes together go too, so that the notes around them can be selected together.
+ */
+export function removeQuestion(text, { start, end }) {
+  const code = blank(text)
+  const cuts = [[start, end]]
+  if (code[end] === '{' && IN_PASSING.test(code.slice(0, start))) {
+    let close = end + 1
+    for (let depth = 1; close < code.length; close++) {
+      if (code[close] === '{') depth++
+      if (code[close] === '}' && --depth === 0) break
+    }
+    const inside = text.slice(end + 1, close)
+    // A comment before the brace would run on over what follows it.
+    const simple = code.slice(end + 1, close) === inside && inside.trim() && /^[\s|~]/.test(code.slice(close + 1))
+    if (simple) {
+      cuts[0][1] = end + 1 + inside.match(/^\s*/)[0].length
+      cuts.push([close - inside.match(/\s*$/)[0].length, close + 1])
+    }
+  }
+  let result = text
+  for (const [from, to] of [...cuts].reverse()) result = result.slice(0, from) + result.slice(to)
+  return {
+    text: result,
+    moved: (place) =>
+      place === undefined
+        ? undefined
+        : cuts.reduce((sum, [from, to]) => sum - (to <= place ? to - from : 0), place),
+  }
+}
+
 /** Whether the score has words under its notes. */
 export const hasLyrics = (text) =>
   [...blank(text).matchAll(/\\(?:lyricmode|addlyrics|lyricsto)\b[^{]*\{([^{}]*)/g)].some((m) =>
@@ -390,14 +437,45 @@ function skeleton(text) {
   return parts
 }
 
+/** The parts of the source, with each \question and its text as one: `mark` is true for those. */
+function markedParts(text) {
+  const parts = []
+  for (const part of skeleton(text)) {
+    const last = parts.at(-1)
+    if (part[0] === '"' && last?.part === '\\question') Object.assign(last, { part: `\\question ${part}`, mark: true })
+    else parts.push({ part })
+  }
+  return parts
+}
+
 /**
- * Whether two versions of a score differ in their notes only. LilyPond files can hold programs,
- * so this keeps people from adding one, or anything else that the editor can't change.
+ * Whether two versions of a score differ only in their notes, and in questions that were answered:
+ * a \question can go, with the braces after it, but not come or change. LilyPond files can hold
+ * programs, so this keeps people from adding one, or anything else that the editor can't change.
  */
-export function onlyNotesDiffer(before, after) {
-  const old = skeleton(before)
-  const now = skeleton(after)
-  return old.length === now.length && old.every((part, i) => part === now[i])
+export function onlyCorrections(before, after) {
+  const old = markedParts(before)
+  const now = markedParts(after)
+  const braces = [] // for each one that is open: whether it was kept
+  let at = 0
+  let answered = false // whether the part before was a question that went
+  for (const { part, mark } of old) {
+    const kept = part === now[at]?.part
+    if (part === '}' && braces.length) {
+      if (braces.pop() !== kept) {
+        // A brace that went has to take its other half with it, even if there is another one here.
+        if (!kept) return false
+        answered = false
+        continue
+      }
+    } else if (part === '{') {
+      if (!kept && !answered) return false
+      braces.push(kept)
+    } else if (!kept && !mark) return false
+    if (kept) at++
+    answered = Boolean(mark && !kept)
+  }
+  return at === now.length
 }
 
 /** The description of the pull request: a note, then the changed lines. */

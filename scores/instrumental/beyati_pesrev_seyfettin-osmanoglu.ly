@@ -45,7 +45,7 @@ HaneFour = \relative c' {
 }
 
 BarlinesForm = {
-  \repeat unfold 10 { \dottedBars 2 2,2,2,2,2,2,2,2 }
+  \repeat unfold 10 \HafifTwoBars
 }
 
 TheBreaks = {
@@ -99,7 +99,7 @@ UsulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
         \new Voice = "BarlinesForm" \BarlinesForm
         \new Voice = "BreaksForm" \TheBreaks
         \new Voice = "MelodyForm" <<
-          \StaffOverides
+          \StaffOverrides
           \MelodyForm
         >>
       >>
