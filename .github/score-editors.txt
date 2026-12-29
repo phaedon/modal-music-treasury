@@ -1,0 +1,8 @@
+# Who can add corrections to open pull requests with the score editor on the website.
+#
+# One GitHub user name on each line. They can change notes and answer questions there, and don't
+# need write access to this repository. A change here counts as soon as it's on main.
+
+phaedon
+goodadamgood
+aprilrenae

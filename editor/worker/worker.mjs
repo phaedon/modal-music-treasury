@@ -2,9 +2,10 @@
 //
 // A reader signs in with GitHub, only to show who they are. Then our GitHub App puts the
 // corrected score on a new branch and opens a pull request, with the reader as the author of the
-// commit. Nothing is stored here: the reader's browser keeps a signed note of who they are.
+// commit. Corrections to a score in an open pull request are committed there instead, but only for
+// the people in EDITORS. Nothing is stored here: the reader's browser keeps a signed note of who they are.
 
-import { describeChanges, onlyNotesDiffer } from '../source.mjs'
+import { describeChanges, onlyCorrections } from '../source.mjs'
 
 const API = 'https://api.github.com'
 const SIGN_IN_SECONDS = 10 * 60
@@ -14,6 +15,8 @@ const LONGEST_NOTE = 2000
 const OPEN_PER_READER = 5
 const OPEN_IN_ALL = 40
 const COOKIE = '__Host-sign-in'
+const EDITORS = '.github/score-editors.txt' // on the main branch
+const LIST_SECONDS = 60 // how long the list of pull requests is kept
 
 /** Why something can't be done, for the reader. */
 class Problem extends Error {
@@ -186,7 +189,71 @@ async function appToken(env) {
   return token
 }
 
+// Pull requests ------------------------------------------------------------------------------
+
+const OPEN_PULLS = `query($owner: String!, $name: String!) {
+  repository(owner: $owner, name: $name) {
+    pullRequests(states: OPEN, first: 100, orderBy: { field: CREATED_AT, direction: DESC }) {
+      nodes {
+        number title url headRefName headRefOid isCrossRepository
+        files(first: 100) { nodes { path changeType } }
+      }
+    }
+  }
+}`
+
+/** The open pull requests with scores, except those from forks: they aren't ours to change. */
+async function openPulls(token, env) {
+  const [owner, name] = env.REPOSITORY.split('/')
+  const { data } = await github(token, 'POST', '/graphql', {
+    query: OPEN_PULLS,
+    variables: { owner, name },
+  })
+  const pulls = data?.repository?.pullRequests?.nodes
+  if (!pulls) throw new Problem(502, 'GitHub couldn’t do this. Try again later.')
+  return pulls
+    .filter((pull) => !pull.isCrossRepository && pull.headRefName !== env.BRANCH)
+    .map((pull) => ({
+      number: pull.number,
+      title: pull.title,
+      url: pull.url,
+      branch: pull.headRefName,
+      commit: pull.headRefOid,
+      // Where the editor reads the files of that commit.
+      files: `https://raw.githubusercontent.com/${env.REPOSITORY}/${pull.headRefOid}/`,
+      changed: (pull.files?.nodes ?? [])
+        .filter((file) => file.changeType !== 'DELETED')
+        .map((file) => file.path.match(/^scores\/([a-z0-9-]+\/[a-z0-9_-]+\.ly)$/)?.[1])
+        .filter(Boolean),
+    }))
+    .filter((pull) => pull.changed.length)
+}
+
+let listed = { until: 0 } // the last list of pull requests, while this copy of the function runs
+
+/** For the menu of the editor. Anyone may ask, so GitHub isn't asked each time. */
+async function listPulls(env) {
+  if (listed.until <= now())
+    listed = { pulls: await openPulls(await appToken(env), env), until: now() + LIST_SECONDS }
+  return listed.pulls
+}
+
+/** Whether a reader is on the list of people who can add to pull requests. */
+async function isEditor(token, env, login) {
+  const file = await github(
+    token,
+    'GET',
+    `/repos/${env.REPOSITORY}/contents/${EDITORS}?ref=${env.BRANCH}`,
+  )
+  const names = readContent(file)
+    .split('\n')
+    .map((line) => line.replace(/#.*/, '').trim().toLowerCase())
+  return names.includes(login.toLowerCase())
+}
+
 // Corrections --------------------------------------------------------------------------------
+
+const readContent = (file) => new TextDecoder().decode(fromBase64(file.content.replace(/\s/g, '')))
 
 /** The reader's note, as plain text: GitHub would act on mentions and on "fixes #1". */
 function quote(note) {
@@ -195,6 +262,10 @@ function quote(note) {
   const fence = '`'.repeat(longest + 1)
   return `${fence}text\n${note}\n${fence}`
 }
+
+/** The reader's note for a commit message. GitHub would act on mentions and on "fixes #1" there too,
+ * also with a link or GH-1, so something invisible goes in between. */
+const defuse = (note) => note.replace(/[@#]|:(?=\/\/)|\bGH(?=-\d)/gi, '$&\u200b')
 
 async function readCorrection(request) {
   const text = await request.text()
@@ -210,6 +281,8 @@ async function readCorrection(request) {
     throw new Problem(400, 'The correction can’t be read.')
   if (!/^[a-z0-9-]+\/[a-z0-9_-]+\.ly$/.test(correction.path))
     throw new Problem(400, 'That isn’t the path of a score.')
+  if (!['undefined', 'string'].includes(typeof correction.branch))
+    throw new Problem(400, 'The correction can’t be read.')
   if (correction.note.length > LONGEST_NOTE) throw new Problem(400, 'The note is too long.')
   // GitHub would act on some of the other characters.
   const title = correction.title.replace(/[^\p{L}\p{M}\p{N} .,’'“”"()–-]/gu, '').trim().slice(0, 200)
@@ -217,16 +290,68 @@ async function readCorrection(request) {
   return { ...correction, title, note: correction.note.trim() }
 }
 
+const authorOf = (reader) => ({
+  name: reader.login,
+  email: `${reader.id}+${reader.login}@users.noreply.github.com`,
+})
+
+/** Stop if the score on GitHub isn't the one that the reader changed. */
+function compare(file, before, after, advice) {
+  const current = readContent(file)
+  if (current === after) throw new Problem(409, 'This correction has been made already.')
+  if (current !== before)
+    throw new Problem(
+      409,
+      `This score has changed since you opened it. ${advice}, so that your correction doesn’t undo someone else’s.`,
+    )
+}
+
+/** Commit a correction to the pull request that the score is in. */
+async function addToPull(token, env, reader, { branch, path, before, after, title, note }) {
+  const [allowed, pulls] = await Promise.all([
+    isEditor(token, env, reader.login).catch((error) => {
+      if (error.github === 404) return false
+      throw error
+    }),
+    openPulls(token, env),
+  ])
+  if (!allowed)
+    throw new Problem(
+      403,
+      'Only the people on the list of score editors can add to an open pull request. You can write your correction as a comment there.',
+    )
+  const pull = pulls.find((p) => p.branch === branch)
+  if (!pull) throw new Problem(404, 'That pull request isn’t open any more.')
+  if (!pull.changed.includes(path)) throw new Problem(400, 'That score isn’t in this pull request.')
+
+  const file = `/repos/${env.REPOSITORY}/contents/scores/${path}`
+  const latest = await github(token, 'GET', `${file}?ref=${encodeURIComponent(branch)}`)
+  compare(latest, before, after, 'Reload the page in a minute to get the latest version')
+  // GitHub refuses this if the file isn't the version that was compared.
+  await github(token, 'PUT', file, {
+    message: `${title}\n\n${describeChanges(defuse(note), before, after)}`,
+    content: toBase64(utf8.encode(after)),
+    sha: latest.sha,
+    branch,
+    author: authorOf(reader),
+  })
+  listed = { until: 0 }
+  return { url: pull.url }
+}
+
 async function correct(request, env) {
   const [, sealed] = (request.headers.get('Authorization') ?? '').match(/^Bearer (\S+)$/) ?? []
   const reader = await unseal(env, 'session', sealed ?? '')
   if (!reader) throw new Problem(401, 'Sign in again to send this.')
-  const { path, before, after, title, note } = await readCorrection(request)
+  const correction = await readCorrection(request)
+  const { path, before, after, title, note } = correction
   if (before === after) throw new Problem(400, 'There are no changes to send.')
-  if (!onlyNotesDiffer(before, after))
-    throw new Problem(400, 'Only notes, rests, ties, slurs and beams can be corrected here.')
+  if (!onlyCorrections(before, after))
+    throw new Problem(400, 'Only notes, rests, ties, slurs and beams can be corrected here, and questions answered.')
 
   const token = await appToken(env)
+  if (correction.branch !== undefined && correction.branch !== env.BRANCH)
+    return addToPull(token, env, reader, correction)
   const repository = `/repos/${env.REPOSITORY}`
   const file = `${repository}/contents/scores/${path}`
   const [published, pulls] = await Promise.all([
@@ -235,13 +360,7 @@ async function correct(request, env) {
     }),
     github(token, 'GET', `${repository}/pulls?state=open&per_page=100`),
   ])
-  const current = new TextDecoder().decode(fromBase64(published.content.replace(/\s/g, '')))
-  if (current === after) throw new Problem(409, 'This correction has been made already.')
-  if (current !== before)
-    throw new Problem(
-      409,
-      'This score has changed since you opened it. Reload the page in a few minutes to get the latest version, so that your correction doesn’t undo someone else’s.',
-    )
+  compare(published, before, after, 'Reload the page in a few minutes to get the latest version')
   const ours = pulls.map((pull) => pull.head.ref).filter((ref) => /^correct-u\d+-/.test(ref))
   if (ours.filter((ref) => ref.startsWith(`correct-u${reader.id}-`)).length >= OPEN_PER_READER)
     throw new Problem(429, 'You have several corrections waiting. Send more when they’ve been looked at.')
@@ -263,10 +382,7 @@ async function correct(request, env) {
       content: toBase64(utf8.encode(after)),
       sha: published.sha,
       branch,
-      author: {
-        name: reader.login,
-        email: `${reader.id}+${reader.login}@users.noreply.github.com`,
-      },
+      author: authorOf(reader),
     })
     const sender = `Sent from the website by [${reader.login}](https://github.com/${reader.login}).`
     const pull = await github(token, 'POST', `${repository}/pulls`, {
@@ -295,6 +411,8 @@ export default {
       if (request.method === 'GET' && url.pathname === '/sign-in') return await signIn(url, env)
       if (request.method === 'GET' && url.pathname === '/callback')
         return await finishSignIn(request, url, env)
+      if (request.method === 'GET' && url.pathname === '/pulls')
+        return Response.json(await listPulls(env), { headers })
       if (url.pathname !== '/correction') throw new Problem(404, 'There is nothing here.')
       if (request.headers.get('Origin') !== editor)
         throw new Problem(403, 'Only the editor can do this.')

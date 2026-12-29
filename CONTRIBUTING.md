@@ -47,6 +47,10 @@ The same comment lists the places that were hard to read, and **questions highli
 them in yellow. Read the plain PDF first: other notes can be wrong too. When you answer a
 question, give the bar as well as its number, because the numbers change once some are answered.
 
+**Open in the editor** shows the score in your browser, where you can correct notes and mark
+questions as answered. If you're on the [list of score editors](.github/score-editors.txt), you can
+add your corrections to the pull request yourself. Ask Phaedon to put you on it.
+
 Compare it with the scan, which is in the issue that the pull request names. Then put all
 your corrections in one comment, in the same style as above. If everything is right, say
 that too.
