@@ -135,7 +135,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \DevriKebirFourteenTwo
+  \usul DevriKebir 14/2
   \key fb \bestenigar
   \haneOne \bar "||" \sectionBreak
   \mulazimeMark

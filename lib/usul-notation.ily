@@ -11,8 +11,8 @@
 %%   \HafifKantemir  the pattern in Kantemir's treatise, in shorter note values
 %%
 %% A number at the end of a name (Eight, Four, Two...) is for the same usul in other note
-%% values. Aksak Semâi does this without extra names: \usul AksakSemai 5/4 is the usul in
-%% another of the time signatures listed for it here.
+%% values. Aksak Semâi and Devr-i Kebîr do this without extra names: \usul AksakSemai 5/4 is
+%% the usul in another of the time signatures listed for it here.
 %%
 %% The website's usul page reads the patterns from this file; see site/usuls.py.
 
@@ -745,13 +745,14 @@ EvsatKantemir = \drummode {
 
 %%%%%%%%%% Devr-i Kebîr: 6+4+4+6+4+4
 
-DevriKebir = { \time 28/4 \quarterBeams }
+% In 14/1, a cycle is twice as long as in 28/4 or 14/2.
+\usulTime DevriKebir 28/4 \quarterBeams
+\usulTime DevriKebir 14/4 \quarterBeams
+\usulTime DevriKebir 14/2 \quarterBeams
+\usulTime DevriKebir 14/1 \quarterBeams
+DevriKebir = \usul DevriKebir 28/4
 DevriKebirBars = \dottedBars 4 6,4,4,6,4,4
-DevriKebirFourteen = { \time 14/4 \quarterBeams }
 DevriKebirFourteenBars = \dottedBars 4 7,7
-DevriKebirFourteenTwo = { \time 14/2 \quarterBeams }
-% One cycle over 14 whole notes, twice as long as in 28/4.
-DevriKebirFourteenOne = { \time 14/1 \quarterBeams }
 DevriKebirFourteenOneBars = \dottedBars 1 3,2,2,3,2,2
 
 DevriKebirPattern = \drummode {

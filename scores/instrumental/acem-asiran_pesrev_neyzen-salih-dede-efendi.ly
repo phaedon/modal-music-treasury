@@ -47,7 +47,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \DevriKebirFourteenOne
+  \usul DevriKebir 14/1
   \key f \acemasiran
   \haneOne \bar "||"
   \haneTwo \bar "||"

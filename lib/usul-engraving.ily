@@ -27,12 +27,14 @@ quarterBeams = {
 %
 %   \usulTime AksakSemai 10/8 2,1,2,2,2,1
 %   \usulTime AksakSemai 5/4 1,1,1,1,1
+%   \usulTime DevriKebir 14/2 \quarterBeams
 %
 % The numbers are how to group the beams, in beats of that time signature.
 #(define usul-times '())
 
 usulTime =
-#(define-void-function (name signature beams) (symbol? fraction? number-list?)
+#(define-void-function (name signature beams)
+   (symbol? fraction? (lambda (beams) (or (number-list? beams) (ly:music? beams))))
    (set! usul-times (acons (cons name signature) beams usul-times)))
 
 % \usul AksakSemai 5/4 is the time signature and beams of an usul. It's an error if the usul
@@ -40,18 +42,20 @@ usulTime =
 usul =
 #(define-music-function (name signature) (symbol? fraction?)
    (let ((beams (assoc-ref usul-times (cons name signature))))
-     (if beams
-         #{ \time #beams #signature #}
-         (let ((known (filter-map
-                       (lambda (entry)
-                         (and (eq? name (caar entry))
-                              (format #f "~a/~a" (cadar entry) (cddar entry))))
-                       (reverse usul-times))))
-           (ly:parser-error
-            (format #f "The usul ~a has no time signature ~a/~a, only: ~a"
-                    name (car signature) (cdr signature) (string-join known ", "))
-            (*location*))
-           #{ \time #signature #}))))
+     (cond
+      ((ly:music? beams) #{ \time #signature #(ly:music-deep-copy beams) #})
+      (beams #{ \time #beams #signature #})
+      (else
+       (let ((known (filter-map
+                     (lambda (entry)
+                       (and (eq? name (caar entry))
+                            (format #f "~a/~a" (cadar entry) (cddar entry))))
+                     (reverse usul-times))))
+         (ly:parser-error
+          (format #f "The usul ~a has no time signature ~a/~a, only: ~a"
+                  name (car signature) (cdr signature) (string-join known ", "))
+          (*location*))
+         #{ \time #signature #})))))
 
 %%%%%%%%%% Barlines
 
