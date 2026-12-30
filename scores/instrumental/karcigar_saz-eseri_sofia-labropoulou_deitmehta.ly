@@ -10,15 +10,10 @@ measures={}
 
 % The source has segno and coda signs for the jumps. Here they're in words, at the end of
 % the line that they start from.
-SectionName =
-#(define-music-function (name) (string?)
-   #{ \mark \markup \box \bold \fontsize #1 $name #})
-
 JumpText =
 #(define-music-function (text) (markup?)
    #{
-     \once \override Score.TextMark.padding = #1.2
-     \textEndMark \markup \box \bold \fontsize #-0.5 $text
+     \tweak direction #DOWN \textEndMark \markup \italic \fontsize #-1 #text
    #})
 
 % The four bars after sections A and C.
@@ -28,7 +23,7 @@ riff = \relative c' {
 }
 
 sectionA = \relative c' {
-  \SectionName "A"
+  \HaneNoText "A." ""
   % Source page 1
   r4 c'8 d d c d c bfc |
   c8. bfc16 a8 bfc c bfc c bfc a |
@@ -48,7 +43,7 @@ sectionAend = \relative c' {
 }
 
 sectionB = \relative c' {
-  \SectionName "B"
+  \HaneNoText "B." ""
   \repeat volta 2 {
     a'4 fb8 g a bfc c bfc a |
     a4~ a8 g fb e g16 a g fb e fb |
@@ -58,7 +53,7 @@ sectionB = \relative c' {
 }
 
 sectionC = \relative c' {
-  \SectionName "C"
+  \HaneNoText "C." ""
   \repeat volta 2 {
     r4 c'8 d d4 d8 c bfc |
     c4 r8 g a bfc c4. |
@@ -83,7 +78,7 @@ backToA = {
 }
 
 sectionD = \relative c' {
-  \SectionName "D"
+  \HaneNoText "D." ""
   \repeat volta 2 {
     r4 fb'8 g a4 r8 a4 |
     a8. c16 bfc8 a a g bfb a g |
@@ -97,7 +92,7 @@ sectionD = \relative c' {
 }
 
 sectionE = \relative c' {
-  \SectionName "E"
+  \HaneNoText "E." ""
   \repeat volta 2 {
     c''16 d c bfc a bfc c d c bfc a g a8 a4 |
     a16 bfb a g fb g fb efb d efb d c d4. |
@@ -112,7 +107,7 @@ sectionE = \relative c' {
 
 taksim = \relative c' {
   \repeat volta 2 { \riff }
-  \SectionName "Taksim"
+  \HaneNoText "Taksim" ""
   \repeat volta 2 {
     g'4 a g a8 a4 |
     g8 g a4 g a4. |
