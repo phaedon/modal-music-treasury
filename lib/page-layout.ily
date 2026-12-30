@@ -109,17 +109,23 @@ licenseAndRepositoryLinks = \markup \concat {
               \fromproperty #'header:titleLC "- p" \fromproperty #'page:page-number-string
             } #})))
 
+% GFS Solomos is too thin for small print. See lib/fonts.ily.
+#(define-markup-command (small-print layout props arg) (markup?)
+   (interpret-markup layout
+     (prepend-alist-chain 'greek-font "GFS DidotClassic" props)
+     arg))
+
 \paper {
   % Bazel also makes A4 versions, by defining paperSize before the score.
   #(set-paper-size (if (defined? 'paperSize) paperSize "letter"))
 
   indent = 0
 
-  oddHeaderMarkup = \markup \unless \on-first-page \fill-line {
+  oddHeaderMarkup = \markup \small-print \unless \on-first-page \fill-line {
     \column { \null \null \running-header }
   }
   evenHeaderMarkup = \oddHeaderMarkup
-  oddFooterMarkup = \markup \combine \if \on-first-page \scribe-line \page-footer
+  oddFooterMarkup = \markup \small-print \combine \if \on-first-page \scribe-line \page-footer
   evenFooterMarkup = \oddFooterMarkup
 
   % The title and subtitle, with the usul, tempo and source on the left, and the composer
@@ -129,7 +135,7 @@ licenseAndRepositoryLinks = \markup \concat {
     \vspace #0.2
     \fill-line { \subtitle-lines }
     \vspace #0.5
-    \fontsize #-1 \fill-line {
+    \small-print \fontsize #-1 \fill-line {
       \column {
         \fromproperty #'header:usulname
         \fromproperty #'header:tempopiece
