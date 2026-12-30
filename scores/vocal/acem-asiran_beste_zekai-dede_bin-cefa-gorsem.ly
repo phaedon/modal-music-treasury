@@ -119,6 +119,7 @@ UsulFormMidi = \repeat unfold 12 {
   usulname = \markup {\UsuluText \MuhammesText}
   tempopiece = \markup {""}
   musicsource = \markup {""}
+  scribe = "Adam Good"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"June 29, 2010"}
