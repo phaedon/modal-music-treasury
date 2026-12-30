@@ -191,7 +191,7 @@ Verse =
 
 LyricsPrint = \markuplist {
   \vspace #1
-  \override #'(baseline-skip . 5) \column {
+  \override #'(baseline-skip . 6) \column {
     \Verse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"
     \Verse "Derdi iki olduğuna âh eyledi bülbül" "دردى ايكى اولديغنه آه ايلدى بلبل"
     \Verse "Mâtemzede zannetti gönül dûd-i siyâhı" "ماتمزده ظن ايتدى گوڭل دود سياهى"
