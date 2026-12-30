@@ -1,6 +1,7 @@
-/* Copied from LilyPond by defs.bzl. */
+/* Copied by defs.bzl: Schola from LilyPond, and Dragomuse Rika from fonts/. */
 @font-face { font-family: "TeX Gyre Schola"; src: url("fonts/texgyreschola-regular.otf"); font-display: swap; }
 @font-face { font-family: "TeX Gyre Schola"; src: url("fonts/texgyreschola-italic.otf"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Dragomuse Rika"; src: url("fonts/DragomuseRika-Regular.ttf"); font-display: swap; }
 /* Colours and fonts shared with https://github.com/phaedon/smile-explorer */
 :root {
   color-scheme: light;

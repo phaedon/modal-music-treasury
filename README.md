@@ -197,8 +197,8 @@ without installing it:
 ```
 
 The bold is `"Dragomuse Rika Bold"`. To see both: `bazel build //fonts/dragomuse-rika:example`.
-On the website, only the PDFs have the font. In the score editor and in the images of first
-lines, the text looks wrong.
+The website uses the font for its own name and in the PDFs, but not in the score editor or the
+images of first lines: Ottoman text looks wrong there.
 
 ### Adding a name
 
