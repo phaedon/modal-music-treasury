@@ -4,14 +4,14 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-MelodyOne = \relative c' {
+kimselerGelmez = \relative c' {
   r2 r8 g'4 a8 a2 c8( bfc16 a bfc4 c |
   d8. c16 bfc8 a g) d'4 f8 e( d c bfc) c( bfc16 a a4 bfc16 a bfc c |
   a4) \SpanTextUp "(SAZ)" g16\startTextSpan a bfc c d8\stopTextSpan c4 d8 d2 d8( e16 d c4~ c |
   c4 bfc16 ab bfc8) r d( cb b cb d e16 f) e( d) d4 r8 \SpanTextUp "(SAZ)" e16\startTextSpan f e d d c |
 }
 
-MelodyTwo = \relative c' {
+yandinEy = \relative c' {
   \CustomSegno "" ""
   d'8. g16 f e d e d8\stopTextSpan d4 f8 e( d c bfc) c( d e fb g fb |
   a g4 d8~) d8 e( d) c bfc( c d16 e d16 c) c8( d c bfc c d |
@@ -23,14 +23,14 @@ MelodyTwo = \relative c' {
   r8 a4( c8 c bfc16 a bfc8 d d16 c8 bfc16 c bfc) bfc( \MyCoda a) a4. \SpanTextUp "(SAZ)" fb'16\startTextSpan g a g fb g |
 }
 
-MelodyThree = \relative c' {
+yesiSevda = \relative c' {
   a''16 g fb e d e fb g a8\stopTextSpan g4 a8 a2 g8( a bfc c bfc a |
   g fb efb d c) d( efb) g g16( fb8 efb16 fb efb efb d) d4.( bfc8 c bfc16 a |
   a2) r8 c4 d8 d2 d8( e16 d c4~ c |
   c8. bfc16 bfc ab bfc8) r8 d( cb b cb d e) e16( d) d4. \SpanTextUp "(SAZ)" e16\startTextSpan f e d d c16\stopTextSpan-\MyRehearse #'(-6.0 . -2.0) "D.S. al coda" |
 }
 
-Aranagme = \relative c' {
+aranagme = \relative c' {
   \MyCoda \SpanTextUp "(SAZ)" a'8.\startTextSpan f'16-\MyRehearse #'(-2.0 . -3.0) "(Fine)" e d c bfc a4\stopTextSpan |
   \repeat volta 2 {
     \SpanTextUp "Aranağme" r8\startTextSpan f'4 f16 e e8. d16 d8. c16 c8. bfc16 bfc8. a16 a8. bfc16 c8 d e f |
@@ -59,7 +59,9 @@ BarlinesForm = {
 
 TheBreaks = {
   \autoLineBreaksOff
+  % kimselerGelmez, yandinEy and yesiSevda
   \repeat unfold 16 { s4*9 \break }
+  % aranagme
   s4*3 s4*9 \break
   \repeat unfold 2 { s4*9 \break }
 }
@@ -67,21 +69,25 @@ TheBreaks = {
 MelodyForm = {
   \AgirAksak
   \key a \ussak
-  \MelodyOne \bar "||" \break
-  \MelodyTwo \bar "||" \break
-  \MelodyThree \bar "||" \break
-  \Aranagme \bar "|."
+  \kimselerGelmez \bar "||" \break
+  \yandinEy \bar "||" \break
+  \yesiSevda \bar "||" \break
+  \aranagme \bar "|."
 }
 
 LyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
+    % kimselerGelmez
     Kim -- se -- ler gel -- mez se -- nin fer \MySkip #5 yâ -- dı â -- teş
     bâ -- rı -- na \MySkip #13
+    % yandinEy
     Yan -- dın ey bî -- çâ -- re dil yan -- dın me -- lâ -- met nâ -- rı -- na
     \MySkip #13
     Yan -- dın ey bî -- çâ -- re dil yan -- dın me -- lâ -- met nâ -- rı -- na
     \MySkip #15
+    % yesiSevda
     Yes -- i sev -- dâ ren -- gi çök -- müş gül gi -- bi ruh -- sâ -- rı -- na \MySkip #6
+    % aranagme
     na
   }
 }

@@ -4,7 +4,7 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-MelodyOne = \relative c' {
+canaRakibi = \relative c' {
   \repeat volta 2 {
     d'4.~ d4 c8( bfc a4 bfc8) |
     c4 d8( bfc a) a4~ a4 r8 |
@@ -22,7 +22,7 @@ MelodyOne = \relative c' {
   }
 }
 
-MelodyTwo = \relative c' {
+benBiNevayi = \relative c' {
   \CustomSegno "" ""
   \repeat volta 2 {
     d'8( c d e4) c8( bfc a4 bfc8) |
@@ -42,7 +42,7 @@ MelodyTwo = \relative c' {
   }
 }
 
-MelodyThree = \relative c' {
+biganelerle = \relative c' {
   d'4.( e4) e( e d8) |
   d4 e( d8) c( bfc c4) r8 |
   g4.( c4) c8( bfc c4.) |
@@ -55,7 +55,7 @@ MelodyThree = \relative c' {
   \SpanTextUp "(SAZ)" e8\startTextSpan g f e d e c d4 r8\stopTextSpan-\MySegno #'(-0.0 . -0.0) |
 }
 
-Aranagme = \relative c' {
+aranagme = \relative c' {
   \MyCoda \SpanTextUp "(SAZ)" a'4\startTextSpan f'8 e d c bfc a4 r8\stopTextSpan |
   \repeat volta 2 {
     \SpanTextUp "Aranağme" d4\startTextSpan d8 d4 d8 e c4 bfc8 |
@@ -80,17 +80,20 @@ TheBreaks = { }
 MelodyForm = {
   \Curcuna
   \key a \ussak
-  \MelodyOne
-  \MelodyTwo \bar "||"
-  \MelodyThree \bar "||"
-  \Aranagme \bar "|."
+  \canaRakibi
+  \benBiNevayi \bar "||"
+  \biganelerle \bar "||"
+  \aranagme \bar "|."
 }
 
 LyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
+    % canaRakibi
     Câ -- nâ ra -- kî -- bi han -- dân e -- der -- sin \MySkip #16
+    % benBiNevayi
     Ben bî nev -- â -- yı gir -- yân e -- der -- sin \MySkip #10
     e -- der -- sin \MySkip #7
+    % biganelerle
     Bî -- gâ -- ne -- ler -- le un -- siy -- yet et -- me \MySkip #5
     Bî -- gâ -- ne -- ler -- le un -- siy -- yet et -- me \MySkip #5
   }
@@ -98,7 +101,9 @@ LyricsOne = {
 
 LyricsTwo = {
   \new Lyrics \lyricsto "MelodyForm" {
+    % canaRakibi
     \MySkip #26
+    % benBiNevayi, second time
     Ba -- na ci -- ha -- nı zin -- dân e -- der -- sin \MySkip #10
     e -- der -- sin
   }
