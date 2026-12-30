@@ -33,7 +33,25 @@ body { margin: 0 auto; max-width: 792px; padding: 48px 16px 64px; background: va
 h1 { margin: 0 0 12px; font: 700 clamp(30px, 6vw, 42px)/1.2 var(--font-prose); letter-spacing: -.01em; }
 nav { margin-bottom: 24px; font: 15px/1.5 var(--font-ui); }
 p { margin: 0; color: var(--text-secondary); }
-a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a { color: var(--text-primary); text-decoration: underline 1px var(--control); text-underline-offset: .25em; }
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+/* The site's menu: a row at the top, or a column on the left if there's room. */
+.site ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.site li { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.site a { color: var(--text-secondary); text-decoration: none; }
+.site a:hover { color: var(--accent); }
+.site a[aria-current] { color: var(--text-primary); font-weight: 600; }
+.site span { color: var(--text-secondary); }
+.site span::after { content: ":"; }
+@media (min-width: 1000px) {
+  body { margin-left: max(184px, 50% - 396px); }
+  .site { position: fixed; top: 60px; left: calc(max(184px, 50% - 396px) - 160px); width: 144px; }
+  .site ul, .site li { flex-direction: column; gap: 8px; }
+  .site ul ul { padding-left: 12px; border-left: 1px solid var(--gridline); }
+  .site span::after { content: none; }
+}
+/* For screen readers only. */
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 button, select { height: 40px; padding: 0 10px; border: 1px solid var(--control); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: 16px var(--font-ui); cursor: pointer; }
 button:hover, select:hover { border-color: var(--accent); }

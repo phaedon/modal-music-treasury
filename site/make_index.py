@@ -173,7 +173,8 @@ def entry(score):
         f'<div class="about"><span>{details}</span>'
         # Windows shows the flag as "US", which still reads well.
         f'<span class="sizes"><a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a>'
-        f'<a href="{edit}" title="Correct this score in your browser">✏️ Edit</a></span>'
+        f'<a href="{edit}" title="Correct this score in your browser">✏️ Edit</a>'
+        '<button type="button" class="share" title="Copy a link to this piece" hidden>🔗 Link</button></span>'
         "</div></li>"
     )
 
@@ -238,14 +239,14 @@ PAGE = """<!DOCTYPE html>
 form { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; font: 14px/1.4 var(--font-ui); }
 label { flex: 1 1 150px; min-width: 0; color: var(--text-secondary); }
 select { display: block; width: 100%%; margin-top: 4px; }
-button { align-self: end; }
+form button { align-self: end; }
 #none { margin-top: 32px; }
 
 .ottoman { width: fit-content; margin: 0; font: clamp(30px, 6vw, 42px)/1.5 "Dragomuse Rika", serif; color: var(--text-primary); }
 .latin { margin: 0 0 20px; font-size: 16px; font-style: italic; }
 
-ul { list-style: none; margin: 32px 0 0; padding: 0; }
-li { padding: 24px 0; border-top: 1px solid var(--gridline); }
+#pieces { list-style: none; margin: 32px 0 0; padding: 0; }
+#pieces > li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .score { color: inherit; font: 23px/1.3 var(--font-score); text-decoration: none; }
 .score:hover { color: var(--accent); }
 .line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
@@ -254,8 +255,8 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .line text[font-family="Dragomuse Rika"] { font-family: "Dragomuse Rika", serif; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
-.sizes { display: flex; gap: 8px; }
-.sizes a { padding: 4px 12px; border: 1px solid var(--gridline); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+.sizes a, .share { height: auto; padding: 4px 12px; border: 1px solid var(--gridline); border-radius: 8px; background: var(--surface-raised); color: var(--text-primary); font: 14px/1.5 var(--font-ui); text-decoration: none; white-space: nowrap; }
 #reading { padding-top: 32px; border-top: 1px solid var(--gridline); font-size: 16px; }
 #reading h2 { margin: 0 0 12px; font: 600 19px/1.3 var(--font-ui); }
 #reading p { margin-bottom: 12px; padding-left: 1.5em; text-indent: -1.5em; overflow-wrap: anywhere; }
@@ -263,21 +264,23 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 </style>
 </head>
 <body>
+%(nav)s
 %(intro)s
 <form hidden>
 %(menus)s
 <button type="reset">Show all</button>
 </form>
 <p id="none" role="status" hidden>No pieces match.</p>
-<ul>
+<ul id="pieces">
 %(items)s
 </ul>
 %(end)s
+<p id="copied" class="spoken" role="status"></p>
 <script>
 // The choices are kept in the address, so a filtered list can be linked to.
 const form = document.querySelector("form");
 const menus = [...form.querySelectorAll("select")];
-const items = [...document.querySelectorAll("li")];
+const items = [...document.querySelectorAll("#pieces > li")];
 
 function show() {
   let any = false;
@@ -305,6 +308,31 @@ function save() {
   show();
 }
 
+// A link to all versions of a piece: the full list, filtered by everything known about it.
+async function share(button) {
+  const { dataset } = button.closest("li"), chosen = new URLSearchParams();
+  for (const m of menus) if (dataset[m.name]) chosen.set(m.name, dataset[m.name]);
+  const link = new URL("./?" + chosen, location.href).href;
+  try {
+    await navigator.clipboard.writeText(link);
+  } catch {
+    prompt("Copy this link:", link);
+    return;
+  }
+  const label = button.textContent;
+  if (label === "✓ Copied") return;
+  button.textContent = "✓ Copied";
+  document.querySelector("#copied").textContent = "Link copied";
+  setTimeout(() => {
+    button.textContent = label;
+    document.querySelector("#copied").textContent = "";
+  }, 2000);
+}
+
+for (const button of document.querySelectorAll(".share")) {
+  button.hidden = false;
+  button.addEventListener("click", () => share(button));
+}
 form.addEventListener("change", save);
 form.addEventListener("reset", () => setTimeout(save));
 addEventListener("pageshow", load);
@@ -319,11 +347,30 @@ HOME_INTRO = """<h1>Modal Music Treasury</h1>
 <p class="ottoman" lang="ota" dir="rtl">خزينهٔ مقامات موسيقى</p>
 <p class="latin" lang="ota-Latn">Hazine-i Makâmât-ı Mûsikî</p>
 <p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
-<a href="https://lilypond.org">LilyPond</a>.
-<a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
-<p>Many of these scores, and the notation library behind them, are the work of
-<a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.</p>
-<p>There’s also a <a href="usuls.html">guide to the usuls</a>, with sound.</p>"""
+<a href="https://lilypond.org">LilyPond</a> with significant extensions for Ottoman music support by
+<a href="https://github.com/phaedon/modal-music-treasury#adam-good">Adam Good</a>.
+<a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>"""
+
+
+def site_nav(current):
+    """Return the site's menu. current is the name of the page it's for."""
+
+    def link(name, text):
+        here = ' aria-current="page"' if name == current else ""
+        return f'<a href="{name}.html"{here}>{text}</a>'
+
+    used = {score["collection"] for score in SCORES}
+    collections = "".join(
+        f"<li>{link(name, collection.removesuffix(' Collection'))}</li>"
+        for collection, (name, _, _) in COLLECTIONS.items()
+        if collection in used
+    )
+    if collections:
+        collections = f'<li><span id="collections">Collections</span><ul aria-labelledby="collections">{collections}</ul></li>'
+    return (
+        f'<nav class="site" aria-label="Site"><ul><li>{link("index", "Scores")}</li>'
+        f'<li>{link("usuls", "Usuls")}</li>{collections}</ul></nav>'
+    )
 
 
 def write_list(name, title, description, intro, scores, end=""):
@@ -331,6 +378,7 @@ def write_list(name, title, description, intro, scores, end=""):
     page = PAGE % {
         "title": title,
         "description": description,
+        "nav": site_nav(name),
         "intro": intro,
         "menus": "\n".join(menu(key, label, scores) for key, label in FILTERS.items()),
         "items": "\n".join(map(entry, scores)),
@@ -339,17 +387,15 @@ def write_list(name, title, description, intro, scores, end=""):
     (OUT / f"{name}.html").write_text(page, encoding="utf-8")
 
 
-links = ""
 for collection, (name, about, reading) in COLLECTIONS.items():
     scores = [score for score in SCORES if score["collection"] == collection]
     if not scores:
         continue
-    links += f'\n<p>The <a href="{name}.html">{collection}</a> has a page of its own.</p>'
     write_list(
         name,
         f"{collection} – Modal Music Treasury",
         f"Scores from the {collection}, in A4 and US Letter.",
-        f'<nav><a href="index.html">All scores</a></nav>\n<h1>{collection}</h1>\n<p>{about}</p>',
+        f'<h1>{collection}</h1>\n<p>{about}</p>',
         scores,
         '<section id="reading">\n<h2>Further reading</h2>\n'
         + "\n".join(f"<p>{work}</p>" for work in reading)
@@ -361,7 +407,7 @@ write_list(
     "Modal Music Treasury",
     "Makam and related music from Turkey, Greece, the Balkans and their neighbours. "
     "Scores in A4 and US Letter.",
-    HOME_INTRO + links,
+    HOME_INTRO,
     SCORES,
 )
 
@@ -369,7 +415,7 @@ SITE = Path(__file__).parent
 shutil.copyfile(SITE / "common.css", OUT / "common.css")
 (OUT / "usuls.html").write_text(
     usuls.page(
-        (SITE / "usuls.html").read_text(encoding="utf-8"),
+        (SITE / "usuls.html").read_text(encoding="utf-8").replace("<!--NAV-->", site_nav("usuls")),
         USULS,
         {f.name.removesuffix(".cropped.svg"): f.read_text(encoding="utf-8") for f in USUL_IMAGES.glob("*.cropped.svg")},
         TEXTS,
