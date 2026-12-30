@@ -219,9 +219,9 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
 **Ottoman Turkish text**
 
 If the source has lyrics or a title in the Ottoman alphabet, include them, even if the task
-doesn't mention it. Leave them out only if the task says so. For lyrics, use
-`scores/vocal/karcigar_sarki_haci-arif-bey_bir-goncaya-bir.ly` as the model, with the settings
-of its `LyricsTwo` and its `\Verse` command. The font is described in the README.
+doesn't mention it. Leave them out only if the task says so. The commands are in the README
+under "Ottoman Turkish text", and `scores/vocal/karcigar_sarki_haci-arif-bey_bir-goncaya-bir.ly`
+is the model. The commands set the font, its size and the spacing, so don't set those in the score.
 
 - **Only what the source has.** If its text is only in Latin letters, don't write an Ottoman
   version, and don't take one from elsewhere. If only some of the text is in Ottoman, include

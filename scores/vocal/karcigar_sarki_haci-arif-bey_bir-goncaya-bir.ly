@@ -138,13 +138,7 @@ LyricsOne={
 % The syllables as the source spells them, with its vowel signs. They run from left to right
 % with the notes.
 LyricsTwo={
-  \new Lyrics \with {
-    \override LyricText.font-name = "Dragomuse Rika"
-    \override LyricText.font-size = #2
-    % A fixed height, so that tall letters and vowel signs don't move the line down.
-    \override LyricText.Y-extent = #'(-0.8 . 3.4)
-    \override LyricText.vertical-skylines = #'()
-  } \lyricsto "MelodyForm" {
+  \new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" {
     % birGoncaya
     بر غون جه يه _ _ _ بر _
     خا _ _ _ _ _ ره _ نى _ _ _ گاه
@@ -180,22 +174,13 @@ LyricsTwo={
 
 LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-Verse =
-#(define-scheme-function (latin ottoman) (string? string?)
-   #{
-     \markup \fill-line {
-       #latin
-       \override #'(font-name . "Dragomuse Rika") \fontsize #3 #ottoman
-     }
-   #})
-
 LyricsPrint = \markuplist {
   \vspace #1
-  \override #'(baseline-skip . 6) \column {
-    \Verse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"
-    \Verse "Derdi iki olduğuna âh eyledi bülbül" "دردى ايكى اولديغنه آه ايلدى بلبل"
-    \Verse "Mâtemzede zannetti gönül dûd-i siyâhı" "ماتمزده ظن ايتدى گوڭل دود سياهى"
-    \Verse "Bir âh ile gülzârı siyâh eyledi bülbül" "بر آه ايله گلزارى سياه ايلدى بلبل"
+  \OttomanVerses {
+    \OttomanVerse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"
+    \OttomanVerse "Derdi iki olduğuna âh eyledi bülbül" "دردى ايكى اولديغنه آه ايلدى بلبل"
+    \OttomanVerse "Mâtemzede zannetti gönül dûd-i siyâhı" "ماتمزده ظن ايتدى گوڭل دود سياهى"
+    \OttomanVerse "Bir âh ile gülzârı siyâh eyledi bülbül" "بر آه ايله گلزارى سياه ايلدى بلبل"
   }
 }
 

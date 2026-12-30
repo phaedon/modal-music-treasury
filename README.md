@@ -83,6 +83,7 @@ The library:
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
 | `usul-tests.ly` | Tests that each usul's barlines, beams and patterns fit its time signature |
+| `ottoman-text.ily` | Lyrics and verses in the Ottoman alphabet |
 | `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
 | `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
 | `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
@@ -188,12 +189,22 @@ such as a missing repeat sign, put it before the nearest one.
 
 ### Ottoman Turkish text
 
-For text in the Ottoman alphabet, use the font Dragomuse Rik'a. Every score can use it by name,
-without installing it:
+Lyrics in the Ottoman alphabet go in a line of their own, under the ones in Latin letters. The
+poem under the music has both side by side. These commands set the font, its size and the
+spacing:
+
+```lilypond
+\new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" { بر غون جه يه }
+
+\OttomanVerses {
+  \OttomanVerse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"
+}
+```
+
+For other text, every score can use the font, Dragomuse Rik'a, by name:
 
 ```lilypond
 \markup \override #'(font-name . "Dragomuse Rika") "حاجى عارف بك"
-\new Lyrics \with { \override LyricText.font-name = "Dragomuse Rika" } \lyricsto "m" { … }
 ```
 
 To print the title in Ottoman Turkish under the subtitle, set
