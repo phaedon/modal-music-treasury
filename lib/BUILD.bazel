@@ -3,7 +3,11 @@ load("@rules_lilypond//lilypond:defs.bzl", "lilypond_library", "lilypond_pdf")
 lilypond_library(
     name = "lib",
     srcs = glob(["*.ily"]),
-    visibility = ["//scores:__subpackages__"],
+    visibility = [
+        "//fonts:__subpackages__",
+        "//scores:__subpackages__",
+    ],
+    deps = ["//fonts/dragomuse-rika"],
 )
 
 # Tests of the usuls. They run while LilyPond makes this PDF, and a failed one stops the build.

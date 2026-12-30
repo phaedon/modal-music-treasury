@@ -1,0 +1,14 @@
+load("@rules_lilypond//lilypond:defs.bzl", "lilypond_pdf")
+load("//fonts:defs.bzl", "lilypond_fonts")
+
+lilypond_fonts(
+    name = "dragomuse-rika",
+    srcs = glob(["*.ttf"]),
+    visibility = ["//lib:__pkg__"],
+)
+
+lilypond_pdf(
+    name = "example",
+    srcs = ["example.ly"],
+    deps = ["//lib"],
+)
