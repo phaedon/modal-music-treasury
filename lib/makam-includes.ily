@@ -5,6 +5,7 @@
 % Note names, accidentals and makam key signatures. Ships with LilyPond.
 \include "turkish-makam.ly"
 
+\include "fonts.ily"
 \include "page-layout.ily"
 \include "makam-notation.ily"
 \include "questions.ily"

@@ -51,7 +51,7 @@ New scores in the existing folders are picked up automatically. A new folder und
 `scores/` only needs a copy of `scores/vocal/BUILD.bazel`.
 
 The build uses [rules_lilypond](https://github.com/rpwoodbu/rules_lilypond). Text
-fonts still come from your system.
+fonts still come from your system, except the one for Ottoman Turkish in `fonts/`.
 
 ### Editing with Frescobaldi
 
@@ -67,6 +67,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/instrumental/` | Peşrev, saz semâîsi, longa |
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
+| `fonts/` | [Dragomuse Rik'a](fonts/dragomuse-rika/README.md), for Ottoman Turkish text |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
@@ -77,6 +78,7 @@ The library:
 | File | Contents |
 | --- | --- |
 | `makam-includes.ily` | The one file scores include; pulls in the `.ily` files below and `turkish-makam.ly` |
+| `fonts.ily` | Loads the fonts in `fonts/` |
 | `makam-notation.ily` | Staff style, section names, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
@@ -183,6 +185,20 @@ This prints nothing in the score, so it can stay until someone knows the answer.
 
 The [score editor](editor/README.md) highlights them too. If a question isn't about a note,
 such as a missing repeat sign, put it before the nearest one.
+
+### Ottoman Turkish text
+
+For text in the Ottoman alphabet, use the font Dragomuse Rik'a. Every score can use it by name,
+without installing it:
+
+```lilypond
+\markup \override #'(font-name . "Dragomuse Rika") "حاجى عارف بك"
+\new Lyrics \with { \override LyricText.font-name = "Dragomuse Rika" } \lyricsto "m" { … }
+```
+
+The bold is `"Dragomuse Rika Bold"`. To see both: `bazel build //fonts/dragomuse-rika:example`.
+On the website, only the PDFs have the font. In the score editor and in the images of first
+lines, the text looks wrong.
 
 ### Adding a name
 
@@ -303,6 +319,8 @@ alter the output without any warning.
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You can share and
   adapt them for non-commercial purposes if you give credit. The full text is in
   [`LICENSE-SCORES`](LICENSE-SCORES).
+- **The font** in `fonts/dragomuse-rika/` is under the
+  [SIL Open Font License 1.1](fonts/dragomuse-rika/OFL.txt).
 - **Everything else:** the shared library in `lib/`, the website and the build are under
   the [MIT license](LICENSE-CODE).
 
