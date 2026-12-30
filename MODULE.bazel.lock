@@ -260,7 +260,7 @@
     "@@rules_neanes+//neanes:extensions.bzl%neanes": {
       "general": {
         "bzlTransitiveDigest": "kSvGEjqYU4cXgR/uIYxd1AkLNNdIo+Ay1qS5dfJYaFo=",
-        "usagesDigest": "X8hmAxmfryDPaALbVdYDCIvLLI5Ge6zU8euqw1kfKKY=",
+        "usagesDigest": "2bhdQR8XFFntGVMydCPNPyigvc80fvBeHccNFCvBhI4=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
           "neanes": {

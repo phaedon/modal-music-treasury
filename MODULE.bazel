@@ -3,10 +3,10 @@ module(name = "modal-music-treasury")
 bazel_dep(name = "rules_lilypond", version = "0.2.0")
 
 # Prints the scores in Byzantine notation. It isn't in the Bazel Central Registry yet.
-bazel_dep(name = "rules_neanes", version = "0.1.0")
+bazel_dep(name = "rules_neanes", version = "0.1.1")
 git_override(
     module_name = "rules_neanes",
-    commit = "b85d97b009240e31af8021f532896ba59f32235b",
+    commit = "7b4a50b4e86915b6001edbad247917590addca81",
     remote = "https://github.com/phaedon/rules_neanes.git",
 )
 
