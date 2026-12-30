@@ -241,7 +241,8 @@ select { display: block; width: 100%%; margin-top: 4px; }
 button { align-self: end; }
 #none { margin-top: 32px; }
 
-.ottoman { width: fit-content; margin: 0 0 16px; font: clamp(30px, 6vw, 42px)/1.5 "Dragomuse Rika", serif; color: var(--text-primary); }
+.ottoman { width: fit-content; margin: 0; font: clamp(30px, 6vw, 42px)/1.5 "Dragomuse Rika", serif; color: var(--text-primary); }
+.latin { margin: 0 0 20px; font-size: 16px; font-style: italic; }
 
 ul { list-style: none; margin: 32px 0 0; padding: 0; }
 li { padding: 24px 0; border-top: 1px solid var(--gridline); }
@@ -315,6 +316,7 @@ load();
 
 HOME_INTRO = """<h1>Modal Music Treasury</h1>
 <p class="ottoman" lang="ota" dir="rtl">خزينهٔ مقامات موسيقى</p>
+<p class="latin" lang="ota-Latn">Hazine-i Makâmât-ı Mûsikî</p>
 <p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
 <a href="https://lilypond.org">LilyPond</a>.
 <a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
