@@ -119,6 +119,7 @@ UsulFormMidi = {
   formUC = \SazSemaisiText
   formLC = \SazSemaisiTextLC
   subtitleText = \markup {""}
+  subtitleOttoman = "حجازكار كردى ساز سماعيسى"
   composername = \PhaedonSinis
   composerdate = \PhaedonSinisDATE
   composerfield = \markup {\MuzikText \composername \composerdate}
