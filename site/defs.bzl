@@ -256,6 +256,9 @@ def _editor(ctx, info):
 # allow for websites. This is the same design, and comes with LilyPond too.
 _FONTS = ["texgyreschola-regular.otf", "texgyreschola-italic.otf"]
 
+# For the name of the website in Ottoman Turkish. It comes with the library.
+_OTTOMAN_FONT = "DragomuseRika-Regular.ttf"
+
 def _score_site_impl(ctx):
     info = _merge(ctx.attr.scores)
     usul_images = _usul_images(ctx, info)
@@ -263,6 +266,7 @@ def _score_site_impl(ctx):
     fonts = [file for file in info.lilypond_files.to_list() if file.basename in _FONTS]
     if len(fonts) != len(_FONTS):
         fail("LilyPond should come with %s, but has %s" % (_FONTS, fonts))
+    fonts += [file for file in info.library.to_list() if file.basename == _OTTOMAN_FONT]
     page_files = [ctx.file._script, ctx.file._names, ctx.file._texts, ctx.file._notation, usul_images] + ctx.files._page_files
     out = ctx.actions.declare_directory(ctx.label.name)
     args = ctx.actions.args()

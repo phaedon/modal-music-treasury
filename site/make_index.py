@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the website: every PDF, index.html linking to them, a page for each collection, and usuls.html.
 
-Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg... FONT.otf...
+Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg... FONT...
 
 Bazel runs this; see defs.bzl.
 
@@ -198,7 +198,7 @@ for file in FILES:
         NAME_ERRORS.append(name_error(file, SCORES[-1]))
     elif file.suffix == ".svg":
         IMAGES[path.replace(".preview.svg", ".pdf")] = file.read_text(encoding="utf-8")
-    elif file.suffix == ".otf":
+    elif file.suffix in (".otf", ".ttf"):
         (OUT / "fonts").mkdir(exist_ok=True)
         shutil.copyfile(file, OUT / "fonts" / file.name)
     else:
@@ -240,6 +240,8 @@ label { flex: 1 1 150px; min-width: 0; color: var(--text-secondary); }
 select { display: block; width: 100%%; margin-top: 4px; }
 button { align-self: end; }
 #none { margin-top: 32px; }
+
+.ottoman { width: fit-content; margin: 0 0 16px; font: clamp(30px, 6vw, 42px)/1.5 "Dragomuse Rika", serif; color: var(--text-primary); }
 
 ul { list-style: none; margin: 32px 0 0; padding: 0; }
 li { padding: 24px 0; border-top: 1px solid var(--gridline); }
@@ -312,6 +314,7 @@ load();
 """
 
 HOME_INTRO = """<h1>Modal Music Treasury</h1>
+<p class="ottoman" lang="ota" dir="rtl">خزينهٔ مقامات موسيقى</p>
 <p>Makam and related music from Turkey, Greece, the Balkans and their neighbours, engraved with
 <a href="https://lilypond.org">LilyPond</a>.
 <a href="https://github.com/phaedon/modal-music-treasury">Source on GitHub</a>.</p>
