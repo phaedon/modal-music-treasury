@@ -88,10 +88,10 @@ LyricsPrint = \markup {
     \column {
       \null
       "Câm-ı lâ'lin sun pey-â pey hâtır-ı mestâne yap"
-      "Bir kadehle sâkıyâ gel ben yıyık virane yap"
+      "Bir kadehle sâkıyâ gel bin yıkık virane yap"
       "Eylesün vaslın harâbât illerin ma'mur-ı şevk"
-      "Gel kenar-ı siyne-i uşşâka işretHane yap"
-      "Aman aman aman aman of bâtır-ı mestane yap"
+      "Gel kenar-ı siyne-i uşşâka işrethane yap"
+      "Aman aman aman aman of hâtır-ı mestane yap"
     }
   }
 }
