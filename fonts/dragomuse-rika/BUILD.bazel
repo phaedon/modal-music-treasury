@@ -12,3 +12,10 @@ lilypond_pdf(
     srcs = ["example.ly"],
     deps = ["//lib"],
 )
+
+# The picture in the README is made from the same file.
+lilypond_pdf(
+    name = "specimen",
+    srcs = ["specimen.ly"],
+    deps = ["//lib"],
+)
