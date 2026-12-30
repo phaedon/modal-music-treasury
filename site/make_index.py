@@ -251,6 +251,7 @@ li { padding: 24px 0; border-top: 1px solid var(--gridline); }
 .line { display: block; overflow-x: auto; margin: 10px 0 8px; color: var(--text-primary); }
 .line svg { display: block; width: 100%%; min-width: 544px; }
 .line text { font-family: var(--font-score); white-space: pre; }
+.line text[font-family="Dragomuse Rika"] { font-family: "Dragomuse Rika", serif; }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; gap: 8px; }
