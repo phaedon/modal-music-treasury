@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-melodyone = \relative c' {
+binCefa = \relative c' {
   e'4 (f f8 e4 d8 d c d c c) c4 d8 e4. (c8 f4. e8)
   r4 e8 (f g a4 g8 g f4 e8 e d e d d c d c c4 a'4)
   g8. (f16 e8 f e f g16 a g f f4.)
@@ -20,7 +20,7 @@ melodyone = \relative c' {
   \SpanTextUp "(SAZ)" g8\startTextSpan a g a4\stopTextSpan
 }
 
-melodytwo = \relative c' {
+teNeNenNi = \relative c' {
   \CustomSegno "" ""
   r4 g'4~ g c c8. (bfc16 a8 bfc) c2
   r8 f4 (e8 d c d) e f (e16 f g a g f) f2
@@ -32,9 +32,9 @@ melodytwo = \relative c' {
   f efk d c c bfk a g f4) a8. (g16)
   g8. (f16 e8 f e f g16 a g f f4.-\MyRehearse #'(-2.0 . -2.0) "(Fine)")
   \SpanTextUp "(SAZ)" c'8\startTextSpan bfc dfb c4\stopTextSpan
+}
 
-  \bar "||" \break
-
+taliimdirSeni = \relative c'' {
   bfc4 (c2 c8 dfb dfb c4 bfc8) r8 c4 dfb8
   (dfb8 e dfb c c dfb) c (bfc)
   c8. (bfc16 a4 bfc8 c bfc4)
@@ -57,20 +57,24 @@ TheBreaks = { }
 MelodyForm = {
   \Muhammes
   \key f \acemasiran
-  \melodyone \bar "||" \SectionBreak
-  \melodytwo \bar "||"
+  \binCefa \bar "||" \SectionBreak
+  \teNeNenNi \bar "||" \break
+  \taliimdirSeni \bar "||"
 }
 
 LyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
+    % binCefa
     Ah Bin ce fa gör sem \MySkip #4
     ey sa nem ah
     sen den \MySkip #4
 
+    % teNeNenNi
     Te ne nen ni te ne nen ni
     dir dir dir ten na \MySkip #4
     ey sa nem ah ah sen den \MySkip #4
 
+    % taliimdirSeni
     Ah Ta li im dir se ni \MySkip #4
     yar yar ve fa sız e den
   }

@@ -4,19 +4,21 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-LickOne = \relative c' {
+% Shared by two sections: "(ak)şam yine er(ken)" in yalnizBirakip and "sazla geçer(ken)" in
+% enNeseli
+aksamYineErken = \relative c' {
   d'4( c8 bfc a |
   bfc c d16 [e32 d] c bfc a g a8) |
   bfc8 c d16( e c bfc a g) |
 }
 
-MelodyOne = \relative c' {
+yalnizBirakip = \relative c' {
   \repeat volta 2 {
     a'4 e'( e16 d) |
     \Triplet {d16 [(c d)]} \Triplet {e( e d)} d4 r8 |
     c16.( bfc32 a8 bfc c d) |
     a32 [(bfc c d)] c( bfc bfc a) a4. |
-    \LickOne
+    \aksamYineErken
   }
   \alternative {
     {
@@ -28,7 +30,7 @@ MelodyOne = \relative c' {
   }
 }
 
-MelodyTwo = \relative c' {
+oksuzSanirim = \relative c' {
   \CustomSegno "" ""
   \repeat volta 2 {
     f'8.( e16) f( e f e f e) |
@@ -49,13 +51,13 @@ MelodyTwo = \relative c' {
   }
 }
 
-MelodyThree = \relative c' {
+enNeseli = \relative c' {
   \repeat volta 2 {
     d'4 d8( cb bfb) |
     cb d e4( a8) |
     g16( f e d cb bfb a bfb cb d) |
     \Triplet {cb16 [(bfb d)]} cb16( bfb) a4 r8 |
-    \LickOne
+    \aksamYineErken
   }
   \alternative {
     {
@@ -74,15 +76,18 @@ TheBreaks = { }
 MelodyForm = {
   \TurkAksagi
   \key a \ussak
-  \MelodyOne
-  \MelodyTwo \bar "||"
-  \MelodyThree \bar "||"
+  \yalnizBirakip
+  \oksuzSanirim \bar "||"
+  \enNeseli \bar "||"
 }
 
 LyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
+    % yalnizBirakip
     Yal -- nız bı -- ra -- kıp git -- me bu ak -- şam yi -- ne er -- ken \MySkip #9 ken \MySkip #9
+    % oksuzSanirim
     Ök -- süz sa -- nı -- rım ken -- di -- mi ben sen -- siz iç -- er -- ken \MySkip #9 ken \MySkip #7
+    % enNeseli
     En neş -- e -- li dem -- ler bu ge -- ce saz -- la geç -- er -- ken \MySkip #7 ken
   }
 }

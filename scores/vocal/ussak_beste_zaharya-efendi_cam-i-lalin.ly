@@ -4,7 +4,7 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-MelodyOne = \relative c' {
+camiLalin = \relative c' {
   c'4( d2 e8 f e d c bfc) r8 e( d) e d4.( bfc8 c bfc c d16 e) d8( c bfc a a4) r
   d4( c8 bfc a4 d) c8( d16 e d8 c bfc8. a16 g4) a8( c bfc a a16 g g fb g8 a
   g4) a8( bfc c bfc c) d16( e) d8( c4 bfc8 a bfc a g8 a8. g16 fb8 g a bfc c d c4) bfc8( c bfc8. a16 g8 a) r8 a4( bfc8 c4 d |
@@ -16,7 +16,7 @@ MelodyOne = \relative c' {
   g4) a8( bfc c bfc c) d16( e) d8( c4 bfc8 a bfc a g a8. g16 fb8 g a bfc c d c4) bfc8( c bfc8. a16 g8 a a8 c4 bfc16 a a2) |
 }
 
-MelodyTwo = \relative c' {
+eylesunVaslin = \relative c' {
   bfc'4( c bfc8 c dfb dfb16 c c2) r8 c4 dfb8 c8.( b16 a4 b8 c b a) gb4( a~ a) r
   b8.( d16 c8 b a4 e' d8 f e d d16 c c b c4) b16( c d4 c16 b b8. a16 g4~
   g) g8( a g a g) c b4( c~ c2) r4 c8( d c8. b16 a4~ a) a8( b a4 g8 fb g fb g fb g fb g a16 b |
@@ -28,7 +28,7 @@ MelodyTwo = \relative c' {
   g4) g8( a g a g) a r8 g4( a8 bfc c bfc c) r8 bfc4( c8 bfc8. a16 g8 d' c4) bfc8( c bfc8. a16 g8 a a8 c4 bfc16 a a4) r-\MyRehearse #'(-2.0 . -2.0) "(Fine)" |
 }
 
-Aranagme = \relative c' {
+aranagme = \relative c' {
   \repeat volta 2 {
     \SpanTextUp "Aranağme" g''8.\startTextSpan c16 b c a b g a f g e f d8 |
     e8 f16 g a8 g16 f e f e d c d c bfc |
@@ -54,25 +54,28 @@ BarlinesForm = {
 
 TheBreaks = {
   \autoLineBreaksOff
+  % camiLalin and eylesunVaslin
   \repeat unfold 6 { s2*8 \break s2*6 \break s2*10 \break }
+  % aranagme
   \repeat unfold 3 { s1*2 \break }
 }
 
 MelodyForm = {
   \AgirCenber
   \key a \ussak
-  \MelodyOne \bar "||"
-  \MelodyTwo \bar ".|:-|."
-  \Aranagme \bar "|."
+  \camiLalin \bar "||"
+  \eylesunVaslin \bar ".|:-|."
+  \aranagme \bar "|."
 }
 
 LyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
+    % camiLalin
     Ah câ -- mı lâ -- lin su su sun sun pe -- yâ pey pey
     hâ -- tı -- rı mes -- tâ -- tâ -- tâ -- ne yap
     a -- man a -- man a -- man a -- man of
     hâ -- tı -- rı mes -- tâ -- tâ -- tâ -- ne yap vay
-    % Meyân
+    % eylesunVaslin (meyân)
     Ah ey -- le -- sün vas -- lın -- lın -- lın
     ha -- râ -- râ -- bât il -- le -- rin ma -- mu -- mu -- rı  şevk
     a -- man a -- man a -- man a -- man of
