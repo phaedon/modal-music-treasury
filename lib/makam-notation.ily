@@ -138,9 +138,9 @@ spanText =
      \override TextSpanner.direction = #direction
      \once \override TextSpanner.style = #'dashed-line
      \once \override TextSpanner.font-shape = #'italic
-     \once \override TextSpanner.bound-details.left.text = \markup \small #text
-     \once \override TextSpanner.bound-details.left.stencil-align-dir-y =
-       #(if (= direction DOWN) CENTER #f)
+     \once \override TextSpanner.bound-details.left.text =
+       \markup \concat { \small #text \hspace #0.6 }
+     \once \override TextSpanner.bound-details.left.stencil-align-dir-y = #CENTER
      \once \override TextSpanner.bound-details.left.padding = #-0.7
      \once \override TextSpanner.bound-details.right.text =
        \markup \draw-line #(cons 0 hook)
