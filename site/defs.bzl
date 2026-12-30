@@ -342,7 +342,7 @@ score_site = rule(
         ),
         "_page_files": attr.label_list(
             doc = "Files that make_index.py expects next to it.",
-            default = ["//site:common.css", "//site:usuls.html", "//site:usuls.py"],
+            default = ["//site:common.css", "//site:usul.html", "//site:usuls.py"],
             allow_files = True,
         ),
     },
