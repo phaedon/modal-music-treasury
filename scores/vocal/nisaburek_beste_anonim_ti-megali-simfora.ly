@@ -296,6 +296,8 @@ LyricsPrint = \markuplist {
 \paper {
   ragged-last-bottom = ##f %t is default
   system-system-spacing.basic-distance = #14
+  % The same pages on A4 and US Letter. The Greek fonts made US Letter one page longer
+  max-systems-per-page = 8
 }
 
 \book {
