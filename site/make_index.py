@@ -102,10 +102,12 @@ ALPHABET = " abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 FILTERS = {"makam": "Makam", "form": "Form", "usul": "Usul", "composer": "Composer"}
 
 # Scores with one of these as their "collection" are also listed on a page of their own.
-# For each: the page's name, introduction and further reading.
+# For each: the page's name, its title in Greek, introduction and further reading.
 COLLECTIONS = {
     "Kereakoglow Collection": (
         "kereakoglow",
+        # He spelled his name this way on his own march: League's dissertation, pp. 119 and 341.
+        "Συλλογὴ Κυριάκογλου",
         "Music written out in the early 1900s by Konstantinos Nikolaou Kereakoglow (1888–1974), "
         "a musician from the village of Kapi on Lesvos. Many of the Ottoman pieces are his own "
         "versions of well-known works. Panayotis League describes the collection in "
@@ -243,6 +245,7 @@ form button { align-self: end; }
 #none { margin-top: 32px; }
 
 .ottoman { width: fit-content; margin: 0; font: clamp(30px, 6vw, 42px)/1.5 "Dragomuse Rika", serif; color: var(--text-primary); }
+.greek { margin: 0 0 20px; font: clamp(26px, 5vw, 34px)/1.3 "GFS Solomos", var(--font-score); color: var(--text-primary); }
 .latin { margin: 0 0 20px; font-size: 16px; font-style: italic; }
 
 #pieces { list-style: none; margin: 32px 0 0; padding: 0; }
@@ -253,6 +256,7 @@ form button { align-self: end; }
 .line svg { display: block; width: 100%%; min-width: 544px; }
 .line text { font-family: var(--font-score); white-space: pre; }
 .line text[font-family="Dragomuse Rika"] { font-family: "Dragomuse Rika", serif; }
+.line text[font-family="GFS DidotClassic"] { font-family: "GFS DidotClassic", var(--font-score); }
 .about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font: 15px/1.5 var(--font-ui); color: var(--text-secondary); }
 .about span:first-child a { color: inherit; }
 .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -362,7 +366,7 @@ def site_nav(current):
     used = {score["collection"] for score in SCORES}
     collections = "".join(
         f"<li>{link(name, collection.removesuffix(' Collection'))}</li>"
-        for collection, (name, _, _) in COLLECTIONS.items()
+        for collection, (name, *_) in COLLECTIONS.items()
         if collection in used
     )
     if collections:
@@ -387,7 +391,7 @@ def write_list(name, title, description, intro, scores, end=""):
     (OUT / f"{name}.html").write_text(page, encoding="utf-8")
 
 
-for collection, (name, about, reading) in COLLECTIONS.items():
+for collection, (name, greek, about, reading) in COLLECTIONS.items():
     scores = [score for score in SCORES if score["collection"] == collection]
     if not scores:
         continue
@@ -395,7 +399,7 @@ for collection, (name, about, reading) in COLLECTIONS.items():
         name,
         f"{collection} – Modal Music Treasury",
         f"Scores from the {collection}, in A4 and US Letter.",
-        f'<h1>{collection}</h1>\n<p>{about}</p>',
+        f'<h1>{collection}</h1>\n<p class="greek" lang="el">{greek}</p>\n<p>{about}</p>',
         scores,
         '<section id="reading">\n<h2>Further reading</h2>\n'
         + "\n".join(f"<p>{work}</p>" for work in reading)

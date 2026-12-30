@@ -67,7 +67,7 @@ the shared library as `lib/makam-includes.ily`.
 | `scores/instrumental/` | Peşrev, saz semâîsi, longa |
 | `scores/vocal/` | Beste |
 | `lib/` | Shared library |
-| `fonts/` | [Dragomuse Rik'a](fonts/dragomuse-rika/README.md), for Ottoman Turkish text |
+| `fonts/` | [Dragomuse Rik'a](fonts/dragomuse-rika/README.md), for Ottoman Turkish text, and [two fonts](#greek-text) of the Greek Font Society |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
@@ -78,7 +78,7 @@ The library:
 | File | Contents |
 | --- | --- |
 | `makam-includes.ily` | The one file scores include; pulls in the `.ily` files below and `turkish-makam.ly` |
-| `fonts.ily` | Loads the fonts in `fonts/` |
+| `fonts.ily` | Loads the fonts in `fonts/`, and sets the fonts of Greek text |
 | `makam-notation.ily` | Staff style, section names, segno/coda, tuplets, text spanners |
 | `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
 | `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
@@ -202,6 +202,23 @@ To print the title in Ottoman Turkish under the subtitle, set
 The bold is `"Dragomuse Rika Bold"`. To see both: `bazel build //fonts/dragomuse-rika:example`.
 The website uses the font too, but not in the score editor: Ottoman text looks wrong there.
 
+### Greek text
+
+Greek text needs no commands. The library finds it and sets its font:
+
+- **GFS Didot Classic** in the music, such as the lyrics, and in small print
+- **GFS Solomos** in titles, subtitles and the poem under the music
+
+Both are from the [Greek Font Society](https://greekfontsociety-gfs.gr/typefaces/19th_century),
+and have no bold or italic. In GFS Solomos, ν looks like a Latin r. If a poem has verses that
+aren't also under the notes, GFS Didot Classic is easier to sing from:
+
+```lilypond
+\markup \override #'(greek-font . "GFS DidotClassic") \column { … }
+```
+
+The score editor doesn't have these fonts, and shows Greek in the same one as everything else.
+
 ### Adding a name
 
 Makams, forms, usuls, composers and poets are in `lib/names.toml`, one on each line, in
@@ -258,8 +275,9 @@ makam, form, usul and composer menus are filled in from each score's `\header`:
 `titleLC`, `formLC`, `usulname` and `composername`.
 
 A score with a `collection` in its `\header` is also listed on that collection's own page,
-such as `kereakoglow.html`, which the site's menu links to. To add a collection, add its name, an introduction and
-further reading to `COLLECTIONS` in `site/make_index.py`.
+such as `kereakoglow.html`, which the site's menu links to. To add a collection, add its name,
+its title in Greek, an introduction and further reading to `COLLECTIONS` in
+`site/make_index.py`.
 
 ### The usul page
 
@@ -321,8 +339,9 @@ alter the output without any warning.
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You can share and
   adapt them for non-commercial purposes if you give credit. The full text is in
   [`LICENSE-SCORES`](LICENSE-SCORES).
-- **The font** in `fonts/dragomuse-rika/` is under the
-  [SIL Open Font License 1.1](fonts/dragomuse-rika/OFL.txt).
+- **The fonts** in `fonts/` are under the SIL Open Font License 1.1, which is in the folder of
+  each. Those of the Greek Font Society are copies of the originals. Don't change them: the
+  license reserves their names.
 - **Everything else:** the shared library in `lib/`, the website and the build are under
   the [MIT license](LICENSE-CODE).
 

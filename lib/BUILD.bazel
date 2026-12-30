@@ -7,7 +7,11 @@ lilypond_library(
         "//fonts:__subpackages__",
         "//scores:__subpackages__",
     ],
-    deps = ["//fonts/dragomuse-rika"],
+    deps = [
+        "//fonts/dragomuse-rika",
+        "//fonts/gfs-didot-classic",
+        "//fonts/gfs-solomos",
+    ],
 )
 
 # Tests of the usuls. They run while LilyPond makes this PDF, and a failed one stops the build.
