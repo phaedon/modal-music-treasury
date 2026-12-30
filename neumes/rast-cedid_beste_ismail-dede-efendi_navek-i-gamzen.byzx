@@ -7,14 +7,16 @@
   "pageHeight": 1056,
   "topMargin": 72,
   "bottomMargin": 72,
-  "leftMargin": 48,
-  "rightMargin": 48,
-  "lineHeight": 84,
+  "leftMargin": 72,
+  "rightMargin": 72,
+  "lineHeight": 86,
   "lyricsVerticalOffset": 0,
+  "lyricsDefaultFontFamily": "GFS DidotClassic",
+  "lyricsDefaultFontSize": 17,
   "lyricsMinimumSpacing": 4.8,
   "lyricsMelismaCutoffWidth": 6.7,
   "neumeDefaultFontFamily": "Neanes",
-  "neumeDefaultFontSize": 24,
+  "neumeDefaultFontSize": 26.67,
   "neumeDefaultColor": "#000000",
   "neumeDefaultSpacing": 0,
   "neumeDefaultStrokeWidth": 0,
@@ -27,16 +29,18 @@
     "elementType": "TextBox",
     "paragraphStyleId": "title",
     "content": "ΠΕΣΤΕ. ΜΑΚΑΜ ΡΑΣΤ ΤΖΕΔΙΤ",
+    "fontFamily": "GFS Solomos",
     "height": 34
    },
    {
     "id": 2,
     "elementType": "RichTextBox",
     "modeChange": true,
-    "content": "<p style=\"text-align:center;\">ΟΥΣΟΥΛ ΤΖΕΜΠΕΡ. Ηχος πλ. δ΄ Νη</p>",
+    "content": "<p style=\"text-align:center;\"><span style=\"font-family:GFS Solomos;font-size:20px;\">ΟΥΣΟΥΛ ΤΖΕΜΠΕΡ. Ηχος πλ. δ΄ Νη</span></p>",
     "modeChangePhysicalNote": "Ni",
     "modeChangeScale": "Diatonic",
-    "height": 20
+    "height": 20,
+    "marginBottom": 12
    },
    {
     "id": 3,
@@ -143,8 +147,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 19,
@@ -243,8 +246,7 @@
     "id": 33,
     "elementType": "Note",
     "quantitativeNeume": "Elaphron",
-    "lyrics": "ε",
-    "lineBreak": true
+    "lyrics": "ε"
    },
    {
     "id": 34,
@@ -376,8 +378,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusIsonPlusKentemata",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ε",
-    "lineBreak": true
+    "lyrics": "ε"
    },
    {
     "id": 53,
@@ -482,8 +483,7 @@
     "id": 68,
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusKentima",
-    "lyrics": "ε",
-    "lineBreak": true
+    "lyrics": "ε"
    },
    {
     "id": 69,
@@ -586,8 +586,7 @@
     "id": 83,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 84,
@@ -706,8 +705,7 @@
     "id": 101,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Ke",
-    "lineBreak": true
+    "note": "Ke"
    },
    {
     "id": 102,
@@ -824,8 +822,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ϊ",
-    "lineBreak": true
+    "lyrics": "ϊ"
    },
    {
     "id": 119,
@@ -934,8 +931,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ουμ",
-    "lineBreak": true
+    "lyrics": "ουμ"
    },
    {
     "id": 135,
@@ -1046,8 +1042,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Ison",
     "gorgonNeume": "Gorgon_Bottom",
-    "lyrics": "γρι",
-    "lineBreak": true
+    "lyrics": "γρι"
    },
    {
     "id": 152,
@@ -1172,8 +1167,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
     "gorgonNeume": "DigorgonDottedLeft1",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 171,
@@ -1303,8 +1297,7 @@
     "id": 189,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Ni",
-    "lineBreak": true
+    "note": "Ni"
    },
    {
     "id": 190,
@@ -1430,14 +1423,18 @@
     "id": 207,
     "elementType": "Note",
     "quantitativeNeume": "VareiaDotted3",
-    "lineBreak": true
+    "pageBreak": true
    },
    {
     "id": 208,
     "elementType": "TextBox",
     "alignment": "center",
     "content": "Στίχος ϐ΄.",
-    "height": 24
+    "fontFamily": "GFS Solomos",
+    "fontSize": 20,
+    "height": 24,
+    "marginTop": 12,
+    "marginBottom": 12
    },
    {
     "id": 209,
@@ -1518,8 +1515,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusIsonPlusKentemata",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ρα",
-    "lineBreak": true
+    "lyrics": "ρα"
    },
    {
     "id": 221,
@@ -1630,8 +1626,7 @@
     "id": 237,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 238,
@@ -1756,8 +1751,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "isMelisma": true,
-    "lineBreak": true
+    "isMelisma": true
    },
    {
     "id": 256,
@@ -1862,8 +1856,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "isMelisma": true,
-    "lineBreak": true
+    "isMelisma": true
    },
    {
     "id": 272,
@@ -1965,8 +1958,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Ison",
     "gorgonNeume": "Gorgon_Bottom",
-    "lyrics": "γι",
-    "lineBreak": true
+    "lyrics": "γι"
    },
    {
     "id": 287,
@@ -2073,8 +2065,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "isMelisma": true,
-    "lineBreak": true
+    "isMelisma": true
    },
    {
     "id": 303,
@@ -2207,8 +2198,7 @@
     "id": 322,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Vou",
-    "lineBreak": true
+    "note": "Vou"
    },
    {
     "id": 323,
@@ -2318,8 +2308,7 @@
    {
     "id": 338,
     "elementType": "Note",
-    "quantitativeNeume": "VareiaDotted",
-    "lineBreak": true
+    "quantitativeNeume": "VareiaDotted"
    },
    {
     "id": 339,
@@ -2430,8 +2419,7 @@
     "id": 355,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Thi",
-    "lineBreak": true
+    "note": "Thi"
    },
    {
     "id": 356,
@@ -2550,8 +2538,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusKentimaBelow",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 374,
@@ -2687,8 +2674,7 @@
     "id": 393,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Ni",
-    "lineBreak": true
+    "note": "Ni"
    },
    {
     "id": 394,
@@ -2812,14 +2798,18 @@
     "id": 411,
     "elementType": "Note",
     "quantitativeNeume": "VareiaDotted3",
-    "lineBreak": true
+    "pageBreak": true
    },
    {
     "id": 412,
     "elementType": "TextBox",
     "alignment": "center",
     "content": "Μιάν. Στίχος γ΄.",
-    "height": 24
+    "fontFamily": "GFS Solomos",
+    "fontSize": 20,
+    "height": 24,
+    "marginTop": 12,
+    "marginBottom": 12
    },
    {
     "id": 413,
@@ -2907,8 +2897,7 @@
     "quantitativeNeume": "OligonPlusKentimaAbove",
     "gorgonNeume": "Gorgon_Top",
     "vocalExpressionNeume": "Antikenoma",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 426,
@@ -3029,8 +3018,7 @@
    {
     "id": 444,
     "elementType": "Note",
-    "quantitativeNeume": "VareiaDotted",
-    "lineBreak": true
+    "quantitativeNeume": "VareiaDotted"
    },
    {
     "id": 445,
@@ -3150,8 +3138,7 @@
     "id": 461,
     "elementType": "Note",
     "quantitativeNeume": "Kentemata",
-    "isMelisma": true,
-    "lineBreak": true
+    "isMelisma": true
    },
    {
     "id": 462,
@@ -3267,8 +3254,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Oligon",
     "gorgonNeume": "Gorgon_Bottom",
-    "lyrics": "εν",
-    "lineBreak": true
+    "lyrics": "εν"
    },
    {
     "id": 479,
@@ -3382,8 +3368,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 495,
@@ -3481,8 +3466,7 @@
     "id": 509,
     "elementType": "Note",
     "quantitativeNeume": "Elaphron",
-    "lyrics": "α",
-    "lineBreak": true
+    "lyrics": "α"
    },
    {
     "id": 510,
@@ -3599,8 +3583,7 @@
     "quantitativeNeume": "OligonPlusKentimaBelow",
     "gorgonNeume": "GorgonDottedLeft",
     "vocalExpressionNeume": "Antikenoma",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 527,
@@ -3718,8 +3701,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusApostrophosPlusKentemata",
     "gorgonNeume": "GorgonDottedRight",
-    "lyrics": "μα",
-    "lineBreak": true
+    "lyrics": "μα"
    },
    {
     "id": 545,
@@ -3828,8 +3810,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
     "gorgonNeume": "DigorgonDottedLeft1",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 561,
@@ -3952,8 +3933,7 @@
     "id": 579,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Ni",
-    "lineBreak": true
+    "note": "Ni"
    },
    {
     "id": 580,
@@ -4074,8 +4054,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "accidental": "Sharp_2_Left",
-    "lyrics": "α",
-    "lineBreak": true
+    "lyrics": "α"
    },
    {
     "id": 597,
@@ -4102,14 +4081,18 @@
     "id": 600,
     "elementType": "Note",
     "quantitativeNeume": "VareiaDotted2",
-    "lineBreak": true
+    "pageBreak": true
    },
    {
     "id": 601,
     "elementType": "TextBox",
     "alignment": "center",
     "content": "Στίχος δ΄.",
-    "height": 24
+    "fontFamily": "GFS Solomos",
+    "fontSize": 20,
+    "height": 24,
+    "marginTop": 12,
+    "marginBottom": 12
    },
    {
     "id": 602,
@@ -4223,8 +4206,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "α",
-    "lineBreak": true
+    "lyrics": "α"
    },
    {
     "id": 619,
@@ -4329,8 +4311,7 @@
     "elementType": "Note",
     "quantitativeNeume": "KentemataPlusOligon",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ι ι",
-    "lineBreak": true
+    "lyrics": "ι ι"
    },
    {
     "id": 635,
@@ -4453,8 +4434,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusIsonPlusKentemata",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ε ε",
-    "lineBreak": true
+    "lyrics": "ε ε"
    },
    {
     "id": 653,
@@ -4560,8 +4540,7 @@
     "id": 668,
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusKentima",
-    "lyrics": "ι",
-    "lineBreak": true
+    "lyrics": "ι"
    },
    {
     "id": 669,
@@ -4671,8 +4650,7 @@
     "id": 685,
     "elementType": "Martyria",
     "auto": true,
-    "note": "Thi",
-    "lineBreak": true
+    "note": "Thi"
    },
    {
     "id": 686,
@@ -4794,8 +4772,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
     "gorgonNeume": "DigorgonDottedLeft1",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 704,
@@ -4906,8 +4883,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Ison",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ε",
-    "lineBreak": true
+    "lyrics": "ε"
    },
    {
     "id": 720,
@@ -5019,8 +4995,7 @@
    {
     "id": 736,
     "elementType": "Note",
-    "quantitativeNeume": "Cross",
-    "lineBreak": true
+    "quantitativeNeume": "Cross"
    },
    {
     "id": 737,
@@ -5126,8 +5101,7 @@
     "id": 752,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 753,
@@ -5248,8 +5222,7 @@
     "quantitativeNeume": "OligonPlusKentimaBelow",
     "gorgonNeume": "Gorgon_Top",
     "vocalExpressionNeume": "Antikenoma",
-    "lyrics": "ου",
-    "lineBreak": true
+    "lyrics": "ου"
    },
    {
     "id": 771,
@@ -5369,8 +5342,7 @@
     "elementType": "Note",
     "quantitativeNeume": "OligonPlusIsonPlusKentemata",
     "gorgonNeume": "Gorgon_Top",
-    "lyrics": "ε",
-    "lineBreak": true
+    "lyrics": "ε"
    },
    {
     "id": 789,
@@ -5472,8 +5444,7 @@
    {
     "id": 803,
     "elementType": "Note",
-    "quantitativeNeume": "VareiaDotted3",
-    "lineBreak": true
+    "quantitativeNeume": "VareiaDotted3"
    }
   ]
  }

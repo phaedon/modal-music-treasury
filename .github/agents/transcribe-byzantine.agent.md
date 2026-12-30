@@ -85,6 +85,8 @@ page:
 | `[Ga]`, `[Pa+DiatonicPa_Top]` | a martyria, and one with a fthora on it |
 | `[illegible]` | a martyria that you can't read. It isn't checked |
 | `?` at the end | doubtful, printed with a blue syllable |
+| `{+Gorgon_Top}`, `{-Dipli+Hapli}` | a change for the LilyPond score only. Leave these to `byzantine-to-lilypond.agent.md` |
+| `new page` | on a line of its own: start a page here, such as for a verse |
 | `#` | a comment, on a line of its own or after a space |
 
 In Greek the notes are Νη `Ni`, Πα `Pa`, Βου `Vou`, Γα `Ga`, Δι `Thi`, Κε `Ke`, Ζω `Zo`. A
@@ -145,7 +147,7 @@ the reading, and describe the place in a comment.
 **Beats.** The tool counts them between martyries. A line of the page or a martyria doesn't have to
 fall on a barline, so add the numbers up until they reach a multiple of the usul: in our Sofyan
 test (4 beats), 10 + 6 and then 9 + 7. The tool also adds them up for each section between two
-headings: the verses of our Çenber test (24 beats) have 144, or 145 where a sign is in doubt. If a
+headings: the verses of our Çenber test (24 beats) have 144, or 145 where a sign is missing. If a
 section never gets there, look for a gorgon, a dot or a
 klasma that you missed, or compare with a parallel passage. The counting of unusual gorgons
 isn't tested against a printed source yet, so a mismatch there may also be the tool's.
@@ -176,10 +178,11 @@ Look at the page for every difference. Mark the ones that you can't settle with 
 
 ## 6. Print it and compare
 
-    tools/byzantine.py build neumes/<name>.txt neumes/<name>.byzx
-    tools/byzantine.py pdf neumes/<name>.byzx /tmp/<name>.pdf
+    tools/byzantine.py lines neumes/<name>.txt /tmp/lines.byzx
+    tools/byzantine.py pdf /tmp/lines.byzx /tmp/lines.pdf
 
-The print has the same lines as the page. Put each line of the scan directly above the printed one,
+This print has the same lines as the page, and so looks narrow: Neanes only fills the lines that it
+breaks itself. Put each line of the scan directly above the printed one,
 in one image, and go through them sign by sign:
 
 1. the main signs, and their number
@@ -196,6 +199,15 @@ Neanes leaves out a sign that it can't place, without a warning, such as a plain
 and say so in a comment.
 
 Correct the `.txt`, never the `.byzx`, and build again, until a whole pass finds nothing new.
+
+Then make the finished score, which fills the page, and look at it once more:
+
+    tools/byzantine.py build neumes/<name>.txt neumes/<name>.byzx
+    tools/byzantine.py pdf neumes/<name>.byzx /tmp/<name>.pdf
+
+It has the Greek fonts of the LilyPond scores, GFS Solomos for headings and GFS Didot Classic for
+the words. The tool lends them to Neanes for the print. To see them in the program, install them
+from `fonts/`.
 
 If time runs short, stop at the end of a section, and open the pull request as a draft that says
 where.

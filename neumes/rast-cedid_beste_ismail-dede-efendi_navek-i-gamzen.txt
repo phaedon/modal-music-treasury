@@ -6,9 +6,9 @@
 #   "Flat_2_Right" are written for their look, not for a size of 2 moria.
 # - The large initials (Α) are written as the syllable of the first sign.
 # - A raised dot before a syllable (·που, ·δε, ·τα) and the small arc under κι̮ and γι̮ are printed.
-# - Çenber has 24 beats, and a verse is six of them: 144. Verse 4 has exactly that. The other three
-#   have one more, as noted at 2.3 and 3.6. In verse 3 the first four are 96, so the beat too many
-#   is somewhere from 4.3 to 4.7. No sign there was changed for it.
+# - Çenber has 24 beats, and a verse is six of them: 144. Verses 3 and 4 have exactly that. Verses 1
+#   and 2 have one more, as noted at 2.3 and 3.6. The changes in braces there are only for the
+#   LilyPond score.
 title: ΠΕΣΤΕ. ΜΑΚΑΜ ΡΑΣΤ ΤΖΕΔΙΤ
 # After "Ηχος" stand the signs of the plagal fourth mode, the martyria of Νη, and χ with a
 # reversed gorgon over it, for the tempo.
@@ -28,12 +28,13 @@ page 2
 2| PetastiWithIson=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos+Klasma_Top=ου Hyporoe+DigorgonDottedLeft1=ου PetastiPlusOligon=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos+HeteronConnecting=ου OligonPlusIsonPlusKentemata+Gorgon_Top+Flat_2_Right=ου Apostrophos=ου Apostrophos+Gorgon_Top=ουρ VareiaDotted [Vou] OligonKentimaMiddleKentimata+Gorgon_Top+Flat_2_Right=χου vareia+Ison=ουν Apostrophos+Gorgon_Top=ϊ
 # sign 11 has no gorgon, but the same place has one in 3.3 and 5.3, and verse 1
 # has one beat more than six Çenber
-3| Hamili=·δε KentemataPlusOligon+Gorgon_Top=ε KentemataPlusOligon+Gorgon_Top+HomalonConnecting=ε Ison+Gorgon_Top=ε Apostrophos=ε Apostrophos+Gorgon_Top=ε Petasti=ε Hyporoe+Digorgon+Hapli=ε OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ε OligonPlusApostrophosPlusKentemata=ε~ε? OligonPlusElaphronPlusKentemata+Gorgon_Top=ε~ερ Elaphron=ομ VareiaDotted [Ni] OligonPlusKentimaAbove+Antikenoma+Hapli=πρού Apostrophos+Gorgon_Top=ουμ
+3| Hamili=·δε KentemataPlusOligon+Gorgon_Top=ε KentemataPlusOligon+Gorgon_Top+HomalonConnecting=ε Ison+Gorgon_Top=ε Apostrophos=ε Apostrophos+Gorgon_Top=ε Petasti=ε Hyporoe+Digorgon+Hapli=ε OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ε OligonPlusApostrophosPlusKentemata{+Gorgon_Top}=ε~ε? OligonPlusElaphronPlusKentemata+Gorgon_Top=ε~ερ Elaphron=ομ VareiaDotted [Ni] OligonPlusKentimaAbove+Antikenoma+Hapli=πρού Apostrophos+Gorgon_Top=ουμ
 4| OligonPlusKentemata+Gorgon_Top=τζα Apostrophos=α Apostrophos+Gorgon_Top=α Oligon=νιμ Cross vareia+OligonPlusKentimaAbove+HomalonConnecting=α Ison+Digorgon=α Apostrophos=α PetastiPlusApostrophos=μα Apostrophos=α Hyporoe+Digorgon+Hapli=α Oligon=α KentemataPlusOligon+Gorgon_Top=αν VareiaDotted [Thi] Ison+Klasma_Top+DiatonicThi_Bottom=·πα Ison+Gorgon_Bottom=γρι
 5| PetastiPlusKentimaAbove=μι Apostrophos=ι OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ι Apostrophos=ι vareia+Ison=ι Apostrophos+DigorgonDottedRight=ι Oligon=ι Cross PetastiPlusApostrophos+Enharmonic_Bottom=·που Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos=ου VareiaDotted [Ke] PetastiWithIson=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos+Klasma_Top=ου Hyporoe+DigorgonDottedLeft1=ου
 # sign 8: the dot is above the middle of the gorgon, so it may also be meant for its right. 3.6 and 5.6 have none here
 6| PetastiPlusOligon=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos=ου Ison+DigorgonDottedRight+HomalonConnecting=ου Ison=ου vareia+Ison=ου Apostrophos+GorgonDottedLeft=ου? Petasti=ου Hyporoe+Digorgon+Hapli=ου Ison+HeteronConnecting=ου OligonPlusHypsiliRight+GorgonDottedRight=ου Apostrophos=ου Apostrophos+Gorgon_Top=ουρ vareia+Apostrophos+HomalonConnecting=χου Ison+TrigorgonDottedRight=ου Hyporoe+Dipli=ουν VareiaDotted [Ni]
 7| Ison+Gorgon_Bottom=ϊ OligonPlusKentimaAbove+Klasma_Bottom+HeteronConnecting=·δε OligonPlusIsonPlusKentemata+Gorgon_Top=ε~ε Apostrophos=ε Apostrophos+Gorgon_Top=ε OligonPlusIsonPlusKentemata+Gorgon_Top=ε Apostrophos=ε Hyporoe+Gorgon_Top=ε OligonPlusKentimaAbove+GorgonDottedRight+Antikenoma=ε Apostrophos=ε Apostrophos+Gorgon_Top=ερ Ison=ϐα Hyporoe+Gorgon_Top+Sharp_2_Left+HeteronConnecting=α Oligon+Gorgon_Top=α Apostrophos+Sharp_2_Left=α PetastiPlusKentimaAbove+Flat_2_Right=α Hyporoe+DigorgonDottedLeft1+Hapli=ϊ VareiaDotted3
+new page
 text: Στίχος ϐ΄.
 # sign 5: a smudged mark over the α, perhaps two dots
 8| [Ni] Petasti=Α Hyporoe+Gorgon_Top+Sharp_2_Left+HeteronConnecting=α Oligon+Gorgon_Top=α Apostrophos=α̈? PetastiPlusKentimaAbove=α Hyporoe+DigorgonDottedLeft1+Hapli=αχ VareiaDotted [Ni] Ison+Klasma_Top=·πιρ OligonPlusKentimaAbove+Gorgon_Bottom=τα OligonPlusIsonPlusKentemata+Gorgon_Top=ρα
@@ -48,12 +49,13 @@ page 3
 4| OligonPlusKentimaAbove+Antikenoma+Hapli=πρου Apostrophos+Gorgon_Top=ουμ OligonPlusKentemata+Gorgon_Top=τζα Apostrophos=α Apostrophos+Gorgon_Top=α Oligon=νιμ Cross vareia+OligonPlusKentimaAbove+HomalonConnecting=α Ison+Digorgon=α Apostrophos=α PetastiPlusApostrophos=μα Apostrophos=α Hyporoe+Digorgon+Hapli=α Oligon=α KentemataPlusOligon+Gorgon_Top=αν VareiaDotted [Thi]
 5| Ison+Klasma_Top=·δα Ison+Gorgon_Bottom=γι PetastiPlusKentimaAbove+DiatonicNiHigh_Top=·δι Apostrophos=ι OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ι Apostrophos=ι vareia+Ison=ι Apostrophos+DigorgonDottedRight=ι Oligon=ιπ Cross PetastiPlusApostrophos+Enharmonic_Bottom=με Hyporoe+GorgonDottedLeft=ε OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ε Apostrophos=εζ VareiaDotted PetastiWithIson=νου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top=ου
 # sign 18: two dots, clearly. Verse 2 has one beat more than six Çenber, and one dot would fit
-6| Apostrophos+Antikenoma+Hapli=ου Hyporoe+DigorgonDottedLeft1=ου PetastiPlusOligon=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos=ου Ison+DigorgonDottedRight+HomalonConnecting=ου Ison=ου vareia+Ison=ου Apostrophos+Gorgon_Top=ου Petasti=ου Hyporoe+Digorgon+Hapli=ου Ison+HeteronConnecting=ου OligonPlusHypsiliRight+GorgonDottedLeft=ου Apostrophos=ου Apostrophos+Gorgon_Top=ου PetastiPlusApostrophos=ου Hyporoe+GorgonDottedLeft+Dipli=ουν VareiaDotted [Ni]
+6| Apostrophos+Antikenoma+Hapli=ου Hyporoe+DigorgonDottedLeft1=ου PetastiPlusOligon=ου Hyporoe+GorgonDottedLeft=ου OligonPlusKentimaBelow+Gorgon_Top+Antikenoma=ου Apostrophos=ου Ison+DigorgonDottedRight+HomalonConnecting=ου Ison=ου vareia+Ison=ου Apostrophos+Gorgon_Top=ου Petasti=ου Hyporoe+Digorgon+Hapli=ου Ison+HeteronConnecting=ου OligonPlusHypsiliRight+GorgonDottedLeft=ου Apostrophos=ου Apostrophos+Gorgon_Top=ου PetastiPlusApostrophos=ου Hyporoe+GorgonDottedLeft+Dipli{-Dipli+Hapli}=ουν VareiaDotted [Ni]
 7| Ison+Gorgon_Bottom=ϊ OligonPlusKentimaAbove+Klasma_Bottom+HeteronConnecting=·δε OligonPlusIsonPlusKentemata+Gorgon_Top=ε~ε Apostrophos=ε Apostrophos+Gorgon_Top=ε OligonPlusIsonPlusKentemata+Gorgon_Top=ε~ε Apostrophos=_ Hyporoe+Gorgon_Top=ε OligonPlusKentimaAbove+GorgonDottedRight+Antikenoma=ε Apostrophos=ε Apostrophos+Gorgon_Top=ερ Ison=ϐα Hyporoe+Gorgon_Top+Sharp_2_Left+HeteronConnecting=_ Oligon+Gorgon_Top=α Apostrophos=α PetastiPlusKentimaAbove=α Hyporoe+DigorgonDottedLeft1+Hapli=ϊ VareiaDotted3
+new page
 text: Μιάν. Στίχος γ΄.
 8| [Ni] OligonPlusHypsiliRight+Klasma_Top+Kliton_Bottom=Α Apostrophos=α PetastiPlusKentimaAbove=α Hyporoe+DigorgonDottedLeft1+Hapli=αχ VareiaDotted OligonPlusApostrophosPlusKentemata+Gorgon_Top=κι̮α Apostrophos=α Oligon+Gorgon_Bottom=κι̮ου OligonPlusKentemata+Gorgon_Top=λου Apostrophos=ου Apostrophos+Gorgon_Top+Hapli=ου OligonPlusKentimaAbove+Gorgon_Top+Antikenoma=ου
 9| Apostrophos=ου Apostrophos+Gorgon_Top=ουν Ison=μπε Hyporoe+Gorgon_Top+HeteronConnecting=ε Oligon+Gorgon_Top=ε Apostrophos=ε Oligon=εν VareiaDotted [Thi] Elaphron=·δε Kentemata+Gorgon_Bottom=ε OligonPlusKentemata+Gorgon_Top=ε Apostrophos=ε Apostrophos+Gorgon_Top=ε OligonPlusKentemata+Gorgon_Top=ε Apostrophos=ε Apostrophos+Gorgon_Top=ε Oligon=ε VareiaDotted
-# sign 13: only the circle and a trace of the stem are left of the flat
+# sign 14: only the circle and a trace of the stem are left of the flat
 # The martyria at 3.11 has the root sign of diatonic Πα. Neanes prints that of the kliton (3.8),
 # since the fthora that ends it only comes on the note after
 10| vareia+Ison=·δε Apostrophos+Gorgon_Top=ε Oligon=ε KentemataPlusOligon+Gorgon_Top+Flat_2_Right=ε Hyporoe+Gorgon_Top=ε Apostrophos+Gorgon_Bottom=ε Petasti=ε Hyporoe+Digorgon+Dipli+HeteronConnecting=ε OligonPlusKentimaAbove+GorgonDottedRight=ε Ison=ει ElaphronPlusApostrophos+Gorgon_Top=λε vareia+Ison=μι Apostrophos+GorgonDottedRight+Hapli=ι OligonPlusIsonPlusKentemata+Gorgon_Top+Flat_2_Right=ι~ι? Apostrophos=ι Hyporoe+Trigorgon=ι Kentemata=_
@@ -74,6 +76,7 @@ page 4
 # Two strokes, \ and /, touch under the digorgon. The first is read as the kentima of the oligon,
 # which agrees with the martyria before 4.8
 7| vareia+OligonPlusKentima=α Hyporoe+Digorgon=α Oligon+Klasma_Top=αϊ VareiaDotted2
+new page
 text: Στίχος δ΄.
 8| [Ni] Petasti=Α Hyporoe+Gorgon_Top+Sharp_2_Left+HeteronConnecting=α Oligon+Gorgon_Top=α Apostrophos+Sharp_2_Left=α PetastiPlusKentimaAbove=α Hyporoe+Digorgon+Hapli=αχ VareiaDotted [Ni] Ison+Klasma_Top=·δα OligonPlusKentimaAbove+Gorgon_Bottom=ϊ OligonPlusIsonPlusKentemata+Gorgon_Top=μα~α Apostrophos=α Apostrophos+Gorgon_Top=α OligonPlusIsonPlusKentemata+Gorgon_Top=α~α Apostrophos=α Apostrophos+Gorgon_Top=α
 9| Ison+Klasma_Top=τζε Oligon+Gorgon_Top+Antikenoma=ε Apostrophos=ε Ison+TrigorgonDottedRight+HomalonConnecting=ε Ison=ε Oligon=ε Elaphron=ες VareiaDotted [Ni] Ison=μι Oligon+Gorgon_Top+Antikenoma=ι Apostrophos=ι OligonPlusKentemata+Gorgon_Top=ι OligonPlusApostrophosPlusKentemata+Gorgon_Top=ι Elaphron=ι KentemataPlusOligon+Gorgon_Top=ι~ι

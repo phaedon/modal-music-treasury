@@ -3,12 +3,15 @@
 
     tools/byzantine.py check piece.txt               compare the signs with the martyries
     tools/byzantine.py build piece.txt piece.byzx    the same, then write the Neanes file
+    tools/byzantine.py lines piece.txt piece.byzx    the same with the lines of the source, to compare
     tools/byzantine.py pdf piece.byzx piece.pdf      print it with Neanes ($NEANES is its program)
     tools/byzantine.py specimen specimen.byzx        every sign with its name
 
 .github/agents/transcribe-byzantine.agent.md explains how a reading is written.
 """
 
+import contextlib
+import ctypes
 import json
 import os
 import re
@@ -17,6 +20,11 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+# The Greek fonts of the LilyPond scores: one for titles and headings, one for the words.
+FONTS = Path(__file__).resolve().parent.parent / "fonts"
+FONT_FILES = [FONTS / "gfs-solomos/GFSSolomos.otf", FONTS / "gfs-didot-classic/GFSDidot_Classic.otf"]
+TITLES, WORDS = "GFS Solomos", "GFS DidotClassic"
 
 STEPS = "Zo Ni Pa Vou Ga Thi Ke".split()
 NOTES = [step + octave for octave in ("Low", "", "High") for step in STEPS]
@@ -64,6 +72,8 @@ TWO_NOTES = {name for name in MOVES if name.endswith("PlusKentemata") or "PlusKe
 GORGON_FIRST = {name for name in TWO_NOTES if "Hyporoe" in name or "RunningElaphron" in name} | {
     "KentemataPlusOligon"}
 THREE_NOTES = {"OligonPlusHyporoePlusKentemata", "OligonPlusRunningElaphronPlusKentemata"}
+# A running elaphron puts its first note into the beat before, without a gorgon over it.
+RUNNING = {name for name in TWO_NOTES | THREE_NOTES if "RunningElaphron" in name}
 RESTS = {"VareiaDotted": 1, "VareiaDotted2": 2, "VareiaDotted3": 3, "VareiaDotted4": 4,
          "Cross": 0, "Breath": 0}
 
@@ -135,9 +145,14 @@ def read(path):
         if field := re.fullmatch(r"page (\S+)", line):
             page = field[1]
             continue
+        if line == "new page" and elements:
+            elements[-1]["pageBreak"] = True
+            continue
         if field := re.fullmatch(r"text:\s*(.+)", line):
             # A heading within the piece, such as that of a verse.
-            add({"elementType": "TextBox", "alignment": "center", "content": field[1], "height": 24})
+            add({"elementType": "TextBox", "alignment": "center", "content": field[1],
+                 "fontFamily": TITLES, "fontSize": 20, "height": 24,
+                 "marginTop": 12, "marginBottom": 12})
             if beats:
                 results.append(rest(beats, total))
             results.append(field[1])
@@ -153,11 +168,13 @@ def read(path):
                               + ", and 'scale:', if any, with one of " + " ".join(SCALES))
             if "title" in head:
                 add({"elementType": "TextBox", "paragraphStyleId": "title", "content": head["title"],
-                     "height": 34})
+                     "fontFamily": TITLES, "height": 34})
             # The heading is printed as text, and tells Neanes where the melody starts.
             add({"elementType": "RichTextBox", "modeChange": True,
-                 "content": f'<p style="text-align:center;">{head.get("heading", "")}</p>',
-                 "modeChangePhysicalNote": head["start"], "modeChangeScale": head["scale"], "height": 20})
+                 "content": f'<p style="text-align:center;"><span style="font-family:{TITLES};font-size:20px;">'
+                            f'{head.get("heading", "")}</span></p>',
+                 "modeChangePhysicalNote": head["start"], "modeChangeScale": head["scale"], "height": 20,
+                 "marginBottom": 12})
             position = NOTES.index(head["start"])
         place = f"{page}.{field[1]}"
         for nth, token in enumerate(field[2].split(), 1):
@@ -184,8 +201,12 @@ def read(path):
                 add(element)
                 continue
             signs, _, text = token.partition("=")
+            # {+Hapli} or {-Hapli}: a change for the LilyPond score only.
+            changes = re.findall(r"([+-])(\w+)", "".join(re.findall(r"\{(.*?)\}", signs)))
+            signs = re.sub(r"\{.*?\}", "", signs)
             main, *added = signs.split("+")
-            element = {"elementType": "Note", "quantitativeNeume": main}
+            element = {"elementType": "Note", "quantitativeNeume": main,
+                       "place": where, "changes": changes}
             if main == "vareia" and added:
                 main, *added = added
                 element |= {"quantitativeNeume": main, "vareia": True}
@@ -196,6 +217,7 @@ def read(path):
             if not 0 <= position < len(NOTES):
                 raise Problem(f"{where}: the melody leaves the range that Neanes can write")
             beats += RESTS.get(main, 3 if main in THREE_NOTES else 2 if main in TWO_NOTES else 1)
+            beats -= main in RUNNING
             for sign in added:
                 slot = FIELDS.get(sign)
                 if slot is None:
@@ -246,14 +268,17 @@ def report(path):
     return elements, wrong + len(problems)
 
 
-def write(elements, path):
+def write(elements, path, source_lines=False):
+    # Neanes fills only the lines that it breaks itself. One with a break in it stays short.
+    drop = {"place", "changes"} | (set() if source_lines else {"lineBreak"})
+    elements = [{k: v for k, v in e.items() if k not in drop} for e in elements]
     # Neanes doesn't open a file without the size and margins, here US Letter at 96 to the inch.
-    # The narrow ones leave room for the long lines of old books.
     page = {"pageSize": "Letter", "pageSizeUnit": "in", "pageWidth": 816, "pageHeight": 1056,
-            "topMargin": 72, "bottomMargin": 72, "leftMargin": 48, "rightMargin": 48,
-            "lineHeight": 84, "lyricsVerticalOffset": 0, "lyricsMinimumSpacing": 4.8,
+            "topMargin": 72, "bottomMargin": 72, "leftMargin": 72, "rightMargin": 72,
+            "lineHeight": 86, "lyricsVerticalOffset": 0,
+            "lyricsDefaultFontFamily": WORDS, "lyricsDefaultFontSize": 17, "lyricsMinimumSpacing": 4.8,
             "lyricsMelismaCutoffWidth": 6.7, "neumeDefaultFontFamily": "Neanes",
-            "neumeDefaultFontSize": 24, "neumeDefaultColor": "#000000", "neumeDefaultSpacing": 0,
+            "neumeDefaultFontSize": 26.67, "neumeDefaultColor": "#000000", "neumeDefaultSpacing": 0,
             "neumeDefaultStrokeWidth": 0,
             # Otherwise it leaves out a fthora that it doesn't expect on that note, and says nothing.
             "noFthoraRestrictions": True}
@@ -277,17 +302,49 @@ def specimen(path):
     write([{"id": k, **e} for k, e in enumerate(elements, 1)], path)
 
 
+@contextlib.contextmanager
+def fonts(folder):
+    """Neanes only knows installed fonts. This lends it those of the repository and installs nothing."""
+    if sys.platform != "darwin":
+        settings = Path(folder) / "fonts.conf"
+        settings.write_text(f'''<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig><include>/etc/fonts/fonts.conf</include><dir>{FONTS}</dir></fontconfig>''')
+        yield {"FONTCONFIG_FILE": str(settings)}
+        return
+    foundation = ctypes.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+    text = ctypes.CDLL("/System/Library/Frameworks/CoreText.framework/CoreText")
+    foundation.CFURLCreateFromFileSystemRepresentation.restype = ctypes.c_void_p
+    foundation.CFURLCreateFromFileSystemRepresentation.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long, ctypes.c_bool]
+    for function in (text.CTFontManagerRegisterFontsForURL, text.CTFontManagerUnregisterFontsForURL):
+        function.restype = ctypes.c_bool
+        function.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p]
+    session = 3  # until the user logs out, for every program
+    lent = []
+    try:
+        for file in FONT_FILES:
+            path = str(file).encode()
+            url = foundation.CFURLCreateFromFileSystemRepresentation(None, path, len(path), False)
+            # This fails if the font is installed or already lent, and then it isn't ours to take back.
+            if text.CTFontManagerRegisterFontsForURL(url, session, None):
+                lent.append(url)
+        yield {}
+    finally:
+        for url in lent:
+            text.CTFontManagerUnregisterFontsForURL(url, session, None)
+
+
 def pdf(source, target):
     neanes = os.environ.get("NEANES") or "/Applications/Neanes.app/Contents/MacOS/Neanes"
     # Neanes writes the PDF next to the score, may keep running, and hides failures.
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder).resolve() / "score.byzx"
         copy.write_bytes(Path(source).read_bytes())
-        with open(Path(folder) / "log", "w+") as log:
+        with open(Path(folder) / "log", "w+") as log, fonts(folder) as settings:
             process = subprocess.Popen(
                 [neanes, "--no-sandbox", "--no-update", f"--user-data-dir={folder}/profile",
                  "--disable-backgrounding-occluded-windows", "--silent-pdf", str(copy)],
-                stdout=log, stderr=log)
+                stdout=log, stderr=log, env=os.environ | settings)
             try:
                 for _ in range(600):
                     done = "Successfully wrote" in Path(log.name).read_text()
@@ -308,9 +365,9 @@ def main(args):
         match args:
             case ["check", source]:
                 return bool(report(source)[1])
-            case ["build", source, target]:
+            case ["build" | "lines" as command, source, target]:
                 elements, wrong = report(source)
-                write(elements, target)
+                write(elements, target, source_lines=command == "lines")
                 return bool(wrong)
             case ["pdf", source, target]:
                 return pdf(source, target)
