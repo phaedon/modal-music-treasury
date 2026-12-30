@@ -17,14 +17,14 @@ navekiGamzen = \relative c' {
   fb4 bfc8 a16 g16~  % 1.1
   g4) r4 g4. c8
   c8( d8 c8 bfc8 bfc8 c8 bfc8 a8) a4.( bfc8  % 1.2
-  \question "Source 1.2: a trigorgon with a dot at its right, so four notes in a beat, one of them longer. That it's the last isn't certain. Also 2.6, 2.9 and 4.9"
+  \question "Source 1.2: a trigorgon with a dot at its right, so four notes in a beat, one of them longer. That it's the last isn't certain. The four notes could also start one note later: a quarter, then A A B G in one beat. Also 2.6, 2.9 and 4.9"
   \tuplet 3/2 { a16 a16 a16 } bfc8 g4) r4 g8( a8 g4 a8 bfc8
   a8 bfc8 g8 a8 bfc4 c8 d8 |  % 1.3
   \tuplet 3/2 { c8 bfc8 a8~ } a8 bfc8 c8 bfc8 \tuplet 3/2 {
     \question "Source 1.3: a plain flat on Ke. Written as E bakiye flat, as in hüzzam, before this cadence on segâh. It could be E koma flat. Also 2.2, 2.10, 3.3, 4.10 and 5.2"
     efb8 d8 c8~
   }
-  c8. bfc16) r4 c8( efb8 d8) c8
+  c8. bfc16) r4 d8( efb8 d8) c8
   c8( d8 c8 bfc8 bfc8 c8 bfc8 a8 bfc16 a16 bfc8 g4  % 1.4
   a8 bfc8 c8 d8) c8( bfc8 bfc16 a8.~ a4 c4
   \question "Source 1.5: a spot by the hyporoe may be a dot of the digorgon, which would make one of the three notes longer"
@@ -40,7 +40,7 @@ navekiGamzen = \relative c' {
   d8. c16 bfc8 d8 c4 c8
   \question "Source 2.2: a plain flat on Thi. Verse 4 has one too (5.2, at the left of the sign), and verse 2 none (3.2). It could belong to another note"
   dfb8
-  c8 bfc8) r4 c8( efb8 efb8) d8
+  c8 bfc8) r4 d8( efb8 efb8) d8
   g,8( a8 bfc8 c8 d8 d8 c8 bfc8 \tuplet 3/2 { c8 bfc8 a8~ } a8 c8  % 2.3
   \question "Source 2.3: the first two notes are quarters in the source, which makes the verse a beat too long. Verses 2 and 4 have a gorgon here"
   bfc8 c8 a8 bfc8) g4 r4 c4.( bfc8)
@@ -69,7 +69,7 @@ birTaraftanZulfun = \relative c' {
   \tuplet 3/2 { a16 a16 a16 } bfc8 g4) r4 g8( a8 g4 a8 bfc8  % 2.10
   a8 bfc8 g8 a8 bfc4 c8 d8 |
   \tuplet 3/2 { c8 bfc8 a8~ } a8 bfc8 c8 bfc8 \tuplet 3/2 { efb8 d8 c8~ }
-  c8. bfc16) r4 c8( efb8) d8( c8)
+  c8. bfc16) r4 d8( efb8) d8( c8)
   c8( d8 c8 bfc8 bfc8 c8 bfc8 a8 bfc16 a16 bfc8 g4  % 2.11
   a8 bfc8 c8 d8) c8( bfc8 bfc8 a8~ a4 c4  % 2.12
   \tuplet 3/2 { d8 c8 bfc8~ } bfc4 \tuplet 3/2 { c8 bfc8 a8~ } a4 |
@@ -79,7 +79,7 @@ birTaraftanZulfun = \relative c' {
   d8 e8 d8 c8) f8.( e16 d8 f8 e4) r4  % 3.2
   e8.( d16 c8 e8 d4. c16 bfc16 |
   d8. c16 bfc8 d8 c4 c8 d8
-  c8 bfc8) r4 c8( efb8 efb8) d8  % 3.3
+  c8 bfc8) r4 d8( efb8 efb8) d8  % 3.3
   g,8( a8 bfc8 c8 d8 d8 c8 bfc8 \tuplet 3/2 { c8 bfc8 a8~ } a8 c8
   bfc8 c8 a8 bfc8) g4 r4 c4.( bfc8)  % 3.4
   c8( d8 c8 bfc8) c4 \tuplet 3/2 { f8( f8 e8) } |
@@ -99,10 +99,10 @@ birTaraftanZulfun = \relative c' {
 
 kakulunBend = \relative c' {
   % Source pages 3-4
-  \question "Source 3.8: the fthora kliton on Thi. Read as nişâbur, with C bakiye sharp and B natural, until the diatonic fthora at 3.11"
-  d'2( cb4 fb8 e16 d16~  % 3.8
+  \question "Source 3.8: the fthora kliton on Thi. Read as nişâbur, with C bakiye sharp, B natural and F natural, until the diatonic fthora at 3.11. The fthora doesn't show the F, and at 3.10 it has a flat of its own, so elsewhere here it could be F bakiye sharp"
+  d'2( cb4 f8 e16 d16~  % 3.8
   d4) r4 cb8( d8 cb8) d8
-  e8( fb8 e8 d4 g8 fb8 e8) e8( d8 cb8 d8  % 3.9
+  e8( f8 e8 d4 g8 f8 e8) e8( d8 cb8 d8  % 3.9
   cb4 d4) r4 b8( cb8 d8 e8 d8 cb8
   d8 e8 d8 cb8 d4) r4 |
   d8( cb8 d8 e8 f8 e8 d8 cb8  % 3.10
@@ -126,7 +126,7 @@ kakulunBend = \relative c' {
   e8( d8 cb8 d8 cb4 e4 cb8. e16 d8 cb8  % 4.3
   bfb8 a8 g8 fb8) g4 r4 e'8( d8 d8 c8)
   d8( e8 d8 c8)
-  \question "Source 4.3: a plain sharp on Thi, which leads to Ke. Written as bakiye"
+  \question "Source 4.3: a plain sharp on Thi, at the left end of the oligon. It could belong to the note before it, as C bakiye sharp that leads to D"
   db4 e4 |
   d16( e8. e8 d8 c8. d16 d8 c8  % 4.4
   bfc8. a16 g4) a8( bfc8 a8) bfc8
@@ -150,7 +150,7 @@ daimaCesmim = \relative c' {
   \tuplet 3/2 { a16 a16 a16 } bfc8 g4) r4 g8( a8 g4 a8 bfc8
   a8 bfc8 g8 a8 bfc4 c8 d8 |  % 4.10
   \tuplet 3/2 { c8 bfc8 a8~ } a8 bfc8 c8 bfc8 \tuplet 3/2 { efb8 d8 c8~ }
-  c8. bfc16) r4 c8(
+  c8. bfc16) r4 d8(
   \question "Source 4.10: no flat, where the other verses have one (1.3, 2.10)"
   e8 d8) c8
   c8( d8 c8 bfc8 bfc8
@@ -164,7 +164,7 @@ daimaCesmim = \relative c' {
   d8 e8 d8 c8) f8.( e16 d8 f8 e4) r4
   e8.( d16 c8 e8 d4. c16 bfc16 |
   d8. c16 bfc8 d8 c4 c8 dfb8  % 5.2
-  c8 bfc8) r4 c16( efb8. efb8) d8
+  c8 bfc8) r4 d16( efb8. efb8) d8
   g,8( a8 bfc8 c8 d8 d8 c8 bfc8 \tuplet 3/2 { c8 bfc8 a8~ } a8 c8  % 5.3
   bfc8 c8 a8 bfc8) g4 r4 c4.( bfc8)
   c8( d8 c8 bfc8) c4 \tuplet 3/2 { f8( f8 e8) } |  % 5.4
@@ -208,22 +208,22 @@ LyricsOne = {
     % navekiGamzen
     Αχ να -- ϐε -- κι γαμ -- ζε -- ζεμ κι χερ ·δεμ
     αχ πα -- γρι -- μι ·που -- ουρ χουν ϊ -- ·δερ
-    ομ προύμ τζα -- νιμ α -- μαν
+    ομ -- προύμ τζα -- νιμ α -- μαν
     ·πα -- γρι -- μι ·που -- ουρ χουν ϊ -- ·δερ ϐαϊ
     % birTaraftanZulfun
     Αχ ·πιρ τα -- ραφ -- ταν ζου -- ζουλ -- φουν α -- κλιμ
     αχ ·τα -- γι -- ·τιπ μετζ -- νου -- ου -- ουν ϊ -- ·δερ
-    ομ προυμ τζα -- νιμ α -- μαν
+    ομ -- προυμ τζα -- νιμ α -- μαν
     ·δα -- γι -- ·διπ μεζ -- νουν ϊ -- ·δερ ϐαϊ
     % kakulunBend
     Αχ κι̮α -- κι̮ου -- λουν μπεν -- ·δε -- ·δει -- λε -- μι -- ις -- κεν
     αγ ·που ·δι -- λι ·δι -- βα -- α -- νε -- ϊ
-    ομ ·προυμ τζα -- νιμ α -- μαν
+    ομ -- ·προυμ τζα -- νιμ α -- μαν
     ·που ·δι -- λι ·δι -- βα -- νε -- ϊ ϐαϊ
     % daimaCesmim
     Αχ ·δα -- ϊ -- μα τζες -- μι -- μιμ γκι -- νε
     ·πιλ -- ·πιλ -- μεμ νι -- τζουν εφ -- σου -- ου -- ουν ϊ -- ·δερ
-    ομ ·προυμ ·τζα -- νιμ α -- μαν
+    ομ -- ·προυμ ·τζα -- νιμ α -- μαν
     γι̮α νι -- τζουν εφ -- σουν -- ουν ϊ -- ·δερ ϐαϊ
   }
 }

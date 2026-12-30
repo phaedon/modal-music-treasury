@@ -24,8 +24,8 @@ SPLIT = {"OligonPlusKentemata": (1, 1), "KentemataPlusOligon": (1, 1),
          "OligonPlusIsonPlusKentemata": (0, 1), "OligonPlusApostrophosPlusKentemata": (-1, 1),
          "OligonPlusElaphronPlusKentemata": (-2, 1),
          "OligonPlusElaphronPlusApostrophosPlusKentemata": (-3, 1),
-         "OligonPlusHamiliPlusKentemata": (-4, 1), "OligonKentimaMiddleKentimata": (1, 2),
-         "OligonPlusKentemataPlusHypsiliRight": (1, 4), "OligonPlusKentemataPlusHypsiliLeft": (1, 5),
+         "OligonPlusHamiliPlusKentemata": (-4, 1), "OligonKentimaMiddleKentimata": (2, 1),
+         "OligonPlusKentemataPlusHypsiliRight": (4, 1), "OligonPlusKentemataPlusHypsiliLeft": (5, 1),
          "Hyporoe": (-1, -1), "PetastiPlusHyporoe": (-1, -1), "OligonPlusHyporoe": (-1, -1),
          "RunningElaphron": (-1, -1), "PetastiPlusRunningElaphron": (-1, -1),
          "DoubleApostrophos": (-1, -1), "IsonPlusApostrophos": (0, -1),
@@ -50,7 +50,7 @@ DIATONIC = "fb g a bfc c d e".split()
 # What each fthora changes, by the note that it is on. A letter for a high note only has a '.
 FTHORES = {("Diatonic", None): {},
            ("Enharmonic", "Zo"): {"Zo'": "f"},                                # acem
-           ("Kliton", "Thi"): {"Ga": "cb", "Vou": "b"},                       # nişâbur
+           ("Kliton", "Thi"): {"Zo'": "f", "Ga": "cb", "Vou": "b"},           # nişâbur
            ("HardChromaticPa", "Ke"): {"Zo'": "f", "Ga": "cb", "Vou": "bfb"}}  # hicaz on dügâh
 SHARPS = {"Zo": "fk", "Ni": "gb", "Pa": "ab", "Ga": "cb", "Thi": "db"}
 FLATS = {"Pa": "afb", "Vou": "bfk", "Thi": "dfb", "Ke": "efb", "Zo": "f"}

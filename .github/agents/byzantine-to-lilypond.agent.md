@@ -41,7 +41,7 @@ accidental that isn't in its tables. Add it there only after you have worked out
 | plain flat | Βου `bfk` (kürdi), Κε `efb` (hisar), Ζω `f` (acem), Δι `dfb` |
 | ison after a sharp or flat | the same note again, with its sharp or flat |
 | enharmonic fthora on high Ζω | acem for high Ζω |
-| kliton on Δι | nişâbur: `cb`, and `b` natural |
+| kliton on Δι | nişâbur: `cb`, with `b` and high `f` natural |
 | hard chromatic fthora of Πα on Κε | hicaz on dügâh: `bfb cb`, with acem |
 | diatonic fthora on its own note | back to the diatonic scale |
 
