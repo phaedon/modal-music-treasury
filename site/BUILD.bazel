@@ -2,6 +2,6 @@ exports_files([
     "common.css",
     "first-line.ily",
     "make_index.py",
-    "usuls.html",
+    "usul.html",
     "usuls.py",
 ])

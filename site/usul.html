@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Usuls – Modal Music Treasury</title>
+<title>Usûl – Modal Music Treasury</title>
 <meta name="description" content="The strokes of Turkish usuls, in notation and with sound.">
 <link rel="stylesheet" href="common.css">
 <style>
@@ -52,7 +52,7 @@ input[type=range] { width:110px; accent-color:var(--accent); }
 <body>
 <!--NAV-->
 <main id="list-page">
-<h1>Usuls</h1>
+<h1>Usûl</h1>
 <p>Rhythmic cycles, from the fewest beats to the most. The low drum is above and the high drum below.</p>
 <div id="list"></div>
 </main>
@@ -293,7 +293,7 @@ function mute(on) { muted = on; $("mute").textContent = on ? "Unmute" : "Mute"; 
 function route() {
   const u = USULS.find((u) => "#" + u.id === location.hash);
   play(false); $("list-page").hidden = !!u; $("usul-page").hidden = !u;
-  if (!u) { document.title = "Usuls – Modal Music Treasury"; return; }
+  if (!u) { document.title = "Usûl – Modal Music Treasury"; return; }
   usul = u; scrollTo(0, 0);
   $("name").textContent = u.name;
   document.title = `${u.name} – Modal Music Treasury`;

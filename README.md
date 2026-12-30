@@ -263,7 +263,7 @@ further reading to `COLLECTIONS` in `site/make_index.py`.
 
 ### The usul page
 
-`usuls.html` shows and plays the drum patterns in `lib/usul-notation.ily`: correct a
+`usul.html` shows and plays the drum patterns in `lib/usul-notation.ily`: correct a
 pattern there, and the notation, timeline and sound all follow. To add an usul, write
 its pattern like the others there, then add a line to `USULS` in `site/usuls.py`. The
 build stops if a pattern doesn't add up to its time signature.

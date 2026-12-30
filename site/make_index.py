@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the website: every PDF, index.html linking to them, a page for each collection, and usuls.html.
+"""Write the website: every PDF, index.html linking to them, a page for each collection, and usul.html.
 
 Usage: make_index.py OUTPUT_DIR MAKAM_NAMES MAKAM_TEXT USUL_NOTATION USUL_IMAGES_DIR SCORE.ly... SCORE.pdf... SCORE.preview.svg... FONT...
 
@@ -163,7 +163,7 @@ def entry(score):
     data = " ".join(f'data-{key}="{html.escape(score[key])}"' for key in FILTERS)
     credit, usul, subtitle = (html.escape(score[key]) for key in ("credit", "usul", "subtitle"))
     if usul in USUL_IDS:
-        usul = f'<a href="usuls.html#{USUL_IDS[usul]}">{usul}</a>'
+        usul = f'<a href="usul.html#{USUL_IDS[usul]}">{usul}</a>'
     details = " · ".join(d for d in (credit, usul, subtitle) if d)
     a4, letter = quote(score["a4"]), quote(score["letter"])
     edit = f"editor/?score={quote(score['letter'].removesuffix('.pdf'))}.ly"
@@ -369,7 +369,7 @@ def site_nav(current):
         collections = f'<li><span id="collections">Collections</span><ul aria-labelledby="collections">{collections}</ul></li>'
     return (
         f'<nav class="site" aria-label="Site"><ul><li>{link("index", "Scores")}</li>'
-        f'<li>{link("usuls", "Usuls")}</li>{collections}</ul></nav>'
+        f'<li>{link("usul", "Usûl")}</li>{collections}</ul></nav>'
     )
 
 
@@ -413,13 +413,28 @@ write_list(
 
 SITE = Path(__file__).parent
 shutil.copyfile(SITE / "common.css", OUT / "common.css")
-(OUT / "usuls.html").write_text(
+(OUT / "usul.html").write_text(
     usuls.page(
-        (SITE / "usuls.html").read_text(encoding="utf-8").replace("<!--NAV-->", site_nav("usuls")),
+        (SITE / "usul.html").read_text(encoding="utf-8").replace("<!--NAV-->", site_nav("usul")),
         USULS,
         {f.name.removesuffix(".cropped.svg"): f.read_text(encoding="utf-8") for f in USUL_IMAGES.glob("*.cropped.svg")},
         TEXTS,
         SCORES,
     ),
+    encoding="utf-8",
+)
+
+# The page's old address, so that links to it still work, also those to a single usul.
+(OUT / "usuls.html").write_text(
+    """<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Usûl – Modal Music Treasury</title>
+<link rel="canonical" href="usul.html">
+<script>location.replace("usul.html" + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=usul.html"></noscript>
+<p>This page is now at <a href="usul.html">usul.html</a>.</p>
+</html>
+""",
     encoding="utf-8",
 )

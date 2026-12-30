@@ -278,7 +278,7 @@ def image(svg):
 
 
 def usul_id(name):
-    """DevriKebir is usuls.html#devri-kebir."""
+    """DevriKebir is usul.html#devri-kebir."""
     return re.sub(r"(?<=[a-z])(?=[A-Z])", "-", name).lower()
 
 
