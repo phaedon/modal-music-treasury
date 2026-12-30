@@ -307,7 +307,7 @@
     "id": 42,
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
-    "gorgonNeume": "DigorgonDottedRight",
+    "gorgonNeume": "Digorgon",
     "vocalExpressionNeume": "Antikenoma",
     "timeNeume": "Hapli",
     "lyrics": "ε"
@@ -316,7 +316,7 @@
     "id": 43,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "gorgonNeume": "Gorgon_Top",
+    "gorgonNeume": "GorgonDottedLeft",
     "lyrics": "ε"
    },
    {
@@ -1277,6 +1277,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
     "vareia": true,
+    "vocalExpressionNeume": "HomalonConnecting",
     "lyrics": "χου"
    },
    {
@@ -1284,7 +1285,6 @@
     "elementType": "Note",
     "quantitativeNeume": "Ison",
     "gorgonNeume": "TrigorgonDottedRight",
-    "vocalExpressionNeume": "HomalonConnecting",
     "lyrics": "ου"
    },
    {
@@ -1471,7 +1471,8 @@
     "id": 213,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "lyrics": "α"
+    "lyrics": "α̈",
+    "lyricsColor": "#0000FF"
    },
    {
     "id": 214,
@@ -1713,7 +1714,7 @@
     "id": 249,
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
-    "gorgonNeume": "DigorgonDottedRight",
+    "gorgonNeume": "Digorgon",
     "vocalExpressionNeume": "Antikenoma",
     "timeNeume": "Hapli",
     "lyrics": "ου"
@@ -1722,7 +1723,7 @@
     "id": 250,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "gorgonNeume": "Gorgon_Top",
+    "gorgonNeume": "GorgonDottedLeft",
     "lyrics": "ου"
    },
    {
@@ -4384,7 +4385,7 @@
     "id": 642,
     "elementType": "Note",
     "quantitativeNeume": "Hyporoe",
-    "gorgonNeume": "DigorgonDottedRight",
+    "gorgonNeume": "Digorgon",
     "vocalExpressionNeume": "Antikenoma",
     "timeNeume": "Hapli",
     "lyrics": "ι"
@@ -4393,7 +4394,7 @@
     "id": 643,
     "elementType": "Note",
     "quantitativeNeume": "Apostrophos",
-    "gorgonNeume": "Gorgon_Top",
+    "gorgonNeume": "GorgonDottedLeft",
     "lyrics": "ι"
    },
    {
@@ -5261,7 +5262,7 @@
     "elementType": "Note",
     "quantitativeNeume": "Ison",
     "gorgonNeume": "DigorgonDottedRight",
-    "lyrics": "ού"
+    "lyrics": "οὺ"
    },
    {
     "id": 773,

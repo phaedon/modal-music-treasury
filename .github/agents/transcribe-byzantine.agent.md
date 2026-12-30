@@ -111,7 +111,8 @@ and the marks that show Turkish sounds, such as a raised dot (`·που`) or an 
 - **Hypsilē** over the right end of an oligon is 4 up, over the left end 5.
 - **The long backslash** is a vareia. With one to four dots after it, it is a rest.
 - **Gorgons:** count the steps, and look for a dot on either side. A gorgon between two signs
-  belongs to the one it starts over. A gorgon turned the other way is an argon.
+  belongs to the one it starts over. A dot between two gorgons belongs to the one that it is level
+  with: the dot at the right of a digorgon stands high, beside its top step. A gorgon turned the other way is an argon.
 - **Dots under a sign** are beats: one (hapli), two (dipli). Don't take a speck for one, or
   overlook a dot that touches a line.
 - **Circle with a stem:** the direction of the stem, what is at its end, and the side of the note
@@ -119,6 +120,10 @@ and the marks that show Turkish sounds, such as a raised dot (`·που`) or an 
   flat without the cross-strokes of modern ones: write `Sharp_2_Left` and `Flat_2_Right`, which
   look the same, and say once that the size isn't printed.
 
+- **Two gorgons on one sign of three notes** (`OligonPlusHyporoePlusKentemata`): the plain name is the
+  one over the kentemata, and the name with `Secondary` is the one over the hyporoē.
+- **A single kentima** always belongs to the oligon or petastē beside it, also when a gorgon stands
+  over it. Write `OligonPlusKentima`, 2 up. Two signs would count 3.
 - **Signs under two notes** (heteron, homalon) are written on the sign where their left end begins.
 
 **Signs lost from the page.** Print can wear off, and a sign can be missing at the edge of a scan.
@@ -161,7 +166,9 @@ such as a dot or a flat, are common.
 ## 5. Read it again
 
 Read the whole piece a second time from new crops, without looking at the first reading, into
-`/tmp/second.txt`. Use a new session or a subagent if you can. Then compare:
+`/tmp/second.txt`. Use new sessions or subagents if you can, such as one for each verse. Give them
+only the crops, the sheet of signs, the tool, and steps 2 to 4 of this page, and don't tell them
+which places you doubt. Have them keep a copy from before their check. Then compare:
 
     diff <(tr ' ' '\n' < neumes/<name>.txt) <(tr ' ' '\n' < /tmp/second.txt)
 
@@ -183,6 +190,10 @@ in one image, and go through them sign by sign:
    from the page, a fthora is missing or misread, or the book follows another custom
 6. the syllables, each under its sign. Count them: a syllable is easily lost under a sign of two
    notes
+
+Neanes leaves out a sign that it can't place, without a warning, such as a plain `Heteron` under
+`OligonPlusIsonPlusKentemata`. If one is missing from the print, write the nearest that it does draw,
+and say so in a comment.
 
 Correct the `.txt`, never the `.byzx`, and build again, until a whole pass finds nothing new.
 
