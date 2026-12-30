@@ -2,6 +2,14 @@ module(name = "modal-music-treasury")
 
 bazel_dep(name = "rules_lilypond", version = "0.2.0")
 
+# Prints the scores in Byzantine notation. It isn't in the Bazel Central Registry yet.
+bazel_dep(name = "rules_neanes", version = "0.1.0")
+git_override(
+    module_name = "rules_neanes",
+    commit = "b85d97b009240e31af8021f532896ba59f32235b",
+    remote = "https://github.com/phaedon/rules_neanes.git",
+)
+
 # LilyPond for the browser, for the editor on the website. editor/fetch-engine.sh downloads the
 # same files for editor/serve.py: change both together.
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")

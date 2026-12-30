@@ -204,10 +204,10 @@ Correct the `.txt`, never the `.byzx`, and build again, until a whole pass finds
 Then make the finished score, which fills the page, and look at it once more:
 
     tools/byzantine.py build neumes/<name>.txt neumes/<name>.byzx
-    tools/byzantine.py pdf neumes/<name>.byzx /tmp/<name>.pdf
+    bazel build //neumes
 
-It has the Greek fonts of the LilyPond scores, GFS Solomos for headings and GFS Didot Classic for
-the words. The tool lends them to Neanes for the print. To see them in the program, install them
+The PDF is `bazel-bin/neumes/<name>.pdf`. It has the Greek fonts of the LilyPond scores, GFS Solomos for headings and GFS Didot Classic for
+the words. They are lent to Neanes for the print. To see them in the program, install them
 from `fonts/`.
 
 If time runs short, stop at the end of a section, and open the pull request as a draft that says

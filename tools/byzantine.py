@@ -272,8 +272,8 @@ def write(elements, path, source_lines=False):
     # Neanes fills only the lines that it breaks itself. One with a break in it stays short.
     drop = {"place", "changes"} | (set() if source_lines else {"lineBreak"})
     elements = [{k: v for k, v in e.items() if k not in drop} for e in elements]
-    # Neanes doesn't open a file without the size and margins, here US Letter at 96 to the inch.
-    page = {"pageSize": "Letter", "pageSizeUnit": "in", "pageWidth": 816, "pageHeight": 1056,
+    # Neanes doesn't open a file without the size and margins, here A4 at 96 to the inch.
+    page = {"pageSize": "A4", "pageSizeUnit": "mm", "pageWidth": 210 / 25.4 * 96, "pageHeight": 297 / 25.4 * 96,
             "topMargin": 72, "bottomMargin": 72, "leftMargin": 72, "rightMargin": 72,
             "lineHeight": 86, "lyricsVerticalOffset": 0,
             "lyricsDefaultFontFamily": WORDS, "lyricsDefaultFontSize": 17, "lyricsMinimumSpacing": 4.8,

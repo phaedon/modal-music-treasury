@@ -3,5 +3,8 @@ load("//fonts:defs.bzl", "lilypond_fonts")
 lilypond_fonts(
     name = "gfs-didot-classic",
     srcs = glob(["*.otf"]),
-    visibility = ["//lib:__pkg__"],
+    visibility = [
+        "//lib:__pkg__",
+        "//neumes:__pkg__",
+    ],
 )
