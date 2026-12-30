@@ -29,7 +29,6 @@ derdiIki = \relative c'' {
   d4 efb fb g a4. g8 |
   fb8 g4 g16 fb fb8. efb16 efb8. d16 g fb efb d c4 |
   fb8 g a a16 g g8. fb16 fb8.
-  \question "Source 1.3: this bar has no flat before any of its E's, but the parallel bar 19 has one here. They could be E natural"
   efb16 efb8 d16 efb fb8 efb16 d |
   d2 \Saz d8.\startTextSpan c16 bfc a bfc c d8. efb16 d c d8\stopTextSpan | \Soz
   \bar "||"
@@ -45,12 +44,9 @@ derdiIkiTekrar = \relative c'' {
 
 matemzede = \relative c'' {
   f4 g g8. f16
-  \question "Source 1.6: no sign before this E, and a flat only before the last E of the bar. It could be lowered too"
   e8 g f g f
-  \question "Source 1.6 and 1.7: here and in bars 14 and 15 the flats on E have a small flag on the stem, unlike every other flat in the source. Read as koma (uşşak on D). They could be küçük mücenneb (kürdî) or bakiye"
   efc8 |
   d4. efc8 c4 g'8 a16 g
-  \question "Source 1.6: the syllables گو and ڭل read gönül. Both texts typed in modern letters have görüp"
   g2 |
   f8. efc16 d4 efc8. d16 bfk' a g8 f8. efc16 f efc efc d |
   d2 \Saz d8.\startTextSpan c16 bfc a bfc c d4 d16 c d8\stopTextSpan | \Soz
