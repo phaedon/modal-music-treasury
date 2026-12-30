@@ -83,6 +83,19 @@ licenseAndRepositoryLinks = \markup \concat {
    #:properties ((header:composerfield #f) (header:composername ""))
    (interpret-markup layout props (or header:composerfield header:composername)))
 
+% The subtitle, and under it the title in Ottoman Turkish, for scores with a subtitleOttoman.
+#(define-markup-command (subtitle-lines layout props) ()
+   #:properties ((header:subtitleText "") (header:subtitleOttoman #f))
+   (interpret-markup layout props
+     (if header:subtitleOttoman
+         #{
+           \markup \override #'(baseline-skip . 4) \center-column {
+             #header:subtitleText
+             \override #'(font-name . "Dragomuse Rika") \fontsize #4 #header:subtitleOttoman
+           }
+         #}
+         header:subtitleText)))
+
 % On every page but the first: the title, the composer's name and the page number.
 #(define-markup-command (running-header layout props) ()
    #:properties ((header:composerfield #f))
@@ -114,7 +127,7 @@ licenseAndRepositoryLinks = \markup \concat {
   bookTitleMarkup = \markup \column {
     \fill-line { \fontsize #6.5 \fromproperty #'header:titleUC }
     \vspace #0.2
-    \fill-line { \fromproperty #'header:subtitleText }
+    \fill-line { \subtitle-lines }
     \vspace #0.5
     \fontsize #-1 \fill-line {
       \column {
