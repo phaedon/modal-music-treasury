@@ -107,16 +107,6 @@ UsulFormMidi = {
   datecreated = \markup {""}
 }
 
-\paper {
-  ragged-last-bottom = ##f %t is default
-  system-system-spacing.basic-distance = #14
-  score-system-spacing =
-  #'((basic-distance . 12)
-     (minimum-distance . 6)
-     (padding . 1)
-     (stretchability . 12))
-}
-
 \book {
   \score {
     \new Staff  <<

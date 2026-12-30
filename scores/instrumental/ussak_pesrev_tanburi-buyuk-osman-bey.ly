@@ -144,14 +144,8 @@ UsulFormMidi = { }
 }
 
 \paper {
-  ragged-last-bottom = ##t %t is default
-  system-system-spacing.basic-distance = #14
+  ragged-last-bottom = ##t
   markup-system-spacing.padding = #2
-  score-system-spacing =
-  #'((basic-distance . 12)
-     (minimum-distance . 6)
-     (padding . 1)
-     (stretchability . 12))
 }
 
 \book {

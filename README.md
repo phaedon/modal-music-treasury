@@ -44,6 +44,11 @@ Every score is made on US Letter paper and, with `_a4` added to its name, on A4.
 build fails if the two have different numbers of pages. To fix that, adjust the
 spacing in the score's `\paper` block.
 
+The page spacing that scores share is set in `lib/page-layout.ily`. A score only needs a
+`\paper` block where it differs, for example to fit a page. The last page is stretched to
+the bottom (`ragged-last-bottom = ##f`); if that spreads a short page out too much, set
+`ragged-last-bottom = ##t` in the score.
+
 PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
 `index.html` there to browse every score. LilyPond warnings are errors.
 
@@ -84,7 +89,7 @@ The library:
 | `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
 | `usul-tests.ly` | Tests that each usul's barlines, beams and patterns fit its time signature |
 | `ottoman-text.ily` | Lyrics and verses in the Ottoman alphabet |
-| `page-layout.ily` | US Letter or A4 page, fonts, bar numbers, titles, headers and footers |
+| `page-layout.ily` | US Letter or A4 page, fonts, page spacing, bar numbers, titles, headers and footers |
 | `names.toml` | Makam, form, usul and composer names with diacritics, and composers' years |
 | `makam-names.ily` | The same names as LilyPond commands; made from `names.toml` |
 | `questions.ily` | `\question`, which marks doubtful places for whoever checks the score |

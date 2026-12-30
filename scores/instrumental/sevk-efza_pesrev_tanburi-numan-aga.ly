@@ -126,8 +126,8 @@ UsulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
 }
 
 \paper {
-  ragged-last-bottom = ##f %t is default
   max-systems-per-page = 8
+  system-system-spacing.basic-distance = #12
 }
 
 \book {
