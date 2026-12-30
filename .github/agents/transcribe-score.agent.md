@@ -141,7 +141,9 @@ keep the difference and list it.
 ## 4. Write the score
 
 Name the file as the README describes. For a vocal piece, add the opening words. Start from the example closest in form, and keep
-its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
+its order of blocks, its `\header` fields and its `\book` block. The page spacing comes from
+`lib/page-layout.ily`, so don't copy the example's `\paper` block: add one only if this score
+needs it, for example to fit a page.
 
 **Pitches**
 

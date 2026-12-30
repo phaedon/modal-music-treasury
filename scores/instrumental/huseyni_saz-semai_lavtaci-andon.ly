@@ -120,11 +120,6 @@ UsulFormMidi = {
 }
 
 \paper {
-  ragged-last-bottom = ##f %t is default
-  %between-system-padding = 4\mm %4\mm is default
-  %between-system-space = 20\mm %20\mm is default
-%%%%%system-system-spacing #'basic-distance = #14
-
   system-system-spacing.basic-distance = #11
 }
 

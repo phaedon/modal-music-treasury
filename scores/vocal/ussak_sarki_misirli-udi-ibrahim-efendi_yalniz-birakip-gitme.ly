@@ -126,7 +126,6 @@ LyricsPrint = \markup {
 }
 
 \paper {
-  ragged-last-bottom = ##f %t is default
   system-system-spacing.basic-distance = #16
 }
 

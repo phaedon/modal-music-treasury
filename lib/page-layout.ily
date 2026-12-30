@@ -121,6 +121,16 @@ licenseAndRepositoryLinks = \markup \concat {
 
   indent = 0
 
+  % Page spacing for every score. A score's own \paper block overrides these, for example
+  % to fit a page, or with ragged-last-bottom = ##t when a short last page looks spread out.
+  ragged-last-bottom = ##f
+  system-system-spacing.basic-distance = #14
+  score-system-spacing =
+  #'((basic-distance . 12)
+     (minimum-distance . 6)
+     (padding . 1)
+     (stretchability . 12))
+
   oddHeaderMarkup = \markup \small-print \unless \on-first-page \fill-line {
     \column { \null \null \running-header }
   }
