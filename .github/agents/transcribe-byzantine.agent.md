@@ -120,7 +120,8 @@ and the marks that show Turkish sounds, such as a raised dot (`·που`) or an 
 - **Circle with a stem:** the direction of the stem, what is at its end, and the side of the note
   it is on all matter. Compare each with the sheet of signs. Old books have a plain sharp and
   flat without the cross-strokes of modern ones: write `Sharp_2_Left` and `Flat_2_Right`, which
-  look the same, and say once that the size isn't printed.
+  look the same, and say once that the size isn't printed. If one stands between two signs, it
+  belongs to the one that its stem points to. Compare with clear ones in the same book, and mark it `?`.
 
 - **Two gorgons on one sign of three notes** (`OligonPlusHyporoePlusKentemata`): the plain name is the
   one over the kentemata, and the name with `Secondary` is the one over the hyporoē.

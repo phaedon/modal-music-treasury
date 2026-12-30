@@ -11,6 +11,10 @@ Work from `neumes/<name>.txt`, made by `.github/agents/transcribe-byzantine.agen
 `.byzx` that someone made in Neanes. Follow the rules of `.github/agents/transcribe-score.agent.md`
 too: never invent music, don't open another version of the piece, and mark doubts with `\question`.
 
+If you are given another version to compare with afterwards, don't correct the score from it. A
+difference is only a reason to look at the page again. Change a note only if a rule that holds for
+other pieces shows it was wrong, and add that rule here or to `transcribe-byzantine.agent.md`.
+
 ## 1. Settle the beats
 
     tools/byzantine.py check neumes/<name>.txt
@@ -49,6 +53,14 @@ These fit makams on rast and dügâh. **Check them against the makam** in `turki
 scores of related makams here, and look at each cadence: an E flat before a cadence on segâh is the
 hüzzam one. A fthora lasts until the next, so check that every change makes sense up to there.
 
+A fthora shows a change of makam, not only of the note it is on. Take every note up to the next
+fthora from the definition, transposed to the new tonic, also those that the fthora doesn't show:
+`nisabur` on B has F natural. Mark such notes with `\question`.
+
+**Signs of two or three notes.** The order of their steps isn't visible. Take it from
+`getNoteSpread` in Neanes' `NeumeValues.ts`: an oligon with a kentima and kentemata goes up 2 and
+then 1. The martyries can't find a wrong order, because the sum is the same.
+
 **Rhythm.** A gorgon is two eighths, a digorgon three in a triplet, a trigorgon four sixteenths. A
 dotted gorgon is 2/3 and 1/3 of a beat in theory. The tool writes a dotted eighth and a sixteenth,
 as scores of makam music do. A dotted digorgon is an eighth and two sixteenths.
@@ -63,7 +75,8 @@ Start from `scores/vocal/rast-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly`.
 - One variable per section. Keep the comments with the page and line of the source.
 - **Greek letters under the notes,** as in the source, with its dots and arcs (`·που`, `κι̮α`). The
   library sets the fonts: don't set any in the score. Put ` -- ` within words. The poem's metre
-  helps to find where they end. Don't correct the spelling.
+  helps to find where they end. Don't correct the spelling. Greek puts a π or β between μ and ρ, so
+  `ομ ·προυμ` is one word, ömrüm. It is common in terennüms, like canım and aman.
 - Print the headings of the sections in Greek with `\HaneNoText`, and the title in `subtitleText`.
 - If the words are Turkish, print the poem in modern Turkish spelling at the end, and say in the
   pull request that it is yours. Mark the words that you can't make out.

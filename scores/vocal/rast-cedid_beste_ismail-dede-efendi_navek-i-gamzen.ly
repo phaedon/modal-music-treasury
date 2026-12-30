@@ -17,7 +17,7 @@ navekiGamzen = \relative c' {
   fb4 bfc8 a16 g16~  % 1.1
   g4) r4 g4. c8
   c8( d8 c8 bfc8 bfc8 c8 bfc8 a8) a4.( bfc8  % 1.2
-  \question "Source 1.2: a trigorgon with a dot at its right, so four notes in a beat, one of them longer. That it's the last isn't certain. The four notes could also start one note later: a quarter, then A A B G in one beat. Also 2.6, 2.9 and 4.9"
+  \question "Source 1.2: a trigorgon with a dot at its right, so four notes in a beat, one of them longer. That it's the last isn't certain. Also 2.6, 2.9 and 4.9"
   \tuplet 3/2 { a16 a16 a16 } bfc8 g4) r4 g8( a8 g4 a8 bfc8
   a8 bfc8 g8 a8 bfc4 c8 d8 |  % 1.3
   \tuplet 3/2 { c8 bfc8 a8~ } a8 bfc8 c8 bfc8 \tuplet 3/2 {
@@ -99,7 +99,7 @@ birTaraftanZulfun = \relative c' {
 
 kakulunBend = \relative c' {
   % Source pages 3-4
-  \question "Source 3.8: the fthora kliton on Thi. Read as nişâbur, with C bakiye sharp, B natural and F natural, until the diatonic fthora at 3.11. The fthora doesn't show the F, and at 3.10 it has a flat of its own, so elsewhere here it could be F bakiye sharp"
+  \question "Source 3.8: the fthora kliton on Thi. Read as nişâbur, with C bakiye sharp, B natural and F natural, until the diatonic fthora at 3.11. The F comes from the makam and isn't printed. At 3.10 it has a flat of its own, so elsewhere here it could be F bakiye sharp"
   d'2( cb4 f8 e16 d16~  % 3.8
   d4) r4 cb8( d8 cb8) d8
   e8( f8 e8 d4 g8 f8 e8) e8( d8 cb8 d8  % 3.9
@@ -126,7 +126,7 @@ kakulunBend = \relative c' {
   e8( d8 cb8 d8 cb4 e4 cb8. e16 d8 cb8  % 4.3
   bfb8 a8 g8 fb8) g4 r4 e'8( d8 d8 c8)
   d8( e8 d8 c8)
-  \question "Source 4.3: a plain sharp on Thi, at the left end of the oligon. It could belong to the note before it, as C bakiye sharp that leads to D"
+  \question "Source 4.3: a plain sharp between two signs. Its stem points to the oligon, so it is on Thi, written as bakiye. It could belong to the note before it, as C bakiye sharp"
   db4 e4 |
   d16( e8. e8 d8 c8. d16 d8 c8  % 4.4
   bfc8. a16 g4) a8( bfc8 a8) bfc8
