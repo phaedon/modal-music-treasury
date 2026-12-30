@@ -7,6 +7,8 @@ the build.
   `.github/agents/transcribe-score.agent.md`.
 - **To transcribe a score in Byzantine notation,** follow every step of
   `.github/agents/transcribe-byzantine.agent.md`. It makes a Neanes file, not LilyPond.
+- **To turn a score in Byzantine notation into LilyPond,** follow every step of
+  `.github/agents/byzantine-to-lilypond.agent.md`.
 - **To correct a score** from a list or a comment, also in a pull request that you opened
   yourself, follow every step of `.github/agents/correct-score.agent.md`.
 - Build with `bazel build //...`. LilyPond warnings are errors: fix the cause, never

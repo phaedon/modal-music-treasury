@@ -80,7 +80,7 @@ For diagrams of how the parts work together, see [How it all fits together](docs
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `neumes/` | Pieces copied from books in Byzantine notation: a `.txt` to read and correct, and the [Neanes](https://neanes.github.io/neanes/) file made from it |
-| `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
+| `tools/` | The score formatter, the tools for Byzantine notation (to Neanes, and to LilyPond), the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
 | `manuscripts/` | [Photos of the manuscripts](manuscripts/README.md) that some scores were transcribed from |
 | `docs/` | [Diagrams of the whole system](docs/architecture.md), notes on the Kereakoglow Collection, and images for this README |
 
