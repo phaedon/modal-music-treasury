@@ -8,6 +8,7 @@
 \include "fonts.ily"
 \include "page-layout.ily"
 \include "makam-notation.ily"
+\include "ottoman-text.ily"
 \include "questions.ily"
 \include "usul-engraving.ily"
 \include "usul-notation.ily"
