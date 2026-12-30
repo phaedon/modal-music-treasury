@@ -126,6 +126,8 @@ all of those **before** writing the score, with a smaller `clip` and a higher `d
 - slashed or plain flats, and any accidental
 - grace notes, small or dashed notes, dots, and beams (eighth or sixteenth)
 - faded or overwritten notes and words
+- text in the Ottoman alphabet, which may be above the staff, in the title or in the margin:
+  the dots, and signs for vowels
 - first and second endings, repeat signs, handwritten corrections
 - the key signature, at the start of several staves
 - double barlines in the middle of a staff: one of the two lines is often the stem of the
@@ -214,6 +216,32 @@ its order of blocks, its `\header` fields and its `\paper` and `\book` blocks.
 - When the words are in, read them back as running text without the hyphens. Nonsense
   usually means a misread syllable or one that has slipped along the notes.
 
+**Ottoman Turkish text**
+
+If the source has lyrics or a title in the Ottoman alphabet, include them, even if the task
+doesn't mention it. Leave them out only if the task says so. For lyrics, use
+`scores/vocal/karcigar_sarki_haci-arif-bey_bir-goncaya-bir.ly` as the model, with the settings
+of its `LyricsTwo` and its `\Verse` command. The font is described in the README.
+
+- **Only what the source has.** If its text is only in Latin letters, don't write an Ottoman
+  version, and don't take one from elsewhere. If only some of the text is in Ottoman, include
+  that part.
+- **Latin letters come first.** Put the Ottoman syllables in a second line of lyrics under the
+  Latin ones, wherever the source has them, and each under the same note as its Latin syllable.
+  They run from left to right with the notes. Use `_` for held notes as in the Latin line, but
+  no hyphens or extenders. If the source has no Latin text, write it in modern Turkish spelling
+  yourself, and say so under "Editorial choices".
+- **Title:** put the Ottoman title in `subtitleOttoman`. For a song without one, use its first
+  line, if the source has that in Ottoman.
+- **Verses under the music:** print both alphabets side by side. If the source writes a verse
+  out, copy its spelling. If you had to join it from the syllables under the notes, ask for its
+  spelling to be checked, under "To check".
+- **Keep the source's spelling** and its vowel signs, even where they are inconsistent. Don't
+  change them to match a dictionary or the Latin text.
+- **Compare the two alphabets** word by word. Where they disagree, or the Ottoman disagrees with
+  lyrics from the task or the web, keep what each has in the source and mark the place with
+  `\question`. In the model, the source has گوڭل (gönül) where other texts have görüp.
+
 **Layout**
 
 - **Don't copy the source's line breaks.** A new line starts only with a new bar (one
@@ -282,8 +310,9 @@ Do this at least twice, since the first pass always finds mistakes. Render your 
 Go through the source staff by staff. It works best to put each source staff directly
 above the matching bars of your own in one image. Check in turn: the number of bars; pitches and octaves; every accidental, including the
 ones your version prints and the source doesn't; rhythm, dots, beams and grace notes; slurs and
-staccato dots; repeats and endings; each syllable under its note; section names and
-tempo marks. Compare with the image, not with your memory of it.
+staccato dots; repeats and endings; each syllable under its note, in both alphabets if there are
+two; the letters and dots of Ottoman text; section names and tempo marks. Compare with the
+image, not with your memory of it.
 
 Fix, rebuild, render again and recheck what you changed, until a whole pass finds
 nothing new. Then run everything, including A4, the website and the file name check:
