@@ -196,6 +196,9 @@ without installing it:
 \new Lyrics \with { \override LyricText.font-name = "Dragomuse Rika" } \lyricsto "m" { … }
 ```
 
+To print the title in Ottoman Turkish under the subtitle, set
+`subtitleOttoman = "بر غنجه يه بر خاره نگاه ايلدى بلبل"` in the `\header`.
+
 The bold is `"Dragomuse Rika Bold"`. To see both: `bazel build //fonts/dragomuse-rika:example`.
 The website uses the font for its own name and in the PDFs, but not in the score editor or the
 images of first lines: Ottoman text looks wrong there.
