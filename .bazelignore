@@ -1,0 +1,2 @@
+# Claude Code keeps worktrees, which are copies of the repo, in here.
+.claude
