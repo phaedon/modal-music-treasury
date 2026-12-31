@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % The source has six sections without names
@@ -91,9 +91,9 @@ sectionSixSecondEnding = \relative c' {
   g'4. \tuplet 3/2 { a16( g a) } | g4 r |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % Sections 1 and 2
   \repeat unfold 6 { s2*7 \break }
   % Section 3 and its first ending
@@ -109,7 +109,7 @@ TheBreaks = {
   \repeat unfold 3 { s2*7 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \NimSofyan \quarterBeams
   \key g \suznak
   \repeat volta 2 { \sectionOne }
@@ -135,11 +135,11 @@ MelodyForm = {
   \bar "|."
 }
 
-usulcreate = { }
+usulCreate = { }
 
-MelodyFormMidi = { }
+melodyFormMidi = { }
 
-UsulFormMidi = { }
+usulFormMidi = { }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -173,14 +173,14 @@ UsulFormMidi = { }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

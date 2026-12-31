@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -105,7 +105,7 @@ cycleBars = {
   s1. \dottedLine s1 \dottedLine s1
 }
 
-BarlinesForm = {
+barlinesForm = {
   % I. Hâne, Mülâzime
   \repeat unfold 3 \cycleBars
   \cycleBars \forgetAccidentals s1
@@ -124,7 +124,7 @@ BarlinesForm = {
 % Each bar takes two lines, the two halves of the usul: 3+2+2 half notes each.
 cycleLines = { s2*7 \break s2*7 \break }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 3 \cycleLines
   s2*7 \break s2*9 \break
@@ -134,15 +134,15 @@ TheBreaks = {
   \repeat unfold 6 \cycleLines
 }
 
-MelodyForm = {
+melodyForm = {
   \DevriKebirFourteenTwo
   \key fb \bestenigar
-  \haneOne \bar "||" \SectionBreak
+  \haneOne \bar "||" \sectionBreak
   \mulazimeMark
   \mulazime \toLow
   % The source closes this repeat and the one after the III. Hâne without opening them.
   \MyVolta \markup \volta-number "1." \relative c'' { bfc8 dfb c4~ c c8 c | } \bar ":|."
-  \MyVoltaNext \markup \volta-number "2." \partial 1 \endLow \MyVoltaOff \bar ".|:-||" \SectionBreak
+  \MyVoltaNext \markup \volta-number "2." \partial 1 \endLow \MyVoltaOff \bar ".|:-||" \sectionBreak
   \repeat volta 2 {
     \haneTwo \bar "||"
     % Source page 2
@@ -153,7 +153,7 @@ MelodyForm = {
       { \endHigh }
     }
   }
-  \bar ".|:-||" \SectionBreak
+  \bar ".|:-||" \sectionBreak
   \repeat volta 2 {
     \haneThree
     \alternative {
@@ -161,17 +161,17 @@ MelodyForm = {
       \haneThreeEndTwo
     }
   }
-  \bar "||" \SectionBreak
+  \bar "||" \sectionBreak
   \mulazimeMark
   \mulazime
   \MyVolta \markup \volta-number "1." \endHigh \bar ":|."
-  \MyVoltaNext \markup \volta-number "2." \partial 1*2 \toLow \endLow \MyVoltaOff \bar "||" \SectionBreak
-  \haneFour \bar "||" \SectionBreak
+  \MyVoltaNext \markup \volta-number "2." \partial 1*2 \toLow \endLow \MyVoltaOff \bar "||" \sectionBreak
+  \haneFour \bar "||" \sectionBreak
   \mulazimeMark
   \mulazimeLast \bar "|."
 }
 
-usulcreate = {
+usulCreate = {
   %\devrikebirPattern
 }
 
@@ -204,14 +204,14 @@ usulcreate = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

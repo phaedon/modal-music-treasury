@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 binCefa = \relative c' {
@@ -48,22 +48,22 @@ taliimdirSeni = \relative c'' {
   \SpanTextUp "(SAZ)" g8\startTextSpan a g a4-\MySegno #'(-0.0 . -0.0)\stopTextSpan
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 6 { \MuhammesBars }
 }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \Muhammes
   \key f \acemasiran
-  \binCefa \bar "||" \SectionBreak
+  \binCefa \bar "||" \sectionBreak
   \teNeNenNi \bar "||" \break
   \taliimdirSeni \bar "||"
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % binCefa
     Ah Bin ce fa gör sem \MySkip #4
     ey sa nem ah
@@ -90,13 +90,13 @@ poem = \markup {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\muhammesPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = \repeat unfold 12 {
+usulFormMidi = \repeat unfold 12 {
   %\muhammesPatternMidi
 }
 
@@ -125,14 +125,14 @@ UsulFormMidi = \repeat unfold 12 {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

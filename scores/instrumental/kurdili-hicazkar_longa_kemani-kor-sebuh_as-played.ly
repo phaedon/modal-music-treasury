@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOff
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOff
 measures={}
 
 melodyOne = \relative c' {
@@ -82,27 +82,27 @@ melodySix = \relative c' {
   }
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \Sofyan
   \key g \kurdilihicazkar
-  \repeat volta 2 { \melodyOne } \SectionBreak
-  \melodyTwo  \SectionBreak
+  \repeat volta 2 { \melodyOne } \sectionBreak
+  \melodyTwo  \sectionBreak
   \repeat volta 2 {\melodyThree}
   \melodyFour
-  \melodyFive \SectionBreak
-  \melodySix  \bar "|." \SectionBreak
+  \melodyFive \sectionBreak
+  \melodySix  \bar "|." \sectionBreak
 
 }
 
-usulcreate = {
+usulCreate = {
   %\sofyanPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \Sofyan
   \key g \kurdilihicazkar
   \tempo 4=50
@@ -111,7 +111,7 @@ MelodyFormMidi = {
   \melodyThree
 }
 
-UsulFormMidi = {
+usulFormMidi = {
   %{  \repeat unfold 24 { \sofyanPatternMidi }
   \repeat unfold 4 { \sofyanPatternMidi }%}
 }
@@ -145,14 +145,14 @@ UsulFormMidi = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

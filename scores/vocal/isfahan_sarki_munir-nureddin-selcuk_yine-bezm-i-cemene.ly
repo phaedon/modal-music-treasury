@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Between \saz and \soz the instruments play alone, so the notes take no words.
@@ -129,7 +129,7 @@ sonMujdeler = \relative c'' {
   \bar "||"
 }
 
-BarlinesForm = {
+barlinesForm = {
   % yineBezmi
   \repeat unfold 12 { \AksakBars }
   % bulbulAsufte
@@ -146,7 +146,7 @@ BarlinesForm = {
   \repeat unfold 8 { \AksakBars }
 }
 
-TheBreaks = {
+breaksForm = {
   % yineBezmi
   \repeat unfold 6 { s8*9*2 \break }
   % bulbulAsufte
@@ -168,20 +168,20 @@ TheBreaks = {
   \repeat unfold 4 { s8*9*2 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \Aksak
   \key a \isfahan
-  \yineBezmi \SectionBreak
-  \bulbulAsufte \SectionBreak
-  \cikipIkbal \SectionBreak
-  \gazel \SectionBreak
-  \ahMujdeler \SectionBreak
-  \neyUSantur \SectionBreak
+  \yineBezmi \sectionBreak
+  \bulbulAsufte \sectionBreak
+  \cikipIkbal \sectionBreak
+  \gazel \sectionBreak
+  \ahMujdeler \sectionBreak
+  \neyUSantur \sectionBreak
   \sonMujdeler
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % yineBezmi
     Ah __ yi -- ne bez -- mi __ çe -- me -- ne __ lâ -- le fü -- rû -- zân __ gel -- di
     müj -- de -- ler gül -- şe -- ne kim __ vak -- ti çe -- ra -- ğan __ gel -- di __
@@ -254,13 +254,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\aksakPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -286,14 +286,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

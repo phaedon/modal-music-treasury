@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOff
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOff
 measures={}
 
 sectionOne = \relative c'' {
@@ -83,9 +83,9 @@ sectionTwoThirdEnding = \relative c'' {
   g4. fb'8 g4 r-\MyRehearse #'(0 . -1) "D.C." |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % sectionOne: 27 bars and two endings, in groups of seven
   \repeat unfold 3 { s1*4 \break s1*3 \break }
   s1*4 \break
@@ -95,7 +95,7 @@ TheBreaks = {
   s1*4 \break
 }
 
-MelodyForm = {
+melodyForm = {
   \Sofyan
   \defaultTimeSignature
   \tupletUp
@@ -105,7 +105,7 @@ MelodyForm = {
     { \sectionOneFirstEnding }
     { \sectionOneSecondEnding }
   }
-  \SectionBreak
+  \sectionBreak
   % The source has no repeat sign after the second ending
   \bar ".|:-||"
   \sectionTwo
@@ -117,11 +117,11 @@ MelodyForm = {
   \sectionTwoThirdEnding \MyVoltaOff \bar "||"
 }
 
-usulcreate = { }
+usulCreate = { }
 
-MelodyFormMidi = { }
+melodyFormMidi = { }
 
-UsulFormMidi = { }
+usulFormMidi = { }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -155,14 +155,14 @@ UsulFormMidi = { }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

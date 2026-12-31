@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 benBuyiVefa = \relative c'' {
@@ -73,7 +73,7 @@ aranagme = \relative c'' {
   }
 }
 
-BarlinesForm = {
+barlinesForm = {
   % benBuyiVefa
   \repeat unfold 8 { s8*5 }
   % aldimBoyumun
@@ -84,7 +84,7 @@ BarlinesForm = {
   \repeat unfold 8 { s8*5 }
 }
 
-TheBreaks = {
+breaksForm = {
   % benBuyiVefa
   \repeat unfold 2 { s8*5*4 \break }
   % aldimBoyumun
@@ -97,12 +97,12 @@ TheBreaks = {
   \repeat unfold 2 { s8*5*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \TurkAksagi
   \key g \nihavend
-  \benBuyiVefa \SectionBreak
-  \aldimBoyumun \SectionBreak
-  \azariHezar \SectionBreak
+  \benBuyiVefa \sectionBreak
+  \aldimBoyumun \sectionBreak
+  \azariHezar \sectionBreak
   \aranagme
 }
 
@@ -118,13 +118,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\TurkAksagiPatternOne
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -156,14 +156,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

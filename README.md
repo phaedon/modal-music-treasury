@@ -144,7 +144,7 @@ So `fb` is F *sharp* bakiye, not F flat.
 lists every makam with its tonic in a comment. With the wrong tonic you get the
 wrong signature, and no warning.
 
-**Everything else in the library is capitalised**, and names are case-sensitive:
+**The library's musical terms and names are capitalised**, and names are case-sensitive:
 
 | | Example |
 | --- | --- |
@@ -153,6 +153,36 @@ wrong signature, and no warning.
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 | Section name | `\Hane "I." ""`, `\Hane "IV." \SenginSemaiText` |
 | Drum pattern | `\HafifPattern`, or Kantemir's `\HafifKantemir` |
+
+### Naming variables
+
+How a name is written depends on what it stands for:
+
+| Style | Used for | Examples |
+| --- | --- | --- |
+| `PascalCase` | Musical terms and names that the library provides | `\AksakSemai`, `\SakilBars`, `\Hane`, `\UssakText` |
+| `camelCase` | Technical helpers in the library, and everything a score defines | `\kudumStaff`, `\dottedBars`; `haneThree`, `melodyForm` |
+| `hyphens` | Functions and values written in Scheme | `split-greek` |
+
+Some older helpers in the library, such as `\StaffOverrides` and `\MySkip`, don't follow this.
+
+**In a score,** write `haneThree`, not `HaneThree`, `hanethree` or `hane-three`. Names can't have
+digits, so write numbers out. Use the same words in every score:
+
+| | Names |
+| --- | --- |
+| Sections | `haneOne`, `teslim`, `mulazime`, `aranagme`, `karar`, or `sectionOne` |
+| Endings | `teslimFirstEnding`, `teslimSecondEnding` |
+| Part of a song | Its first words: `birGoncaya` |
+| The form of the whole piece: its sections in order, its barlines and its line breaks | `melodyForm`, `barlinesForm`, `breaksForm` |
+| Words | `verseOne`, `verseTwo`, and `verseOneOttoman` for the same words in Ottoman letters |
+| The poem under the music | `poem` |
+
+Leave out what the score doesn't need, such as an empty verse.
+
+A `\new Voice` has the same name as the variable in it, such as `"melodyForm"`.
+
+### Header, barlines and questions
 
 **The composer** goes in three fields of the `\header`. The name is also printed at the top of
 every page after the first:
@@ -199,7 +229,7 @@ poem under the music has both side by side. These commands set the font, its siz
 spacing:
 
 ```lilypond
-\new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" { بر غون جه يه }
+\new Lyrics \with \OttomanLyrics \lyricsto "melodyForm" { بر غون جه يه }
 
 \OttomanVerses {
   \OttomanVerse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"

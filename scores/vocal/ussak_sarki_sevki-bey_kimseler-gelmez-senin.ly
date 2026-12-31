@@ -48,7 +48,7 @@ aranagme = \relative c' {
   }
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 16 \AgirAksakBars
   % One short bar leads into the aranağme.
   \omit Staff.TimeSignature
@@ -57,7 +57,7 @@ BarlinesForm = {
   \repeat unfold 4 \AgirAksakBars
 }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   % kimselerGelmez, yandinEy and yesiSevda
   \repeat unfold 16 { s4*9 \break }
@@ -66,7 +66,7 @@ TheBreaks = {
   \repeat unfold 2 { s4*9 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \AgirAksak
   \key a \ussak
   \kimselerGelmez \bar "||" \break
@@ -76,7 +76,7 @@ MelodyForm = {
 }
 
 verseOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % kimselerGelmez
     Kim -- se -- ler gel -- mez se -- nin fer \MySkip #5 yâ -- dı â -- teş
     bâ -- rı -- na \MySkip #13
@@ -133,11 +133,11 @@ poem = \markup {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
         \verseOne
       >>

@@ -69,11 +69,11 @@ enNeseli = \relative c' {
   }
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \TurkAksagi
   \key a \ussak
   \yalnizBirakip
@@ -82,7 +82,7 @@ MelodyForm = {
 }
 
 verseOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % yalnizBirakip
     Yal -- nız bı -- ra -- kıp git -- me bu ak -- şam yi -- ne er -- ken \MySkip #9 ken \MySkip #9
     % oksuzSanirim
@@ -133,11 +133,11 @@ poem = \markup {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
         \verseOne
       >>

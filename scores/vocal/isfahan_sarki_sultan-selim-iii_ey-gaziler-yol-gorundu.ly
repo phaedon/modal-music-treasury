@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % The source has no slurs, only ties. Between \tut and \son a syllable is held, so the
@@ -99,7 +99,7 @@ birYanaSen = \relative c'' {
   a4 r \bar "||"
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 2 {
     % eyGaziler, dunGece
     \repeat unfold 2 { \DevriHindiFourBars }
@@ -112,7 +112,7 @@ BarlinesForm = {
   }
 }
 
-TheBreaks = {
+breaksForm = {
   % eyGaziler
   s4*7*2 \break
   s2*7 \break
@@ -131,19 +131,19 @@ TheBreaks = {
   s2*7
 }
 
-MelodyForm = {
+melodyForm = {
   \DevriHindiFour
   \key a \isfahan
-  \eyGaziler \SectionBreak
-  \daglarTaslar \SectionBreak
+  \eyGaziler \sectionBreak
+  \daglarTaslar \sectionBreak
   \benimAhuzarima
-  \dunGece \SectionBreak
-  \altimToprak \SectionBreak
+  \dunGece \sectionBreak
+  \altimToprak \sectionBreak
   \birYanaSen
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % eyGaziler
     Ey gâ -- zi -- ler __ yol gö -- rün -- dü __
     yi -- ne ga -- rip __ se -- ri -- me __
@@ -164,7 +164,7 @@ verseOne={
 }
 
 verseTwo={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % eyGaziler
     \repeat unfold 15 { \skip 1 }
     % daglarTaslar
@@ -203,13 +203,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\DevriHindiPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -239,14 +239,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne \verseTwo
       >>

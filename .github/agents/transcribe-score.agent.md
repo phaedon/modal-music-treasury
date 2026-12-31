@@ -185,7 +185,8 @@ needs it, for example to fit a page.
 **Rhythm and structure**
 
 - One variable per section, named after its first words or its role, with a
-  `% Source page N` comment wherever a source page starts.
+  `% Source page N` comment wherever a source page starts. Name variables as the README
+  describes under "Naming variables", such as `haneThree`.
 - End **every** bar with `|`. The build turns a failed bar check into an error, so this
   is what proves that the bars add up. Never remove a `|` to make the build pass.
 - **Bar checks don't prove the rhythm.** A dotted eighth and a sixteenth last as long as
@@ -267,7 +268,7 @@ is the model. The commands set the font, its size and the spacing, so don't set 
 - **No dotted barlines in Aksak (9/8).** The bar is short enough to read without them, so
   leave out `\AksakBars`, even though older scores here have it. The exception is a
   köçekçe suite (köçek takımı), which is complex enough for them to help.
-- For the barlines, use the usul's helper in `BarlinesForm`. `\AksakBars` and
+- For the barlines, use the usul's helper in `barlinesForm`. `\AksakBars` and
   `\DevriHindiBars` prevent a break at the dotted barline.
 - If the usul has no helper, or the piece divides it differently, use `\dottedBars` with the
   groups, such as `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
@@ -277,12 +278,12 @@ is the model. The commands set the font, its size and the spacing, so don't set 
 - The library prints a bar number at the start of each line. Leave them on, and check that
   they go up by one for each full bar. In an usul of 16/4 or longer, they go up by one for
   each section between dotted barlines instead.
-- Set line breaks in `TheBreaks`, by section, so that they are easy to move by hand. For
+- Set line breaks in `breaksForm`, by section, so that they are easy to move by hand. For
   a long usul, turn off automatic breaks and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:
 
       sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
-      TheBreaks = { \autoLineBreaksOff \repeat unfold 5 \sakilLines }
+      breaksForm = { \autoLineBreaksOff \repeat unfold 5 \sakilLines }
 
   Otherwise LilyPond will start a new bar in the middle of a line. With automatic breaks
   off, music without a `\break` runs off the page with no

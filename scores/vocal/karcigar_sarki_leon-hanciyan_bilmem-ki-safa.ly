@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Between \saz and \soz the instruments play alone, so the notes take no words.
@@ -80,7 +80,7 @@ aranagme = \relative c'' {
   }
 }
 
-BarlinesForm = {
+barlinesForm = {
   % bilmemKi
   \repeat unfold 9 { s8*5 }
   % sadOlsa
@@ -91,7 +91,7 @@ BarlinesForm = {
   \repeat unfold 8 { s8*5 }
 }
 
-TheBreaks = {
+breaksForm = {
   % bilmemKi
   s8*5*4 \break
   s8*5*5 \break
@@ -105,17 +105,17 @@ TheBreaks = {
   \repeat unfold 2 { s8*5*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \TurkAksagi
   \key a \karcigar
-  \bilmemKi \SectionBreak
-  \sadOlsa \SectionBreak
-  \halaElemi \SectionBreak
+  \bilmemKi \sectionBreak
+  \sadOlsa \sectionBreak
+  \halaElemi \sectionBreak
   \aranagme
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % bilmemKi
     Bil -- mem ki sa -- fâ neş -- e bu öm -- rün __ ne -- re -- sin -- de de
     % sadOlsa
@@ -146,13 +146,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\TurkAksagiPatternOne
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -178,14 +178,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

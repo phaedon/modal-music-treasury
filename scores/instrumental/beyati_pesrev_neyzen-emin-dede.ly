@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -67,27 +67,27 @@ haneFour = \relative c' {
   r8-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 9 { \DevriKebirBars }
 }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \DevriKebir
   \key a \beyati
-  \haneOne \bar "||" \SectionBreak
-  \teslim \bar "|." \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak
+  \haneOne \bar "||" \sectionBreak
+  \teslim \bar "|." \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak
   \haneFour \bar "||"
 }
 
-usulcreate = {
+usulCreate = {
   %\devrikebirPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \DevriKebir
   \key a \beyati
   \tempo 4=60
@@ -101,7 +101,7 @@ MelodyFormMidi = {
   \teslim
 }
 
-UsulFormMidi = \repeat unfold 15 {
+usulFormMidi = \repeat unfold 15 {
   %\devrikebirPatternMidi
 }
 
@@ -134,14 +134,14 @@ UsulFormMidi = \repeat unfold 15 {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

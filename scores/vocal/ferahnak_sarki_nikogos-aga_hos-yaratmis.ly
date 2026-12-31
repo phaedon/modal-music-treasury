@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 zemin = \relative c'' {
@@ -71,9 +71,9 @@ nakaratTwo = \relative c'' {
   fb4 fb8 fb r r |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % The grace skips match the grace notes that start a line
   % zemin
   \grace s8 s2.*4 \break
@@ -92,13 +92,13 @@ TheBreaks = {
   s2.*4
 }
 
-MelodyForm = {
+melodyForm = {
   \YurukSemai
   \key fb \ferahnak
-  \zemin \bar "||" \SectionBreak
-  \nakarat \bar "||" \SectionBreak
-  \meyan \bar "||" \SectionBreak
-  \meyanTwo \SectionBreak
+  \zemin \bar "||" \sectionBreak
+  \nakarat \bar "||" \sectionBreak
+  \meyan \bar "||" \sectionBreak
+  \meyanTwo \sectionBreak
   \nakaratTwo \bar "|."
 }
 
@@ -114,13 +114,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\YurukSemaiPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -154,14 +154,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

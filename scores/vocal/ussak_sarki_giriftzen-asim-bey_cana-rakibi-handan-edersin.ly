@@ -73,11 +73,11 @@ aranagme = \relative c' {
   }
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \Curcuna
   \key a \ussak
   \canaRakibi
@@ -87,7 +87,7 @@ MelodyForm = {
 }
 
 verseOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % canaRakibi
     Câ -- nâ ra -- kî -- bi han -- dân e -- der -- sin \MySkip #16
     % benBiNevayi
@@ -100,7 +100,7 @@ verseOne = {
 }
 
 verseTwo = {
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % canaRakibi
     \MySkip #26
     % benBiNevayi, second time
@@ -153,11 +153,11 @@ poem = \markup {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
         \verseOne \verseTwo
       >>

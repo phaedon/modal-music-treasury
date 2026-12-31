@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % The source is written a tone higher, with B as the tonic.
@@ -92,9 +92,9 @@ sectionThree = \relative c'' {
   }
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % sectionOne
   \partial 4
   s4
@@ -111,21 +111,21 @@ TheBreaks = {
   \repeat unfold 4 { s2*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \NimSofyan
   \key a \saba
-  \sectionOne \SectionBreak
-  \sectionTwo \SectionBreak
+  \sectionOne \sectionBreak
+  \sectionTwo \sectionBreak
   \sectionThree
 }
 
-usulcreate = {
+usulCreate = {
   %\NimSofyanPatternOne
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -156,14 +156,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

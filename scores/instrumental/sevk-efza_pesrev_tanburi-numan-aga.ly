@@ -80,17 +80,17 @@ haneFour = \relative c' {
   }
 }
 
-BarlinesForm = {
+barlinesForm = {
   % The second ending repeats the last part of the usul.
   \repeat unfold 4 { \AgirSakilBars s2*4 }
 }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 4 { s2*10 \break s2*10 \break s2*12 \break s2*8 \break s2*12 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \AgirSakil
   \key f \sevkefza
   \bar ".|:"
@@ -134,11 +134,11 @@ usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
       \new DrumStaff { \kudumStaff \usulKantemir }

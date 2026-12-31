@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -33,27 +33,27 @@ haneFour = \relative c' {
   \Hane "IV." \SenginSemaiText g'4 c e f8 fb g4. r8 \TupletString \tuplet 3/2 {g8 fb g a8 g f e d e f e d c bfc d c bfc a} g4 c e f8 fb g4. r8 g4 a8 bfc c g a bfc c4 r4 c8. b16 a8 gb a b c a b2 e,8. f16 g8 e f8. e16 d8 f e4 r4 d8. e16 f4 e8. d16 c8 e d8. c16 b8 d c8. b16 a8 c b8. a16 gb8 b a4 r4-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \AksakSemai
   \key a \tahirbuselik
-  \haneOne \bar "||" \SectionBreak
-  \teslim \bar "|." \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak
+  \haneOne \bar "||" \sectionBreak
+  \teslim \bar "|." \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak
   \SenginSemai
   \haneFour \bar "||"
 }
 
-usulcreate = {
+usulCreate = {
   %{  \AksakSemaiPattern \break
   \SenginSemaiPattern%}
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \AksakSemai
   \key a \tahirbuselik
   \tempo 4=60
@@ -73,7 +73,7 @@ MelodyFormMidi = {
   \teslim
 }
 
-UsulFormMidi = {
+usulFormMidi = {
   %{  \repeat unfold 24 { \AksakSemaiPatternMidi }
   \repeat unfold 16 { \SenginSemaiPatternMidi }
   \repeat unfold 4 { \AksakSemaiPatternMidi }%}
@@ -102,10 +102,10 @@ UsulFormMidi = {
 \book {
   \score {
     \new Staff  <<
-      \new Voice = "BarlinesForm" { \BarlinesForm }
-      \new Voice = "TheBreaks" { \TheBreaks }
-      \new Voice = "MelodyForm" {
-        \transpose g g { \StaffOverrides \MelodyForm }
+      \new Voice = "barlinesForm" { \barlinesForm }
+      \new Voice = "breaksForm" { \breaksForm }
+      \new Voice = "melodyForm" {
+        \transpose g g { \StaffOverrides \melodyForm }
       }
     >>
     \layout {

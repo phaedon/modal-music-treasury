@@ -5,8 +5,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -57,28 +57,28 @@ haneFour = \relative c' {
 
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \AksakSemai
   \key g \kurdilihicazkar
-  \haneOne \bar "||" \SectionBreak
-  \teslim \bar "|." \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak \pageBreak
+  \haneOne \bar "||" \sectionBreak
+  \teslim \bar "|." \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak \pageBreak
   \SenginSemai
   \haneFour \bar "||"
 }
 
-usulcreate = {
+usulCreate = {
   %{  \AksakSemaiPattern \break
       \SenginSemaiPattern%}
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \AksakSemai
   \key g \kurdilihicazkar
   \tempo 4=60
@@ -98,7 +98,7 @@ MelodyFormMidi = {
   \teslim
 }
 
-UsulFormMidi = {
+usulFormMidi = {
   %{  \repeat unfold 24 { \AksakSemaiPatternMidi }
       \repeat unfold 16 { \SenginSemaiPatternMidi }
       \repeat unfold 4 { \AksakSemaiPatternMidi }%}
@@ -140,15 +140,15 @@ UsulFormMidi = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
+        \new Voice = "melodyForm" \transpose d d <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

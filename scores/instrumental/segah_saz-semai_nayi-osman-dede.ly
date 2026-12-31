@@ -59,11 +59,11 @@ haneThree = \relative c' {
   bfc2~ bfc4 g8 ab bfc4. r8-\MyRehearse #'(-8.0 . -2.0) "D.S. al fine" |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \AksakSemai
   \key bfc \segah
   \haneOne \bar ".|:-||" \break
@@ -102,11 +102,11 @@ MelodyForm = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
     >>

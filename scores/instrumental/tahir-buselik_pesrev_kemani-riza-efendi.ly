@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -62,7 +62,7 @@ haneFourBSecondEnding = \relative c' {
   a [b] c [d] e [fb] g [a8]-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = {
+barlinesForm = {
   \MuhammesBars
   \MuhammesBars
   \MuhammesBars \partial 1 s1
@@ -79,26 +79,26 @@ BarlinesForm = {
   %\MuhammesBars %s1 s1
 }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \Muhammes
   \key a \tahirbuselik
-  \haneOne \SectionBreak
+  \haneOne \sectionBreak
   \repeat volta 2 { \teslim }
   \alternative {
     {\teslimFirstEnding \bar ":|."}
     {\teslimSecondEnding \bar "|."}
-  }  \SectionBreak
+  }  \sectionBreak
 
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar ".|:-||" \SectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar ".|:-||" \sectionBreak
 
   \repeat volta 2 { \haneFourA }
   \alternative {
     {\haneFourAFirstEnding \bar ":|."}
     {\haneFourASecondEnding \bar ".|:-||"}
-  } \SectionBreak
+  } \sectionBreak
 
   \repeat volta 2 { \haneFourB }
   \alternative {
@@ -107,11 +107,11 @@ MelodyForm = {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\muhammesPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \Muhammes
   \key a \tahirbuselik
   \tempo 4=70
@@ -138,7 +138,7 @@ MelodyFormMidi = {
   \teslimSecondEnding
 }
 
-UsulFormMidi = \repeat unfold 8 {
+usulFormMidi = \repeat unfold 8 {
   %\muhammesPatternMidi
 }
 
@@ -170,10 +170,10 @@ UsulFormMidi = \repeat unfold 8 {
 \book {
   \score {
     \new Staff  <<
-      \new Voice = "BarlinesForm" { \BarlinesForm }
-      \new Voice = "TheBreaks" { \TheBreaks }
-      \new Voice = "MelodyForm" {
-        \transpose g g { \StaffOverrides \MelodyForm }
+      \new Voice = "barlinesForm" { \barlinesForm }
+      \new Voice = "breaksForm" { \breaksForm }
+      \new Voice = "melodyForm" {
+        \transpose g g { \StaffOverrides \melodyForm }
       }
     >>
     \layout {
