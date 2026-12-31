@@ -81,7 +81,7 @@ MelodyForm = {
   \enNeseli \bar "||"
 }
 
-lyricsOne = {
+verseOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % yalnizBirakip
     Yal -- nız bı -- ra -- kıp git -- me bu ak -- şam yi -- ne er -- ken \MySkip #9 ken \MySkip #9
@@ -92,7 +92,7 @@ lyricsOne = {
   }
 }
 
-LyricsPrint = \markup {
+poem = \markup {
   \vspace #1
   \fill-line {
     \column {
@@ -139,14 +139,14 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \lyricsOne
+        \verseOne
       >>
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/32) }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%

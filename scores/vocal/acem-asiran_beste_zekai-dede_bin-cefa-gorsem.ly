@@ -62,7 +62,7 @@ MelodyForm = {
   \taliimdirSeni \bar "||"
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % binCefa
     Ah Bin ce fa gör sem \MySkip #4
@@ -80,11 +80,11 @@ lyricsOne={
   }
 }
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markup {
+poem = \markup {
   \fill-line {
     \column {
       %\null
@@ -138,14 +138,14 @@ UsulFormMidi = \repeat unfold 12 {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

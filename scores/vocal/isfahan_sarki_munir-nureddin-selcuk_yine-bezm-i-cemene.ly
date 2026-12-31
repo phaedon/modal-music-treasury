@@ -180,7 +180,7 @@ MelodyForm = {
   \sonMujdeler
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % yineBezmi
     Ah __ yi -- ne bez -- mi __ çe -- me -- ne __ lâ -- le fü -- rû -- zân __ gel -- di
@@ -208,11 +208,11 @@ lyricsOne={
   }
 }
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \line {
     \pad-to-box #'(0 . 58) #'(0 . 0)
@@ -299,7 +299,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
@@ -311,7 +311,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

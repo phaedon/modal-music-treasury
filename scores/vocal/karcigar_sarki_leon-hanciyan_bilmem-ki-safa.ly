@@ -114,7 +114,7 @@ MelodyForm = {
   \aranagme
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % bilmemKi
     Bil -- mem ki sa -- fâ neş -- e bu öm -- rün __ ne -- re -- sin -- de de
@@ -125,11 +125,11 @@ lyricsOne={
   }
 }
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \line {
     \pad-to-box #'(0 . 58) #'(0 . 0)
@@ -191,7 +191,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
@@ -203,7 +203,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

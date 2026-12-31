@@ -112,13 +112,13 @@ MelodyForm = {
   \haneFour \bar "||"
 }
 
-lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markup { }
+poem = \markup { }
 
 usulcreate = {
   %\muhammesPattern
@@ -180,7 +180,7 @@ UsulFormMidi = \repeat unfold 9 {
         \new Voice = "MelodyForm" \transpose g g <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
     >>
     \layout {

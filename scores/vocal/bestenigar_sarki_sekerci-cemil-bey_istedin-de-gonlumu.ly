@@ -103,7 +103,7 @@ MelodyForm = {
   \sectionFour
 }
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \fill-line {
     \column {
@@ -172,7 +172,7 @@ UsulFormMidi = {}
     \layout {
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

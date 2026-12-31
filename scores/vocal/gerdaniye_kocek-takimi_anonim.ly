@@ -457,7 +457,7 @@ MelodyForm = {
   \beyogluSon
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % tavladaBesler
     Tav -- la -- da bes -- ler -- ler __ bir __ sa -- çı du -- ru __ ah __
@@ -493,11 +493,11 @@ lyricsOne={
   }
 }
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \line {
     \pad-to-box #'(0 . 58) #'(0 . 0)
@@ -591,7 +591,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
@@ -603,7 +603,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
