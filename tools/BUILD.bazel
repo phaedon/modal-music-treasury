@@ -1,0 +1,5 @@
+# The build of each folder of scores runs this. See score_folder in site/defs.bzl.
+exports_files(
+    ["check_names.py"],
+    visibility = ["//scores:__subpackages__"],
+)

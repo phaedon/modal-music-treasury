@@ -75,7 +75,7 @@ the shared library as `lib/makam-includes.ily`.
 | `fonts/` | [Dragomuse Rik'a](fonts/dragomuse-rika/README.md), for Ottoman Turkish text, and [two fonts](#greek-text) of the Greek Font Society |
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
-| `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
+| `tools/` | The score formatter, the check of variable names, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
 | `docs/` | Images for this README |
 
 The library:
@@ -181,6 +181,9 @@ digits, so write numbers out. Use the same words in every score:
 Leave out what the score doesn't need, such as an empty verse.
 
 A `\new Voice` has the same name as the variable in it, such as `"melodyForm"`.
+
+The build checks this with `tools/check_names.py`. It only notices words that are run together,
+as in `hanethree`, if they are in the list at the top of that file.
 
 ### Header, barlines and questions
 
