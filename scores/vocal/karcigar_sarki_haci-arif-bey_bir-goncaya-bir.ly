@@ -100,7 +100,7 @@ MelodyForm = {
 }
 
 % The source has no slurs. Each _ is a note that holds the syllable before it.
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % birGoncaya
     Bir gon -- ca -- ya __ _ _ _ bir __ _
@@ -137,7 +137,7 @@ lyricsOne={
 
 % The syllables as the source spells them, with its vowel signs. They run from left to right
 % with the notes.
-lyricsTwo={
+verseOneOttoman={
   \new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" {
     % birGoncaya
     بر غون جه يه _ _ _ بر _
@@ -172,9 +172,9 @@ lyricsTwo={
   }
 }
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \OttomanVerses {
     \OttomanVerse "Bir goncaya bir hâra nigâh eyledi bülbül" "بر غنجه يه بر خاره نگاه ايلدى بلبل"
@@ -226,7 +226,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseOneOttoman \verseThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
@@ -238,7 +238,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

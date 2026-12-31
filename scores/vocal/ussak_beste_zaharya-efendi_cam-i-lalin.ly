@@ -68,7 +68,7 @@ MelodyForm = {
   \aranagme \bar "|."
 }
 
-lyricsOne = {
+verseOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % camiLalin
     Ah câ -- mı lâ -- lin su su sun sun pe -- yâ pey pey
@@ -83,7 +83,7 @@ lyricsOne = {
   }
 }
 
-LyricsPrint = \markup {
+poem = \markup {
   \fill-line {
     \column {
       \null
@@ -132,14 +132,14 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \lyricsOne
+        \verseOne
       >>
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/32) }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%

@@ -86,7 +86,7 @@ MelodyForm = {
   \aranagme \bar "|."
 }
 
-lyricsOne = {
+verseOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % canaRakibi
     Câ -- nâ ra -- kî -- bi han -- dân e -- der -- sin \MySkip #16
@@ -99,7 +99,7 @@ lyricsOne = {
   }
 }
 
-lyricsTwo = {
+verseTwo = {
   \new Lyrics \lyricsto "MelodyForm" {
     % canaRakibi
     \MySkip #26
@@ -109,7 +109,7 @@ lyricsTwo = {
   }
 }
 
-LyricsPrint = \markup {
+poem = \markup {
   \vspace #1.5
   \column {
     \fill-line {
@@ -159,14 +159,14 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \lyricsOne \lyricsTwo
+        \verseOne \verseTwo
       >>
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%

@@ -97,7 +97,7 @@ MelodyForm = {
   \denize
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % buGece
     Bu ge -- ce çam -- lar -- da kal -- sak __ ne o -- lur
@@ -112,11 +112,11 @@ lyricsOne={
   }
 }
 
-lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \line {
     \pad-to-box #'(0 . 58) #'(0 . 0)
@@ -171,7 +171,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo \lyricsThree
+        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
@@ -183,7 +183,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

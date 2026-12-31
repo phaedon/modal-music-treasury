@@ -142,7 +142,7 @@ MelodyForm = {
   \birYanaSen
 }
 
-lyricsOne={
+verseOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % eyGaziler
     Ey gâ -- zi -- ler __ yol gö -- rün -- dü __
@@ -163,13 +163,13 @@ lyricsOne={
   }
 }
 
-lyricsTwo={
+verseTwo={
   \new Lyrics \lyricsto "MelodyForm" {
     % eyGaziler
     \repeat unfold 15 { \skip 1 }
     % daglarTaslar
     u -- çan kuş -- lar __ da -- ya -- na --
-    % The next line has words only in lyricsOne, so the extender doesn't go on there.
+    % The next line has words only in verseOne, so the extender doesn't go on there.
     \once \override LyricExtender.after-line-breaking =
     #(lambda (grob)
        (unless (unbroken-or-first-broken-spanner? grob)
@@ -186,7 +186,7 @@ lyricsTwo={
   }
 }
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #0.5
   \line {
     \pad-to-box #'(0 . 51) #'(0 . 0)
@@ -248,7 +248,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \lyricsOne \lyricsTwo
+        \verseOne \verseTwo
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>
@@ -260,7 +260,7 @@ UsulFormMidi = {}
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
