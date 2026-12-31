@@ -136,15 +136,8 @@ UsulFormMidi = \repeat unfold 15 {
 LyricsPrint = \markup {}
 
 \paper {
-  ragged-last-bottom = ##t %t is default
-  %system-system-spacing.padding = #1 % default
-  %system-system-spacing.basic-distance = #12 % default
+  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #16
-  score-system-spacing =
-  #'((basic-distance . 12)
-     (minimum-distance . 6)
-     (padding . 1)
-     (stretchability . 12))%}
 }
 
 \book {

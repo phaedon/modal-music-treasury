@@ -103,7 +103,8 @@ MelodyForm = {
 }
 
 \paper {
-  ragged-last-bottom = ##t %t is default
+  ragged-last-bottom = ##t
+  system-system-spacing.basic-distance = #12
 }
 
 \book {

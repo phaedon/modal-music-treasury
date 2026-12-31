@@ -171,13 +171,8 @@ UsulFormMidi = \repeat unfold 8 {
 }
 
 \paper {
-  ragged-last-bottom = ##t %t is default
+  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #12
-  score-system-spacing =
-  #'((basic-distance . 12)
-     (minimum-distance . 6)
-     (padding . 1)
-     (stretchability . 12))
 }
 
 \book {
