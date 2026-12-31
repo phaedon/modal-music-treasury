@@ -28,19 +28,19 @@ faldaBorgund = \relative c'' {
   \bar "|."
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   s8*24 \break
   s8*27
 }
 
-MelodyForm = {
+melodyForm = {
   \key bfc \segah
   \faldaBorgund
 }
 
-LyricsOne = \new Lyrics \lyricsto "MelodyForm" {
+verseOne = \new Lyrics \lyricsto "melodyForm" {
   \lyricmode {
     Fald -- a -- borg -- und beið ei hjá
     bár -- u torg -- i __ leng -- ur. __
@@ -49,7 +49,7 @@ LyricsOne = \new Lyrics \lyricsto "MelodyForm" {
   }
 }
 
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #2
   \line {
     \pad-to-box #'(0 . 58) #'(0 . 0)
@@ -126,22 +126,22 @@ LyricsPrint = \markuplist {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" <<
+          \StaffOverrides \melodyForm
         >>
-        \LyricsOne
+        \verseOne
       >>
     >>
     \layout {
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
