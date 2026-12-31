@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-haneone = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   c'4 d d8 efb16 fb efb d c8 d8. c16 bfc8 c d efb fb g16 a fb8
   efb d c fb16 efb d8~ d c8 c8. bfc16 bfc8. a16 a4. c8 bfc8. a16 g4 d'8. c16
@@ -27,17 +27,17 @@ teslim = \relative c' {
   c8~ c c16 bfc bfc8. a16 a c bfc a
 }
 
-Haneyetwo = \relative c' {
+haneyeTwo = \relative c' {
   \MyVolta \markup {"II. Hâneye ve Karar"}
   a'4. e'16 f e d c bfc a4-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-Haneyethree = \relative c' {
+haneyeThree = \relative c' {
   \MyVoltaNext \markup {"III." \HaneyeText}
   a'4. g'8 fb a g4
 }
 
-Haneyefour = \relative c' {
+haneyeFour = \relative c' {
   \MyVoltaNext \markup {"IV." \HaneyeText}
   a'4. g'8 fb g a4
 }
@@ -48,7 +48,7 @@ karar = \relative c' {
   r4-\MyRehearse #'(-2.0 . -2.0) "(Fine)" \MyVoltaOff
 }
 
-hanetwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   g'4 a a d8 e e4 e16 g fb g e4 \tupletUp \tuplet 3/2 {g8 fb g}
   e8 f d e c8. bfc16 a4 r8 g'8~ g g16 fb fb8. e16 d4 d8. e16 fb8 g a16 g fb g a4
@@ -60,7 +60,7 @@ hanetwo = \relative c' {
 
 }
 
-hanethree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   r4 fb'8 g g2 g8 a g fb e fb g4 c,8 g'4 a8 g8. f16 efc8 g f g16
   a g f efc8 g16 f efc db efc8 f efc4 c8. db16 efc8 f g a g c4 bfk16 a a g g fb
@@ -72,7 +72,7 @@ hanethree = \relative c' {
 
 }
 
-hanefour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." ""
   r4 fb'8 g a4. c8 c8. bfk16 bfk8. a16 a8. g16 g8. fb16 fb8.
   efb16 efb8. d16 g fb efb d c4 c16 d c bfc c a bfc g a4 r g8 bfc4 d8 c8. bfc16
@@ -101,22 +101,22 @@ TheBreaks = { }
 MelodyForm = {
   \CifteDuyek
   \key a \karcigar
-  \haneone \bar "||" \SectionBreak
+  \haneOne \bar "||" \SectionBreak
   \teslim
-  \Haneyetwo \bar "|."
-  \Haneyethree \bar "|."
-  \Haneyefour \bar "|."
+  \haneyeTwo \bar "|."
+  \haneyeThree \bar "|."
+  \haneyeFour \bar "|."
   \karar \bar "|." \SectionBreak
-  \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar "||" \SectionBreak
-  \hanefour \bar "||"
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -128,18 +128,18 @@ MelodyFormMidi = {
   \CifteDuyek
   \key a \karcigar
   \tempo 4=70
-  \haneone
+  \haneOne
   \teslim
-  \Haneyetwo
-  \hanetwo
+  \haneyeTwo
+  \haneTwo
   \teslim
-  \Haneyethree
-  \hanethree
+  \haneyeThree
+  \haneThree
   \teslim
-  \Haneyefour
-  \hanefour
+  \haneyeFour
+  \haneFour
   \teslim
-  \Haneyetwo
+  \haneyeTwo
 }
 
 UsulFormMidi = \repeat unfold 24 {
@@ -174,7 +174,7 @@ UsulFormMidi = \repeat unfold 24 {
       \new Voice = "MelodyForm" {
         \transpose g g { \StaffOverrides \MelodyForm }
       }
-      \LyricsOne \LyricsTwo \LyricsThree
+      \lyricsOne \lyricsTwo \lyricsThree
     >>
     \layout {
     }

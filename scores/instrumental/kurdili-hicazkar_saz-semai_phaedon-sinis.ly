@@ -9,7 +9,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-haneone = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   g''4 f8 g4 c16 bfk afk bfk g4 r8
   d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d \break
@@ -25,7 +25,7 @@ teslim = \relative c' {
   g8 efk'16 d c8 bfk16 d c d bfk afk afk g g4 r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-hanetwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   g''4 bfc16 c bfc afb g fb g8 afb g fb efb
   afb4. fb4 g efb r8 \break
@@ -33,7 +33,7 @@ hanetwo = \relative c' {
   g16 afb bfc c d bfc c8. d16 efc f efc f g4 r8-\MySegno #'(-0.0 . -0.0)
 }
 
-hanethree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   bfk''4 afk16 g g4 c16 bfk afc bfk c8 dfb efc
   f8. g16 efc dfb c8. bfk16 dfb16 c bfk a bfk4 r8 \break
@@ -41,7 +41,7 @@ hanethree = \relative c' {
   f4 d8 efc16 f efc8 f16 g f8 g4 r8-\MySegno #'(-0.0 . -0.0)
 }
 
-hanefour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." \SenginSemaiText
 
   \repeat volta 2 {
@@ -65,19 +65,19 @@ TheBreaks = { }
 MelodyForm = {
   \AksakSemai
   \key g \kurdilihicazkar
-  \haneone \bar "||" \SectionBreak
+  \haneOne \bar "||" \SectionBreak
   \teslim \bar "|." \SectionBreak
-  \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar "||" \SectionBreak \pageBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak \pageBreak
   \SenginSemai
-  \hanefour \bar "||"
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -90,16 +90,16 @@ MelodyFormMidi = {
   \AksakSemai
   \key g \kurdilihicazkar
   \tempo 4=60
-  \haneone
+  \haneOne
   \teslim
-  \hanetwo
+  \haneTwo
   \teslim
-  \hanethree
+  \haneThree
   \teslim
 
   \SenginSemai
   \tempo 4=70
-  \hanefour
+  \haneFour
 
   \AksakSemai
   \tempo 4=60
@@ -158,7 +158,7 @@ UsulFormMidi = {
           \StaffOverrides
           \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

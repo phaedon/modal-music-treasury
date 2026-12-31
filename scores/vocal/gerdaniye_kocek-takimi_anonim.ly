@@ -8,32 +8,32 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% Between \Saz and \Soz the instruments play alone or a syllable is held, so the
-% notes take no words. \Saz goes after the note that carries the last syllable.
-Saz = \melisma
-Soz = \melismaEnd
+% Between \saz and \soz the instruments play alone or a syllable is held, so the
+% notes take no words. \saz goes after the note that carries the last syllable.
+saz = \melisma
+soz = \melismaEnd
 
 % A circled section letter, with a remark after it
-Harf = #(define-event-function (letter remark) (string? string?)
+harf = #(define-event-function (letter remark) (string? string?)
           #{ ^\markup { \circle \bold \small #letter \italic \small #remark } #})
-Sazlar = _\markup \italic \small "(sazlar)"
+sazlar = _\markup \italic \small "(sazlar)"
 
 % The small dashed notes of the Kasab havası, which are optional
-UfakFa = { \Saz \teeny fb16] \normalsize \Soz }
+ufakFa = { \saz \teeny fb16] \normalsize \soz }
 
 % The last three eighths of a bar beamed together, as in the source
-AksakUc = { \Aksak \set Timing.beatStructure = 2,2,2,3 }
-DevriTuranUc = { \DevriTuran \set Timing.beatStructure = 2,2,3 }
+aksakUc = { \Aksak \set Timing.beatStructure = 2,2,2,3 }
+devriTuranUc = { \DevriTuran \set Timing.beatStructure = 2,2,3 }
 
 tavladaBesler = \relative c'' {
   % Source page 1
   \tempo 4 = 76
   \autoBeamOff
-  \Saz d2 g,16[( a bfc c] d[ e! f! g)] \bar "||"
-  f16[( e f8)] \Soz f-\Harf "B" "(bir kişi) (Destan, Adana)" f f f f4 |
-  g16[ \Saz f!( e g] f32[ g] f8 e16) \Soz g8.[( f!16] efk[ d efk8-.)] |
-  g8 g g2 bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r fb-\Harf "C" "" g a a |
+  \saz d2 g,16[( a bfc c] d[ e! f! g)] \bar "||"
+  f16[( e f8)] \soz f-\harf "B" "(bir kişi) (Destan, Adana)" f f f f4 |
+  g16[ \saz f!( e g] f32[ g] f8 e16) \soz g8.[( f!16] efk[ d efk8-.)] |
+  g8 g g2 bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r fb-\harf "C" "" g a a |
   a4 c16[( bfk a g] fb8 efb4 d8) |
   d8 g \slashedGrace g8 fb8[( efb)] \slashedGrace fb8 efb8( d4.) \bar "||"
 }
@@ -41,7 +41,7 @@ tavladaBesler = \relative c'' {
 aranagmeA = \relative c'' {
   \tempo 4 = 84
   \autoBeamOn
-  \Soz d4.(-\Harf "A′" "(aranağme)" \Sazlar \Saz g8) fb( efb) d( c) |
+  \soz d4.(-\harf "A′" "(aranağme)" \sazlar \saz g8) fb( efb) d( c) |
   bfc( c) d( efb) fb( d) efb( c) |
   d8.( efb16) fb8( g) fb( efb) d( c) |
   g'8.( fb16) efb8( g) fb( d) efb( c) |
@@ -54,10 +54,10 @@ aranagmeA = \relative c'' {
 
 adanaIcinde = \relative c'' {
   \autoBeamOff
-  f16[( e f8-.)] \Soz f-\Harf "B" "(bir kişi)" f f f f4 |
-  g16[( \Saz f! e g] f32[ g] f8 e16) \Soz g8.[( fb16] efb[ d efb8-.)] |
-  g8 g g2 bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r d-\Harf "C′" "" efb efb efb |
+  f16[( e f8-.)] \soz f-\harf "B" "(bir kişi)" f f f f4 |
+  g16[( \saz f! e g] f32[ g] f8 e16) \soz g8.[( fb16] efb[ d efb8-.)] |
+  g8 g g2 bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r d-\harf "C′" "" efb efb efb |
   efb8 efb d16[( efb fb efb] d8 efb4 d8) |
   d8 g fb[( efb)] \slashedGrace fb8 efb8( d4.) |
 }
@@ -65,9 +65,9 @@ adanaIcinde = \relative c'' {
 aranagmeD = \relative c'' {
   \tempo 8 = 192
   \autoBeamOn
-  \Soz
+  \soz
   << { \voiceOne d8 d\rest } \new Voice { \voiceTwo d4 } >> \oneVoice
-  \Saz d8-\Harf "D" "(aranağme)" \Sazlar d d r d-. d-. d-. |
+  \saz d8-\harf "D" "(aranağme)" \sazlar d d r d-. d-. d-. |
   d8 r d d d r g-. g-. g-. |
   fb4 g a a8-. a-. a-. |
   a4-. bfk8 a g4-. a8-. b!-. c-. |
@@ -98,7 +98,7 @@ aranagmeD = \relative c'' {
 beyogluBir = \relative c'' {
   \autoBeamOff
   d4. r8 g,16[( a bfc c] d[ e! f! g)] \bar "||"
-  f16[( e f8-.)] \Soz f-\Harf "E" "" f a16[( g f e] d4) |
+  f16[( e f8-.)] \soz f-\harf "E" "" f a16[( g f e] d4) |
   d8 e4( d8) \slashedGrace e8 d8( c4 bfc8) |
   bfc16[( f'!)] e[( d)] d8[( c16 bfc)] \slashedGrace c8 bfc8( a4.) \bar "||"
 }
@@ -107,7 +107,7 @@ aranagmeF = \relative c'' {
   \tempo 4 = 80
   \autoBeamOn
   \repeat volta 2 {
-    \Soz a4-\Harf "F" "(aranağme)" \Sazlar \Saz bfc bfc8( g) a( bfc) |
+    \soz a4-\harf "F" "(aranağme)" \sazlar \saz bfc bfc8( g) a( bfc) |
     c8[( d16 e d8 c]) bfc8.( a16 g4) |
     r16 a( bfc c) d( efb fb a) \slashedGrace a8 g8.( fb16) fb( efb efb d) |
   }
@@ -126,10 +126,10 @@ aranagmeF = \relative c'' {
 
 yalcinKayalar = \relative c'' {
   \autoBeamOff
-  f16[( e f8-.)] \Soz f-\Harf "B" "(bir kişi)" f f f f4 |
-  g16[( \Saz f! e g] f32[ g] f8[ e16)] \Soz g8.[( f16] efb[ d efb8-.)] |
-  g8 g g2 bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r fb-\Harf "C″" "" g g g |
+  f16[( e f8-.)] \soz f-\harf "B" "(bir kişi)" f f f f4 |
+  g16[( \saz f! e g] f32[ g] f8[ e16)] \soz g8.[( f16] efb[ d efb8-.)] |
+  g8 g g2 bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r fb-\harf "C″" "" g g g |
   g4 g16[( fb g a] fb4. efb8) |
   d8 g fb[( efb)] \slashedGrace fb8 efb8( d4.) \bar "||"
 }
@@ -137,7 +137,7 @@ yalcinKayalar = \relative c'' {
 aranagmeG = \relative c'' {
   \tempo 8 = 192
   \autoBeamOn
-  \Soz d4-.-\Harf "G" "(aranağme)" \Sazlar \Saz d-. d8 d d |
+  \soz d4-.-\harf "G" "(aranağme)" \sazlar \saz d-. d8 d d |
   d4-. d-. d8 d d \bar ".|:-|"
   c4-. bfc8( c) d4( c8) |
   d8[( efb d efb)] fb4( efb8) |
@@ -192,52 +192,52 @@ aranagmeG = \relative c'' {
 isteGeldi = \relative c'' {
   \autoBeamOff
   d4. r8 g,16[( a bfc c] d[ e! f! g)] |
-  f16[( e f8-.)] \Soz f-\Harf "B" "(bir kişi)" f f f f4 |
-  g16[( \Saz f! e g] f32[ g] f8 e16) \Soz g8.[( fb16)] efb[( d efb8-.)] |
-  g8 g4.( g4) bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r d-\Harf "C" "" efb efb efb |
+  f16[( e f8-.)] \soz f-\harf "B" "(bir kişi)" f f f f4 |
+  g16[( \saz f! e g] f32[ g] f8 e16) \soz g8.[( fb16)] efb[( d efb8-.)] |
+  g8 g4.( g4) bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r d-\harf "C" "" efb efb efb |
   efb8 efb d16[( efb fb efb] d8 efb4 d8) |
   d8 g fb[( efb)] \slashedGrace fb8 efb8( d4.) |
 }
 
 kasabHavasi = \relative c'' {
-  d2-\Harf "A" "(Kasab havası)" c4 d |
-  d4.( c8) g'8.[ \UfakFa a8.[ \UfakFa |
-  g4( \Saz \teeny fb8[ \normalsize efc)] \Soz f!4 efc8[( d)] |
+  d2-\harf "A" "(Kasab havası)" c4 d |
+  d4.( c8) g'8.[ \ufakFa a8.[ \ufakFa |
+  g4( \saz \teeny fb8[ \normalsize efc)] \soz f!4 efc8[( d)] |
   c4 d d4.( c8) |
-  g'8.[ \UfakFa a8.[ \UfakFa g4( \Saz \teeny fb8[ \normalsize efc)] \Soz |
-  fb4 efc8[( d)] c4-\Harf "B" "" d8[( efc)] |
-  f2( \Saz f8 efc4. | efb4. d16[ c] c2) |
+  g'8.[ \ufakFa a8.[ \ufakFa g4( \saz \teeny fb8[ \normalsize efc)] \soz |
+  fb4 efc8[( d)] c4-\harf "B" "" d8[( efc)] |
+  f2( \saz f8 efc4. | efb4. d16[ c] c2) |
   \autoBeamOn
-  \Soz efb16(-\Harf "C" "(aranağme)" \Sazlar \Saz d c8-.)
+  \soz efb16(-\harf "C" "(aranağme)" \sazlar \saz d c8-.)
   % Source page 4
   efb16( d c8-.) c4-. g-. |
   efb'16( d c8-.) efb16( d c8-.) c4-. g'-. |
   efb16( d c8-.) efb16( d c8-.) c4-. g-. |
   bfc8[( c) d( efb)] fb4 efb16( d c8-.) |
   \autoBeamOff
-  d2( d8[ c)] \Soz bfc-\Harf "B′" "" c |
+  d2( d8[ c)] \soz bfc-\harf "B′" "" c |
   d8 d4. d8 g[( fb efb)] |
   \slashedGrace fb8 efb8 d4. d r8 \bar ".|:-|"
   \autoBeamOn
-  \Saz fb8(-\Harf "D" "(aranağme)" \Sazlar g16 a) fb8.( efb16) d( efb d efb) fb8.( efb16) |
+  \saz fb8(-\harf "D" "(aranağme)" \sazlar g16 a) fb8.( efb16) d( efb d efb) fb8.( efb16) |
   fb8( g16 a) g( fb efb8) efb16( d c8-.) d4-. \bar ":..:"
   \autoBeamOff
-  d2 \Soz c4-\Harf "A" "" d |
-  d4.( c8) g'8.[ \UfakFa a8.[ \UfakFa |
-  g4( \Saz \teeny fb8[ \normalsize efc)] \Soz f!4 efc8[( d)] |
+  d2 \soz c4-\harf "A" "" d |
+  d4.( c8) g'8.[ \ufakFa a8.[ \ufakFa |
+  g4( \saz \teeny fb8[ \normalsize efc)] \soz f!4 efc8[( d)] |
   c4 d d4.( c8) |
-  g'8.[ \UfakFa a8.[ \UfakFa g4( \Saz \teeny fb8[ \normalsize efc)] \Soz |
-  f!4 e8[( d)] c4-\Harf "B" "" d8[( e)] |
-  f2( \Saz f8 efc4. | efb4. d16[ c] c4.) r8 |
+  g'8.[ \ufakFa a8.[ \ufakFa g4( \saz \teeny fb8[ \normalsize efc)] \soz |
+  f!4 e8[( d)] c4-\harf "B" "" d8[( e)] |
+  f2( \saz f8 efc4. | efb4. d16[ c] c4.) r8 |
   \autoBeamOn
-  \Soz g'4-\Harf "C′" "(aranağme)" \Sazlar \Saz fb8( efb) fb( g) efb16( d c8-.) |
+  \soz g'4-\harf "C′" "(aranağme)" \sazlar \saz fb8( efb) fb( g) efb16( d c8-.) |
   g'4 fb8( efb) fb( g) efb16( d c8-.) |
   g'4 fb8( efb) fb4 g |
   g4 fb8( efb) fb( g) efb16( d c8-.) |
   bfc8[( c) d( efb)] fb4 efb16( d c8-.) |
   \autoBeamOff
-  d2( d8[ c)] \Soz bfc-\Harf "B′" "" c |
+  d2( d8[ c)] \soz bfc-\harf "B′" "" c |
   d8 d4. d8-. g[( fb efb)] |
   \slashedGrace fb8
   \set melismaBusyProperties = #'(melismaBusy)
@@ -248,7 +248,7 @@ kasabHavasi = \relative c'' {
 
 aranagmeH = \relative c'' {
   \autoBeamOn
-  \Saz d8-.(-\Harf "H" "(aranağme)" \Sazlar c16 bfc) bfc( a g8-.) bfc16( c d c) d8-.( g-.) |
+  \saz d8-.(-\harf "H" "(aranağme)" \sazlar c16 bfc) bfc( a g8-.) bfc16( c d c) d8-.( g-.) |
   d8-.( c16 bfc) bfc( a g8-.) bfc16( c d c) d4 \bar ":..:"
   d8.( c16) d8( g) g8.( f!16) f8( efc) |
   d8.[( c16) d8( g)] g8.( f!16) f8( efc) \bar "||"
@@ -261,7 +261,7 @@ aranagmeH = \relative c'' {
 
 beyogluIki = \relative c'' {
   \autoBeamOff
-  f16[( e f8-.)] \Soz f-\Harf "E" "(bir kişi)" f a16[( g f e] d4) |
+  f16[( e f8-.)] \soz f-\harf "E" "(bir kişi)" f a16[( g f e] d4) |
   d8 e4( d8) \slashedGrace e8 d8( c4 bfc8) |
   bfc16[( f'!)] e[( d)] d8[( c16 bfc)] \slashedGrace c8 bfc8( a4.) |
 }
@@ -269,7 +269,7 @@ beyogluIki = \relative c'' {
 aranagmeI = \relative c'' {
   \tempo 4 = 84
   \autoBeamOn
-  \Soz a4.(-\Harf "I" "(aranağme)" \Sazlar \Saz g8) a[( g) c( bfc)] |
+  \soz a4.(-\harf "I" "(aranağme)" \sazlar \saz g8) a[( g) c( bfc)] |
   a4.( g8) a4 e' |
   d8[( e16 f! e8 d)] e( c) d( bfc) |
   c8( g) a( bfc) c( bfc) c r |
@@ -278,7 +278,7 @@ aranagmeI = \relative c'' {
   d8( c4 bfc8) c( a) bfc( g) |
   a4. a8 a r a r |
   % Source page 5
-  a4.(-\Harf "I" "" g8) c( bfc16 c) d8( c16 bfc) |
+  a4.(-\harf "I" "" g8) c( bfc16 c) d8( c16 bfc) |
   c16( bfc a4 g8) a4 e' |
   d8[( e16 f! e8 d)] e( c) d( bfc) |
   c8( g) a( bfc) c( bfc) c r |
@@ -286,7 +286,7 @@ aranagmeI = \relative c'' {
   bfk16( a g8) f!( e) d( c) a'16( g f e) |
   d8( c4 bfc8) c( a) bfc( g) |
   a4. a8 a r a r \bar "||"
-  g'4.(-\Harf "J" "" fb8) g( fb) g( a) |
+  g'4.(-\harf "J" "" fb8) g( fb) g( a) |
   bfk16( a g8) fb( efb) d( c) g'4 |
   a16( g fb8-.) g16( fb efb8-.) fb16( efb d8-.) efb16( d c8-.) |
   fb8[( g16 a g8 fb)] efb[( d) c( bfc)] |
@@ -300,7 +300,7 @@ aranagmeK = \relative c'' {
   \tempo \markup \concat {
     \small \rhythm { 4.~ 4 } \override #'(font-series . normal) " = 40"
   }
-  a4.-\Harf "K" "(aranağme)" a4 a a4. \bar "||"
+  a4.-\harf "K" "(aranağme)" a4 a a4. \bar "||"
   a4-. c8( c4-.) bfc a( a8) |
   a4 c8( c4-.) bfc a( a8) |
   a4 e'8( e4-.) d c( bfc8) |
@@ -309,7 +309,7 @@ aranagmeK = \relative c'' {
   g4 c8( c4-.) bfc e( e8) |
   d4 c8( bfc4-.) bfc d( d8) |
   a4 a8( a4) a a( a8) \bar ":..:"
-  a4(-\Harf "L" "" g8) a( bfc) c4 d( e8) |
+  a4(-\harf "L" "" g8) a( bfc) c4 d( e8) |
   a,4( g8) a( bfc) c4 d( efb8) |
   efk4 d8( c4-.) fb efk8( d4-.) |
   a'4 g8( fb4-.) efb( d8) c4-. |
@@ -322,29 +322,29 @@ cifteTabanca = \relative c'' {
   \tempo 4 = 76
   \autoBeamOff
   a2 g16[( a bfc c] d[ e f! g)] |
-  f16[( e f8-.)] \Soz f-\Harf "B" "" f f f f4 |
-  g16[( \Saz f! e g] f32[ g] f8[ e16)] \Soz g8.[( fb16] efb[ d efb8)] |
-  g8 g g2 bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r d-\Harf "C" "" efb efb efb |
+  f16[( e f8-.)] \soz f-\harf "B" "" f f f f4 |
+  g16[( \saz f! e g] f32[ g] f8[ e16)] \soz g8.[( fb16] efb[ d efb8)] |
+  g8 g g2 bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r d-\harf "C" "" efb efb efb |
   efb4 d16[( efb fb efb] d8 efb4 d8) |
   d8 \slashedGrace a'8 g fb[( efb)] \slashedGrace fb8 efb8( d4.) \bar "||"
 }
 
 cirpanHavasi = \relative c'' {
   \autoBeamOn
-  \Soz d4.(-\Harf "M" "Aksak (Çırpan havası)" \Sazlar \Saz d8) d4 d( d8) \bar "||"
+  \soz d4.(-\harf "M" "Aksak (Çırpan havası)" \sazlar \saz d8) d4 d( d8) \bar "||"
   bfc8( c) d( efc) c4-. g'8( f! efc) |
   efc8( d) d( c) c( bfc) bfc( a g) |
   bfc8( c) d( efc) c4-. g'8( f! efc) |
   d4.( c8) bfc( c) d4. \bar ":|."
   % Source page 6
-  f!4.(-\Harf "M′" "" gfc8) f( efc) d4( efc8) |
+  f!4.(-\harf "M′" "" gfc8) f( efc) d4( efc8) |
   f!16( efc d8) efc( f) efc( d) c4. |
   bfc8( c) d( efc) c4-. g'8( f! efc) |
   efc8( d) d( c) c( bfc) bfc( a g) |
   bfc8( c) d( efc) c4-. g'8( f! efc) |
   efc8( d) d( c) bfc( c) d4. |
-  c8(-\Harf "M″" "" bfc) c( d) c( bfc) a( g a) |
+  c8(-\harf "M″" "" bfc) c( d) c( bfc) a( g a) |
   \slashedGrace c8 bfc8( a) bfc( c) bfc( a) g( a bfc) |
   c8( bfc) c( d) c( bfc) bfc( g a) |
   bfc8.[( a16 bfc8 c)] bfc( a) g4. |
@@ -356,10 +356,10 @@ nazliYarden = \relative c'' {
   \tempo 4 = 76
   \autoBeamOff
   d4. r8 g,16[( a bfc c] d[ e f! g)] |
-  f16[( e f8-.)] \Soz f-\Harf "B" "" f f f f4 |
-  g16[( \Saz f! e g] f32[ g] f8 e16) \Soz g8.[( fb16] efb[ d efb8-.)] |
-  g8 g g2 bfk16[( \Saz a g fb] | efb4. d16[ c] c2) |
-  \Soz efb16[( d c bfc] c8) r d-\Harf "C" "" efb efb efb |
+  f16[( e f8-.)] \soz f-\harf "B" "" f f f f4 |
+  g16[( \saz f! e g] f32[ g] f8 e16) \soz g8.[( fb16] efb[ d efb8-.)] |
+  g8 g g2 bfk16[( \saz a g fb] | efb4. d16[ c] c2) |
+  \soz efb16[( d c bfc] c8) r d-\harf "C" "" efb efb efb |
   efb4 d16[( efb fb efb] d8 efb4 d8) |
   d8 g \slashedGrace g8 fb[( efb)] efb8( d4.) \bar "||"
 }
@@ -367,14 +367,14 @@ nazliYarden = \relative c'' {
 tekfurdagiHavasi = \relative c'' {
   \tempo 8 = 192
   \autoBeamOn
-  \Soz d4-\Harf "A" "(Tekfurdağı havası)" \Sazlar \Saz d fb8( g) a4. \bar "||"
+  \soz d4-\harf "A" "(Tekfurdağı havası)" \sazlar \saz d fb8( g) a4. \bar "||"
   a4 a g8( fb) a( g fb) |
   e!4.( d8) fb( g) a4 bfc8 |
   c16( bfc c d) bfc8( a) g( fb) a( g fb) |
   e4.( d8) e( fb) g( a bfk) |
   a8[( g f! e)] d( c) bfc( c d) \bar ":..:"
   a4 a fb'8( g) a4 a8 \bar "||"
-  a,4-\Harf "B" "" a g d'8( c e) \bar "||"
+  a,4-\harf "B" "" a g d'8( c e) \bar "||"
   \slashedGrace e8 d8( c4 bfc8) a( g) e'( fb g) |
   a8( g) f!( e) d( c) bfc( c d) |
   a4 a d8( e) f!4( f8) |
@@ -387,23 +387,23 @@ tekfurdagiHavasi = \relative c'' {
   g16( fb g a)
   % Source page 7
   fb8( efb) d( c) bfc( c d) \bar ".|:-|"
-  a4-\Harf "B′" "" a g \slashedGrace e'!8 d8( c e) |
+  a4-\harf "B′" "" a g \slashedGrace e'!8 d8( c e) |
   \slashedGrace e8 d8( c4 bfc8) a( g) d'( c e) |
   d8( c4 bfc8) a( g) e'( fb g) |
   a8( g) f!( e) d( c) bfc( c d) \bar ":|."
 }
 
 kinaHavasi = \relative c'' {
-  a4-\Harf "A" "(Kına havası)" _\markup \italic \small "(aksak)" a bfc8( c) d4( efc8) |
+  a4-\harf "A" "(Kına havası)" _\markup \italic \small "(aksak)" a bfc8( c) d4( efc8) |
   f!16( efc f g) f8( efc) d( c) g'( f a) |
   g4 g bfc,8( c) d4( efc8) |
   fb16[( efc f! g] f8 efc) d( c) g'( f a) |
   g4 g bfc,8( c) d4( efc8) |
   f!16( efc f g) f8( efc) d( c) f( efc g) \bar "||"
-  d4-\Harf "B" "" d d g8( f! a) |
+  d4-\harf "B" "" d d g8( f! a) |
   g8 f!4 efc8 d( c) c'( bfk a) |
   g8 f!4 efc8 d( efc) f( efc g) \bar ":..:"
-  d4-\Harf "C" "" d d8( efc) f!( efc d) |
+  d4-\harf "C" "" d d8( efc) f!( efc d) |
   c8( bfc) a( g) bfc( c) d( efc f!) |
   d4 d d8( efc) f!( efc d) |
   c8( bfc) a( g) bfc( c) d( efc f!) |
@@ -412,9 +412,9 @@ kinaHavasi = \relative c'' {
 beyogluSon = \relative c'' {
   \autoBeamOff
   d2 g,16[( a bfc c] d[ e! f! g)] |
-  f16[( e f8-.)] \Soz f-\Harf "E" "" f a16[( g f e] d4) |
-  d8 e4( d8) e16[( d] c4) \Saz bfc8 |
-  \Soz bfc16[( fb')] e[( d)] d8[( c16 bfc)] \slashedGrace c8 bfc8( a4.) |
+  f16[( e f8-.)] \soz f-\harf "E" "" f a16[( g f e] d4) |
+  d8 e4( d8) e16[( d] c4) \saz bfc8 |
+  \soz bfc16[( fb')] e[( d)] d8[( c16 bfc)] \slashedGrace c8 bfc8( a4.) |
   a2(^\markup \italic "son" a4) r \bar "|."
 }
 
@@ -428,13 +428,13 @@ MelodyForm = {
   \tavladaBesler \SectionBreak
   \aranagmeA \SectionBreak
   \adanaIcinde \SectionBreak
-  \AksakUc
+  \aksakUc
   \aranagmeD \SectionBreak
   \Sofyan
   \beyogluBir \SectionBreak
   \aranagmeF \SectionBreak
   \yalcinKayalar \SectionBreak
-  \DevriTuranUc
+  \devriTuranUc
   \aranagmeG \SectionBreak
   \Sofyan
   \isteGeldi \SectionBreak
@@ -446,18 +446,18 @@ MelodyForm = {
   \aranagmeK \SectionBreak
   \Sofyan
   \cifteTabanca \SectionBreak
-  \AksakUc
+  \aksakUc
   \cirpanHavasi \SectionBreak
   \Sofyan
   \nazliYarden \SectionBreak
-  \AksakUc
+  \aksakUc
   \tekfurdagiHavasi \SectionBreak
   \kinaHavasi \SectionBreak
   \Sofyan
   \beyogluSon
 }
 
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % tavladaBesler
     Tav -- la -- da bes -- ler -- ler __ bir __ sa -- çı du -- ru __ ah __
@@ -493,9 +493,9 @@ LyricsOne={
   }
 }
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markuplist {
   \vspace #1
@@ -591,7 +591,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-haneone = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   g''4 a a2 a8 bfc c bfc a4 g8 fb e fb16 g fb e d8 fb g a bfc g4 a4~ a bfc8 c bfc8. a16 g8 a g4 c bfc8. d16 c8 bfc a8. c16 bfc8 a a16 g fb e fb8 g fb g fb e e16 d d cb d8 e d2 c'2 c16 bfc c d c8 bfc bfc16 a bfc c bfc8 a a16 g a bfc a8 g g16 fb e8 fb g fb g fb e r8 d4 e8 d8. c16 bfc8 d c d c bfc fb'16 g a4 g16 fb fb8. e16 d4 e8 f e d cb4 d4~ d e16 d e8 d e16 fb a16 g f16 e e d d cb d4
 }
@@ -18,46 +18,46 @@ teslim = \relative c' {
   g''4 a a8 c bfc a a g4 fb8 a16 g fb e d4 e8 fb g4~ g f8 e a4 g8 f e8. d16 c8 d e g f4 r8 a8 g f f e4 d8 e8. d16 c8 b d c b a c8. b16 a8 gb
 }
 
-teslimfirstending = \relative c' {
+teslimFirstEnding = \relative c' {
   a'8 b c d e fb g a
 }
 
-teslimsecondending = \relative c' {
+teslimSecondEnding = \relative c' {
   a'4 b16 a b8 a2-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-hanetwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   fb'2 g16 a g fb g4 a16 bfc a g a4 r8 c bfc a bfc16 a g fb e4 fb8 g a bfc g4 a4~ a bfc4 r8 e,16 fb g a bfc c bfc a a g a4 r8 d,16 e fb g a bfc a g g fb g4 r8 cb,16 d e fb g a g fb e g fb4 a16 g f f e d d cb d2 r8 fb4 a8 a16 g g fb g4 r8 e4 g8 g16 f f e f4 r8 d4 f8 e f16 g e8 d d8. c16 b8 d c d16 e d f e d c8 d c b fb'16 g a4 g16 fb fb8. e16 d4 e8 f e8. d16 cb4 d4~ d e16 d e8 d8 e16 fb a g f e e d d cb d4-\MySegno #'(-0.0 . -0.0)
 }
 
-hanethree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   g'4 a a bfc c8 d bfc c d e c d e fb d e fb g e fb g a fb g a2 g4 a4~ a g8 fb g4. c8 bfc d c bfc a4. c8 bfc c d e c4 d4~ d r4 c4 d4~ d c8 d e f e d c8 bfc16 a bfc8 c bfc8. d16 c4~ c bfc8 c d e d c bfc16 a g8 a bfc a4 bfc4~ bfc a8 bfc c d c bfc bfc a g fb g4. c8 bfc d c bfc a16 bfc c4 bfc16 a a4. r8-\MySegno #'(-0.0 . -0.0)
 }
 
-hanefourA = \relative c' {
+haneFourA = \relative c' {
   \Hane "IV." ""
   c'2 e4 g f2 r8 a g f f8 e4 d8 d c4 b8 c8. e16 d8 c b16 c a b g4 c2 e4 g f2 r8 a g f f e4 db8 e4 f8 fb
 }
 
-hanefourAfirstending = \relative c' {
+haneFourAFirstEnding = \relative c' {
   g''4. g16 a g f e d c b a g
 }
 
-hanefourAsecondending = \relative c' {
+haneFourASecondEnding = \relative c' {
   g''4. a16 b c4 r4
 }
 
-hanefourB = \relative c' {
+haneFourB = \relative c' {
   c''2. b4 a2 g4. d16 e f4 e d cb8 e d2 r8 e16 fb e8 fb g2 c,2 b2 a4 gb
 }
 
-hanefourBfirstending = \relative c' {
+haneFourBFirstEnding = \relative c' {
   a'8 c b d c e d fb e g fb a g bfc a bfc
 }
 
-hanefourBsecondending = \relative c' {
+haneFourBSecondEnding = \relative c' {
   r8 a'4 b8 c b a gb
   a [b] c [d] e [fb] g [a8]-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
@@ -84,34 +84,34 @@ TheBreaks = { }
 MelodyForm = {
   \Muhammes
   \key a \tahirbuselik
-  \haneone \SectionBreak
+  \haneOne \SectionBreak
   \repeat volta 2 { \teslim }
   \alternative {
-    {\teslimfirstending \bar ":|."}
-    {\teslimsecondending \bar "|."}
+    {\teslimFirstEnding \bar ":|."}
+    {\teslimSecondEnding \bar "|."}
   }  \SectionBreak
 
-  \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar ".|:-||" \SectionBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar ".|:-||" \SectionBreak
 
-  \repeat volta 2 { \hanefourA }
+  \repeat volta 2 { \haneFourA }
   \alternative {
-    {\hanefourAfirstending \bar ":|."}
-    {\hanefourAsecondending \bar ".|:-||"}
+    {\haneFourAFirstEnding \bar ":|."}
+    {\haneFourASecondEnding \bar ".|:-||"}
   } \SectionBreak
 
-  \repeat volta 2 { \hanefourB }
+  \repeat volta 2 { \haneFourB }
   \alternative {
-    {\hanefourBfirstending \bar ":|."}
-    {\hanefourBsecondending \bar "||"}
+    {\haneFourBFirstEnding \bar ":|."}
+    {\haneFourBSecondEnding \bar "||"}
   }
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -123,27 +123,27 @@ MelodyFormMidi = {
   \Muhammes
   \key a \tahirbuselik
   \tempo 4=70
-  \haneone
+  \haneOne
   \teslim
-  \teslimfirstending
-  \teslimsecondending
-  \hanetwo
+  \teslimFirstEnding
+  \teslimSecondEnding
+  \haneTwo
   \teslim
-  \teslimfirstending
-  \teslimsecondending
-  \hanethree
+  \teslimFirstEnding
+  \teslimSecondEnding
+  \haneThree
   \teslim
-  \teslimfirstending
-  \teslimsecondending
-  \hanefourA
-  \hanefourAfirstending
-  \hanefourAsecondending
-  \hanefourB
-  \hanefourBfirstending
-  \hanefourBsecondending
+  \teslimFirstEnding
+  \teslimSecondEnding
+  \haneFourA
+  \haneFourAFirstEnding
+  \haneFourASecondEnding
+  \haneFourB
+  \haneFourBFirstEnding
+  \haneFourBSecondEnding
   \teslim
-  \teslimfirstending
-  \teslimsecondending
+  \teslimFirstEnding
+  \teslimSecondEnding
 }
 
 UsulFormMidi = \repeat unfold 8 {
@@ -183,7 +183,7 @@ UsulFormMidi = \repeat unfold 8 {
       \new Voice = "MelodyForm" {
         \transpose g g { \StaffOverrides \MelodyForm }
       }
-      \LyricsOne \LyricsTwo \LyricsThree
+      \lyricsOne \lyricsTwo \lyricsThree
     >>
     \layout {
     }

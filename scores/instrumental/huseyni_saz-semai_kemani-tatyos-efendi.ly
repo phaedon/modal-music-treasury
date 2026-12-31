@@ -5,9 +5,9 @@
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
 % The source writes the usul in 5/4, not 10/8.
-AksakSemaiQuarters = { \time 5/4 }
+aksakSemaiQuarters = { \time 5/4 }
 
-PartOne = \relative c'' {
+partOne = \relative c'' {
   % Source page 62
   a4 d8 e8.[ d16] e16[ g] fb[ g] e4 c8 |
   d4 e8 c8[ d16 e] d16[ c bfc8] c16[ bfc c d] bfc[ c] |
@@ -15,7 +15,7 @@ PartOne = \relative c'' {
   e8[ fb] a g8.[ fb16] fb8.[ e16] e4. |
 }
 
-PartTwo = \relative c'' {
+partTwo = \relative c'' {
   \repeat volta 2 {
     e4 a8 g8[ fb16 g] e8[ d16 e] c8.[ e16] d16[ e] |
     c8.[ e16] d16[ e] c8 d d8[ c16 bfc] c16[ bfc c d] bfc[ c] |
@@ -29,7 +29,7 @@ PartTwo = \relative c'' {
   }
 }
 
-PartThree = \relative c'' {
+partThree = \relative c'' {
   a4 g'8 fb[ e] d8[ cb16 d] bfc4 bfc8 |
   % The high B is natural here: a hüseyni pentachord on E
   a8[ bfc cb] d[ e fb g] a8.[ b16] g16[ b] |
@@ -38,14 +38,14 @@ PartThree = \relative c'' {
   cb16[ bfc a8] a'16[ g] fb8.[ e16] e16[ fb e d] d4. |
 }
 
-PartFour = \relative c'' {
+partFour = \relative c'' {
   a4 fb'8 g8.[ d16] e8[ fb] g4 fb8 |
   g4 a8 a16[ g a bfc] a[ g f e] f4. |
   fb4 e8 fb[ e fb g] a16[ g fb e] d8 |
   d4 c16[ bfc] a'[ g f e] e[ d d c] d4. |
 }
 
-PartFive = \relative c'' {
+partFive = \relative c'' {
   \repeat volta 2 {
     a4 e' e8.[ d16] c8[ d] e4 \Triplet { d8[ e f] } |
     g8.[ f16] e8.[ d16] c8.[ d16] e8.[ d16] \Triplet { d8[ c bfc] } c8.[ bfc16] |
@@ -59,7 +59,7 @@ PartFive = \relative c'' {
   }
 }
 
-PartSix = \relative c'' {
+partSix = \relative c'' {
   c4. d8 e8.[ c16] d8.[ bfc16] \Triplet { c8[ bfc a] } \Triplet { g[ a bfc] } |
   c4. d8 e8.[ c16] d8.[ bfc16] c4 r |
   \Triplet { g'8[ fb efb] } \Triplet { fb[ g a] } \Triplet { g[ fb efb] }
@@ -75,39 +75,39 @@ PartSix = \relative c'' {
 BarlinesForm = { }
 
 TheBreaks = {
-  % PartOne, PartTwo
+  % partOne, partTwo
   \repeat unfold 2 { s4*10 \break }
   s4*10 \break
   s4*5 s4*3 s4. s8*0 s4*2 \break
-  % PartThree, PartFour
+  % partThree, partFour
   \repeat unfold 4 { s4*10 \break }
-  % PartFive
+  % partFive
   s4*12 \break
   s4*12 s4*2 \break
-  % PartSix
+  % partSix
   \repeat unfold 4 { s4*12 \break }
 }
 
 MelodyForm = {
-  \AksakSemaiQuarters
+  \aksakSemaiQuarters
   \key a \huseyni
   \bar ".|:"
-  \PartOne
-  \PartTwo \bar "||"
-  \PartThree \bar "||"
-  \PartFour \bar "||"
+  \partOne
+  \partTwo \bar "||"
+  \partThree \bar "||"
+  \partFour \bar "||"
   \SenginSemai
   % The source has no sign where this repeat opens
   \once \set Score.startRepeatBarType = "||"
-  \PartFive \bar "||"
-  \PartSix \bar "|."
+  \partFive \bar "||"
+  \partSix \bar "|."
 }
 
-LyricsOne = { }
+lyricsOne = { }
 
-LyricsTwo = { }
+lyricsTwo = { }
 
-LyricsThree = { }
+lyricsThree = { }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -144,7 +144,7 @@ LyricsThree = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

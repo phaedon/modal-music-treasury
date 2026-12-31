@@ -10,7 +10,7 @@ measures={}
 
 % The source has segno and coda signs for the jumps. Here they're in words, at the end of
 % the line that they start from.
-JumpText =
+jumpText =
 #(define-music-function (text) (markup?)
    #{
      \tweak direction #DOWN \textEndMark \markup \italic \fontsize #-1 #text
@@ -33,7 +33,7 @@ sectionA = \relative c' {
   \riff \bar "||"
 }
 
-sectionAend = \relative c' {
+sectionAEnd = \relative c' {
   r4 d'8 e e4 f8 e d |
   e4 e8 a e4 efb8 d c |
   c8 bfc c bfc d bfc bfc a g |
@@ -66,7 +66,7 @@ sectionC = \relative c' {
   }
   % The bracket that comes next would hide the repeat sign.
   \bar ":|."
-  \JumpText "2nd time through A–C: skip to D"
+  \jumpText "2nd time through A–C: skip to D"
 }
 
 backToA = {
@@ -74,7 +74,7 @@ backToA = {
   \riff
   \riff
   \MyVoltaOff \bar ".|:-||"
-  \JumpText "Back to A"
+  \jumpText "Back to A"
 }
 
 sectionD = \relative c' {
@@ -102,7 +102,7 @@ sectionE = \relative c' {
     % The source also has a coda sign over the barline before this bar.
     a4. d8 a4 a4. |
   }
-  \JumpText "Last time: Fine"
+  \jumpText "Last time: Fine"
 }
 
 taksim = \relative c' {
@@ -112,13 +112,13 @@ taksim = \relative c' {
     g'4 a g a8 a4 |
     g8 g a4 g a4. |
   }
-  \JumpText "After the taksim: back to E"
+  \jumpText "After the taksim: back to E"
 }
 
 TheBreaks = {
   % sectionA
   \repeat unfold 2 { s8*9*4 \break }
-  % sectionAend
+  % sectionAEnd
   \repeat unfold 2 { s8*9*3 \break }
   % sectionB
   s8*9*4 \break
@@ -142,7 +142,7 @@ MelodyForm = {
   \set Timing.beatStructure = 2,2,2,3
   \key a \karcigar
   \sectionA
-  \sectionAend
+  \sectionAEnd
   \sectionB
   \sectionC
   \backToA

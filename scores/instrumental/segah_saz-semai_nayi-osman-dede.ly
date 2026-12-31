@@ -4,7 +4,7 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   \repeat volta 2 {
     bfc'4 ab8 g4 bfc8 c16 bfc ab4 g8 |
@@ -21,7 +21,7 @@ HaneOne = \relative c' {
   }
 }
 
-Teslim = \relative c' {
+teslim = \relative c' {
   \CustomSegno "Teslim" ""
   \repeat volta 2 {
     fb'4 eb8 d4 g4 fb eb8 |
@@ -38,7 +38,7 @@ Teslim = \relative c' {
   }
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   g''4 ab8 g16 fb g ab g8 ab bfc4 r8 |
   ab8 bfc c8 c bfc ab bfc g4 r8 |
@@ -46,7 +46,7 @@ HaneTwo = \relative c' {
   bfc4 c8 bfc ab g ab bfc4 r8-\MySegno #'(2.0 . 2.0) |
 }
 
-HaneThree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." \YurukSemaiText
   bfc'8 c bfc ab bfc c bfc ab bfc4. r8 |
   ab8 bfc c d bfc c ab bfc g4. r8 |
@@ -66,11 +66,11 @@ TheBreaks = { }
 MelodyForm = {
   \AksakSemai
   \key bfc \segah
-  \HaneOne \bar ".|:-||" \break
-  \Teslim \bar "|." \break
-  \HaneTwo \bar "||" \break
+  \haneOne \bar ".|:-||" \break
+  \teslim \bar "|." \break
+  \haneTwo \bar "||" \break
   \SenginSemai
-  \HaneThree \bar "||"
+  \haneThree \bar "||"
 }
 
 %%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%

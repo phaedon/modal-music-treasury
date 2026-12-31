@@ -69,11 +69,11 @@ BarlinesForm = {
 }
 
 % Each bar takes three lines: 4+6+4, 6+6+6 and 4+4+4+4.
-SakilLines = { s4*14 \break s4*18 \break s4*16 \break }
+sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
 
 TheBreaks = {
   \autoLineBreaksOff
-  \repeat unfold 8 \SakilLines
+  \repeat unfold 8 \sakilLines
 }
 
 MelodyForm = {
@@ -85,11 +85,11 @@ MelodyForm = {
   \haneFour \bar "|."
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -149,7 +149,7 @@ UsulFormMidi = \repeat unfold 8 {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
     >>
     \layout {

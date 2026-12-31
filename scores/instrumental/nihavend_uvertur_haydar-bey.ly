@@ -217,26 +217,26 @@ son = \relative c'' {
 
 BarlinesForm = { }
 
-FourBars = { s8*9*4 \break }
+fourBars = { s8*9*4 \break }
 
 TheBreaks = {
-  \repeat unfold 3 { \FourBars } % giris
-  \FourBars % melodyA
+  \repeat unfold 3 { \fourBars } % giris
+  \fourBars % melodyA
   s8*36 \grace { \break s8 } % before the grace note that starts the next line
-  \repeat unfold 3 { \FourBars }
-  \repeat unfold 2 { \FourBars } % melodyB
-  \repeat unfold 6 { \FourBars } % melodyC
-  \repeat unfold 2 { \FourBars } % melodyD
-  \FourBars % melodyE
-  \FourBars % melodyF
-  \repeat unfold 2 { \FourBars } % melodyG
-  \repeat unfold 2 { \FourBars } % melodyH
-  \repeat unfold 2 { \FourBars } % melodyI
-  \repeat unfold 2 { \FourBars } % melodyJ
-  \repeat unfold 2 { \FourBars } % melodyK
+  \repeat unfold 3 { \fourBars }
+  \repeat unfold 2 { \fourBars } % melodyB
+  \repeat unfold 6 { \fourBars } % melodyC
+  \repeat unfold 2 { \fourBars } % melodyD
+  \fourBars % melodyE
+  \fourBars % melodyF
+  \repeat unfold 2 { \fourBars } % melodyG
+  \repeat unfold 2 { \fourBars } % melodyH
+  \repeat unfold 2 { \fourBars } % melodyI
+  \repeat unfold 2 { \fourBars } % melodyJ
+  \repeat unfold 2 { \fourBars } % melodyK
   \skip \taksim \break
   s8*36 \break % rit
-  \FourBars % son
+  \fourBars % son
 }
 
 MelodyForm = {
@@ -261,11 +261,11 @@ MelodyForm = {
   \son \bar "|."
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -315,7 +315,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

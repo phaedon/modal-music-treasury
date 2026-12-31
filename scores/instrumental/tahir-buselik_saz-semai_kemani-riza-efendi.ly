@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-haneone = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   a''4 a8 a16 bfc c bfc a8 g16 fb fb e d4 fb16 g fb8 e fb16 g fb8 g16 a g8 a4 r8 \break c4 c16 bfc bfc8. a16 bfc a g fb g8 fb e fb16 g fb g e8 a g16 fb a g fb e d4 e8 d8. e16 d c bfc8. c16 d8 e fb g a fb4 d8 e16 f e d f e d cb d4 r8
 }
@@ -19,17 +19,17 @@ teslim = \relative c' {
   r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-hanetwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   fb'4 fb16 eb fb4 eb16 fb g a fb4 r8 fb16 g fb8 e fb16 g fb8 g16 a g8 a4 r8 c4 c16 bfc bfc8. a16 bfc a g fb g8 fb e8 fb16 g fb g e8 a8 g16 fb g8 f16 e d4 e8 d8. e16 d c bfc8. c16 d8 e fb g a fb4 d8 e16 f e d f e d cb d4  r8-\MySegno #'(-0.0 . -0.0)
 }
 
-hanethree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   g'4 a8 bfc16 c bfc8 c16 d c8 d16 e d8 e fb g a g fb16 e fb8 g a4 r8 a8 bfc c bfc8. a16 g8 fb g4 d'8 c8. bfc16 a8 bfc8. a16 bfc8 c a4 r8 d4 c8 d4 c8 d e16 f e f d8 c4 bfc8 c4 bfc8 c d16 e d e c8 bfc4 a8 bfc4 a8 bfc c16 d c d bfc8 a4 g8 fb4 c'8 bfc16 a a4  r8-\MySegno #'(-0.0 . -0.0)
 }
 
-hanefour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." \SenginSemaiText g'4 c e f8 fb g4. r8 \TupletString \tuplet 3/2 {g8 fb g a8 g f e d e f e d c bfc d c bfc a} g4 c e f8 fb g4. r8 g4 a8 bfc c g a bfc c4 r4 c8. b16 a8 gb a b c a b2 e,8. f16 g8 e f8. e16 d8 f e4 r4 d8. e16 f4 e8. d16 c8 e d8. c16 b8 d c8. b16 a8 c b8. a16 gb8 b a4 r4-\MyRehearse #'(-6.0 . -2.0) "D.S. al fine"
 }
 
@@ -40,19 +40,19 @@ TheBreaks = { }
 MelodyForm = {
   \AksakSemai
   \key a \tahirbuselik
-  \haneone \bar "||" \SectionBreak
+  \haneOne \bar "||" \SectionBreak
   \teslim \bar "|." \SectionBreak
-  \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar "||" \SectionBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak
   \SenginSemai
-  \hanefour \bar "||"
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -65,16 +65,16 @@ MelodyFormMidi = {
   \AksakSemai
   \key a \tahirbuselik
   \tempo 4=60
-  \haneone
+  \haneOne
   \teslim
-  \hanetwo
+  \haneTwo
   \teslim
-  \hanethree
+  \haneThree
   \teslim
 
   \SenginSemai
   \tempo 4=70
-  \hanefour
+  \haneFour
 
   \AksakSemai
   \tempo 4=60
@@ -115,7 +115,7 @@ UsulFormMidi = {
       \new Voice = "MelodyForm" {
         \transpose g g { \StaffOverrides \MelodyForm }
       }
-      \LyricsOne \LyricsTwo \LyricsThree
+      \lyricsOne \lyricsTwo \lyricsThree
     >>
     \layout {
     }

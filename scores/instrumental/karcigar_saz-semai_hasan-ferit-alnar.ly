@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 % Source page 1
-haneone = \relative c'' {
+haneOne = \relative c'' {
   \Hane "I." ""
   \tempo \markup \normal-text \italic "Gayet ağır" 8 = 108
   d32[(\f efb d c) d( efb d c)] d8-. c32[( bfc a16 bfc c]) d8-.[ g-.] g16[( fb efb d] c8) |
@@ -28,7 +28,7 @@ teslim = \relative c'' {
   c8.[( bfc16)] bfc16[( a32 bfc) c16( bfc32 a)] a4\! r8 |
 }
 
-hanetwo = \relative c'' {
+haneTwo = \relative c'' {
   \Hane "II." ""
   r8 a16[(\p bfk)] a[( bfk)] a8[ g] r8 g16[( a)] g8[ f efb] |
   d8[ efb d] a'4~ a32[ bfk a g f g f efb] d4 r8 |
@@ -36,7 +36,7 @@ hanetwo = \relative c'' {
   f8[\> efc d]\! a'8--[ a32( g f16)] f16[( g) g32( f efc\< d)] efc4( d8)\!-\MySegno #'(-0.0 . -0.0) |
 }
 
-hanethree = \relative c'' {
+haneThree = \relative c'' {
   \Hane "III." ""
   g16.[(\f b32) ab16( b)] ab[( b)] cb16[(\> d32 cb b16)]\! r e16[(\> f32 e d16)]\! r d16[(\> e32 d) cb16( d32 cb)] b8-.\! |
   % The source has no rest after the staccato d, which leaves the bar an eighth note short.
@@ -45,7 +45,7 @@ hanethree = \relative c'' {
   fb8-.[\f g-. a-.] c32[( bfk a bfk a16 g)] a32[( g fb g fb16 efb)] d4 r8-\MySegno #'(-0.0 . -0.0) |
 }
 
-hanefour = \relative c'' {
+haneFour = \relative c'' {
   \Hane "IV." ""
   \tempo \markup \concat {
     \normal-text \italic "Yürük " \small \rhythm { 8.~ 8 } \normal-text " = 72"
@@ -82,10 +82,10 @@ hanefour = \relative c'' {
 
 BarlinesForm = { }
 
-TwoBars = { s4*10 \break }
+twoBars = { s4*10 \break }
 TheBreaks = {
   \autoLineBreaksOff
-  \repeat unfold 8 \TwoBars
+  \repeat unfold 8 \twoBars
   \repeat unfold 5 { s16*40 \break }
   \repeat unfold 2 { s16*30 \break }
 }
@@ -93,19 +93,19 @@ TheBreaks = {
 MelodyForm = {
   \AksakSemai
   \key a \karcigar
-  \haneone \bar "||"
+  \haneOne \bar "||"
   \teslim \bar "|."
-  \hanetwo \bar "||"
-  \hanethree \bar "||"
+  \haneTwo \bar "||"
+  \haneThree \bar "||"
   \CurcunaSixteen
-  \hanefour \bar "|."
+  \haneFour \bar "|."
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -148,7 +148,7 @@ UsulFormMidi = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

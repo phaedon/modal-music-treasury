@@ -81,7 +81,7 @@ MelodyForm = {
   \enNeseli \bar "||"
 }
 
-LyricsOne = {
+lyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % yalnizBirakip
     Yal -- nız bı -- ra -- kıp git -- me bu ak -- şam yi -- ne er -- ken \MySkip #9 ken \MySkip #9
@@ -139,7 +139,7 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \LyricsOne
+        \lyricsOne
       >>
     >>
     \layout {

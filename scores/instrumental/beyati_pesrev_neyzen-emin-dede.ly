@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   c'4 d d c f8. e16 d8 e
   d e d c g'8. f16 f8. e16
@@ -17,7 +17,7 @@ HaneOne = \relative c' {
   a g f e r8 d16 e d8 e e f e d c bfc a g
 }
 
-Teslim = \relative c' {
+teslim = \relative c' {
   \CustomSegno "Teslim" ""
   r8 d'4 e8 d c bfc a bfc c bfc4
   c8 d c4 d8 e d e
@@ -31,7 +31,7 @@ Teslim = \relative c' {
   r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   d'4 e e f8 g e f e d d e d c c d c bfc
   c8. bfc16 a4 a4. g'8 fb g a b a4 g8 fb e4. f8
@@ -43,7 +43,7 @@ HaneTwo = \relative c' {
   r8-\MySegno #'(-0.0 . -0.0)
 }
 
-HaneThree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   g''4 a a2 a8 bfk a g
   fb g a bfc! g4 a
@@ -56,7 +56,7 @@ HaneThree = \relative c' {
   r8-\MySegno #'(-0.0 . -0.0)
 }
 
-HaneFour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." ""
   g'4 a a4. g8 a8. g16 a8 bfc c8 d bfc c a bfc g4
   r8 a16 bfc a8 bfc c4 d8 e d4. bfc8 c4. a8 bfc8. a16 bfc8 c
@@ -76,18 +76,18 @@ TheBreaks = { }
 MelodyForm = {
   \DevriKebir
   \key a \beyati
-  \HaneOne \bar "||" \SectionBreak
-  \Teslim \bar "|." \SectionBreak
-  \HaneTwo \bar "||" \SectionBreak
-  \HaneThree \bar "||" \SectionBreak
-  \HaneFour \bar "||"
+  \haneOne \bar "||" \SectionBreak
+  \teslim \bar "|." \SectionBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -99,14 +99,14 @@ MelodyFormMidi = {
   \DevriKebir
   \key a \beyati
   \tempo 4=60
-  \HaneOne
-  \Teslim
-  \HaneTwo
-  \Teslim
-  \HaneThree
-  \Teslim
-  \HaneFour
-  \Teslim
+  \haneOne
+  \teslim
+  \haneTwo
+  \teslim
+  \haneThree
+  \teslim
+  \haneFour
+  \teslim
 }
 
 UsulFormMidi = \repeat unfold 15 {
@@ -153,7 +153,7 @@ LyricsPrint = \markup {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

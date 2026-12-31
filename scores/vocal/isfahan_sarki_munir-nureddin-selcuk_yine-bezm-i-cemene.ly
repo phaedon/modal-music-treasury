@@ -8,15 +8,15 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% Between \Saz and \Soz the instruments play alone, so the notes take no words.
-% \Saz goes after the note that carries the last syllable.
+% Between \saz and \soz the instruments play alone, so the notes take no words.
+% \saz goes after the note that carries the last syllable.
 % When a passage runs on to the next line, "(SAZ)" isn't repeated there.
-Saz = {
+saz = {
   \melisma
   \SpanTextUp "(SAZ)"
   \once \override TextSpanner.bound-details.left-broken.text = ##f
 }
-Soz = \melismaEnd
+soz = \melismaEnd
 
 yineBezmi = \relative c'' {
   % Source page 1
@@ -24,23 +24,23 @@ yineBezmi = \relative c'' {
   d8.( cb16) b8 cb d4 d( e8 |
   d8 d16 c) d8 e16( f) e( d c bfc) c( d c8 d |
   d16 c8 bfc16) d8 d a4 g'8( f e) |
-  d8.( cb16 b cb b cb) d4 \Saz e8\startTextSpan e16 d cb d |
-  e4\stopTextSpan \Soz c8 d e4 e8( f g |
+  d8.( cb16 b cb b cb) d4 \saz e8\startTextSpan e16 d cb d |
+  e4\stopTextSpan \soz c8 d e4 e8( f g |
   e8 e16 d) d8 e16( f) e( d d c) d4( e8 |
   d4) c8 d e( f) g( f e) |
   e8( e16 d e8 e16 f) e( d c bfc c d c8 d |
   d16 c c bfc) d8-. d-. d4-. a( bfc8 |
   a4) g'8 a a4 g8( f e |
   d8 d16 c) d8 f e( d) c( bfc d) |
-  c8.( bfc16 bfc a bfc a) a4 \Saz e'8.\startTextSpan d16 c d |
+  c8.( bfc16 bfc a bfc a) a4 \saz e'8.\startTextSpan d16 c d |
 }
 
 bulbulAsufte = \relative c'' {
-  e4\stopTextSpan \Soz c8 d e4 e8( f g |
+  e4\stopTextSpan \soz c8 d e4 e8( f g |
   f8. e16) d8 e d4 e16( fb e8 fb |
   d4) e8 fb g( fb) a( g f!) |
-  f8.( e16 d8 e) e4 \Saz e16\startTextSpan f e d c d |
-  e4\stopTextSpan \Soz c8 d e4 e8( fb g |
+  f8.( e16 d8 e) e4 \saz e16\startTextSpan f e d c d |
+  e4\stopTextSpan \soz c8 d e4 e8( fb g |
   e8 e16 d) d8 e16( f) e( d d c) d4( e8 |
   d4) c8 d e( f) g( f e) |
   e8( e16 d d8 e16 f) e( d c bfc c d c8 d |
@@ -48,27 +48,27 @@ bulbulAsufte = \relative c'' {
   % Source page 2
   a4) g'8 a a4 g8( f e |
   d8 d16 c) d8 f e( d) c( bfc d) |
-  c8.( bfc16 bfc a bfc a) a4 \Saz fb'8.\startTextSpan e16 d e \bar "||"
+  c8.( bfc16 bfc a bfc a) a4 \saz fb'8.\startTextSpan e16 d e \bar "||"
 }
 
 cikipIkbal = \relative c'' {
-  fb4\stopTextSpan \Soz d8 e fb4 fb( g8 |
+  fb4\stopTextSpan \soz d8 e fb4 fb( g8 |
   fb8 fb16 e) fb8 g fb16( e d8) e( fb e16 d |
   cb16 b cb8) d e fb4 fb16( g a8 g16 fb |
   c'8 bfc16 a) a8 bfc a16( g fb e fb g a8 g16 fb) |
-  e8( fb) \Saz fb16\startTextSpan g fb e d e d e fb4 fb16 g |
-  a4\stopTextSpan \Soz fb8 g a4 a( bfc8 |
+  e8( fb) \saz fb16\startTextSpan g fb e d e d e fb4 fb16 g |
+  a4\stopTextSpan \soz fb8 g a4 a( bfc8 |
   a8 a16 g) a8 bfc a( g16 fb) c'4( c16 bfc |
   bfc8 bfc16 a) a8 a16( g) fb( e d8) a'( g fb) |
-  fb8( d e fb16 e) e( d d cb d4) \Saz e8\startTextSpan |
-  f4\stopTextSpan \Soz d8 e f( e) a( g f |
+  fb8( d e fb16 e) e( d d cb d4) \saz e8\startTextSpan |
+  f4\stopTextSpan \soz d8 e f( e) a( g f |
   e8 e16 d) d8 e16( f) e( d d c) d4( e8 |
   d4) c8 d d4 c16( d c d e f |
   g8 f16 e) d8 e16( f) e( d c bfc c d c8 d |
   d16 c c bfc) d8-. d-. d4-. a( bfc16 a |
   a4) g'8 a a4 g8( f e |
   d8 d16 c) d8 f e( d) c( bfc d) |
-  c8.( bfc16 bfc a bfc a) a4 \Saz c8\startTextSpan bfc a \bar "||"
+  c8.( bfc16 bfc a bfc a) a4 \saz c8\startTextSpan bfc a \bar "||"
 }
 
 gazel = \relative c'' {
@@ -87,37 +87,37 @@ gazel = \relative c'' {
 }
 
 ahMujdeler = \relative c'' {
-  \Soz d4 d8 e f( e) a( g f |
+  \soz d4 d8 e f( e) a( g f |
   e8 e16 d) d8 e16( f) e( d d c) d( e d8 e |
   d4) c8 d e( f) g( f e) |
   e8( e16 d d8 e16 f) e( d c bfc c d c8 d |
   d16 c c bfc) d8-. d-. d4-. a( bfc16 a |
   a4) g'8 a a4 g8( f e |
   d8 d16 c) d8 f e( d) c( bfc d) |
-  c8.( bfc16 bfc a bfc a) a4 \Saz c8\startTextSpan bfc a \bar "||"
+  c8.( bfc16 bfc a bfc a) a4 \saz c8\startTextSpan bfc a \bar "||"
 }
 
 neyUSantur = \relative c'' {
   g4 a8 bfc c dfb c bfc dfb16 c |
   c4 c16 dfb c bfc bfc a a bfc c4~ c8\stopTextSpan |
-  \Soz c8.( bfc16) a8 bfc c4 c8( c dfb |
+  \soz c8.( bfc16) a8 bfc c4 c8( c dfb |
   c8 c16 bfc) c8 dfb dfb16( c c bfc) bfc8( c bfc16 a |
   a4) c8 dfb e( f) g( f e |
   e8. dfb16) c8 dfb16( e) dfb8( c bfc c dfb16 c) |
-  bfc8( c4) \Saz c16\startTextSpan bfc bfc a a bfc c4 f8 |
-  g4\stopTextSpan \Soz e8 f g4 g( \tuplet 3/2 { f16\=1( e f\=1) } |
+  bfc8( c4) \saz c16\startTextSpan bfc bfc a a bfc c4 f8 |
+  g4\stopTextSpan \soz e8 f g4 g( \tuplet 3/2 { f16\=1( e f\=1) } |
   g8. f16) g8 afb16( g) g( f f e) afb4( afb16 g |
   % Source page 4
   g8 g16 f) f8 afb g( f) e( f g) |
-  f8( g afb afb16 g) g( f f e f4) \Saz e8\startTextSpan |
-  f4\stopTextSpan r8 \Soz f16 afb g( f e dfb) c8( dfb dfb16 c |
+  f8( g afb afb16 g) g( f f e f4) \saz e8\startTextSpan |
+  f4\stopTextSpan r8 \soz f16 afb g( f e dfb) c8( dfb dfb16 c |
   c8. bfc16) c8 d? c( bfk) bfk( a c |
   c8. a16) bfk8 bfk16( a) a8( a16 g) g( a f a g f) |
-  g8( a4 a16 g) g( f f e f4) \Saz e'8\startTextSpan |
+  g8( a4 a16 g) g( f f e f4) \saz e'8\startTextSpan |
 }
 
 sonMujdeler = \relative c'' {
-  d4\stopTextSpan \Soz d8 e f( e) a( g f |
+  d4\stopTextSpan \soz d8 e f( e) a( g f |
   e8 e16 d) d8 e16( f) e( d d c) d( e d8 e |
   d4) c8 d e( f) g( f e) |
   e8( e16 d d8 e16 f) e( d c bfc c d c8 d |
@@ -180,7 +180,7 @@ MelodyForm = {
   \sonMujdeler
 }
 
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % yineBezmi
     Ah __ yi -- ne bez -- mi __ çe -- me -- ne __ lâ -- le fü -- rû -- zân __ gel -- di
@@ -208,9 +208,9 @@ LyricsOne={
   }
 }
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markuplist {
   \vspace #1
@@ -299,7 +299,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

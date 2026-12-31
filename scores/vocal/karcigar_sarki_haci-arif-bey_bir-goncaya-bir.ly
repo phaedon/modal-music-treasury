@@ -8,20 +8,20 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% Between \Saz and \Soz the instruments play alone, so the notes take no words.
-% \Saz goes after the note that carries the last syllable.
-Saz = {
+% Between \saz and \soz the instruments play alone, so the notes take no words.
+% \saz goes after the note that carries the last syllable.
+saz = {
   \melisma
   \SpanTextUp "(SAZ)"
 }
-Soz = \melismaEnd
+soz = \melismaEnd
 
 birGoncaya = \relative c'' {
   % Source page 1
   c4 d d efb16 d efb fb d4. c8 |
   c8. bfc16 fb' efb d c c8. bfc16 d c bfc a a2 |
   bfc8 c d4 efb8. d16 c4 d8 c16 bfc fb'8 efb16 d |
-  d2 \Saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \Soz
+  d2 \saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -30,7 +30,7 @@ derdiIki = \relative c'' {
   fb8 g4 g16 fb fb8. efb16 efb8. d16 g fb efb d c4 |
   fb8 g a a16 g g8. fb16 fb8.
   efb16 efb8 d16 efb fb8 efb16 d |
-  d2 \Saz d8.\startTextSpan c16 bfc a bfc c d8. efb16 d c d8\stopTextSpan | \Soz
+  d2 \saz d8.\startTextSpan c16 bfc a bfc c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -38,7 +38,7 @@ derdiIkiTekrar = \relative c'' {
   c8. d16 d4 d d g16 fb efb d c4 |
   bfc8 c16 d efb8 d16 c c8. bfc16 c bfc bfc a a2 |
   g'8. fb16 efb8. d16 d8. efb16 d c8 bfc16 bfc8 a c bfc16 a |
-  a4 \Saz a'8\startTextSpan bfk a8. g16 a g g f g2\stopTextSpan | \Soz
+  a4 \saz a'8\startTextSpan bfk a8. g16 a g g f g2\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -49,7 +49,7 @@ matemzede = \relative c'' {
   d4. efc8 c4 g'8 a16 g
   g2 |
   f8. efc16 d4 efc8. d16 bfk' a g8 f8. efc16 f efc efc d |
-  d2 \Saz d8.\startTextSpan c16 bfc a bfc c d4 d16 c d8\stopTextSpan | \Soz
+  d2 \saz d8.\startTextSpan c16 bfc a bfc c d4 d16 c d8\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -57,7 +57,7 @@ birAhIle = \relative c'' {
   d4 efb fb g a4. g8 |
   fb8 g4 g16 fb fb8. efb16 efb8 d g16 fb efb d c4 |
   fb8 g a a16 g g8. fb16 fb8. efb16 efb8 d fb efb16 d |
-  d2 \Saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \Soz
+  d2 \saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -65,7 +65,7 @@ birAhIleTekrar = \relative c'' {
   c4 d d d8 efb g16 fb efb d c4 |
   c8. bfc16 fb' efb d c c8. bfc16 c bfc bfc a a8. c16 bfc a g8 |
   g'8. fb16 efb8. d16 d8. c16 c8. bfc16 bfc8 a16 bfc c8 bfc16 a |
-  a4 \Saz efb'16\startTextSpan d c8 c8. bfc16 bfc8. a16 a2\stopTextSpan | \Soz
+  a4 \saz efb'16\startTextSpan d c8 c8. bfc16 bfc8. a16 a2\stopTextSpan | \soz
   \bar "||"
 }
 
@@ -100,7 +100,7 @@ MelodyForm = {
 }
 
 % The source has no slurs. Each _ is a note that holds the syllable before it.
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % birGoncaya
     Bir gon -- ca -- ya __ _ _ _ bir __ _
@@ -137,7 +137,7 @@ LyricsOne={
 
 % The syllables as the source spells them, with its vowel signs. They run from left to right
 % with the notes.
-LyricsTwo={
+lyricsTwo={
   \new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" {
     % birGoncaya
     بر غون جه يه _ _ _ بر _
@@ -172,7 +172,7 @@ LyricsTwo={
   }
 }
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markuplist {
   \vspace #1
@@ -226,7 +226,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

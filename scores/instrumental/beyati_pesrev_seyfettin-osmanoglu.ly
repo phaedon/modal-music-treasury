@@ -4,7 +4,7 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   d'4 c d8 e f16 g e d d4. e8 d e d c r8 d c bfc c8. bfc16 c8 d r8 d16 f e8 d d c16 bfc a4
   a8. a'16 g8 f e8. g16 f8 e d8. f16 e8 d d c4 bfc8~ bfc c4 d8 d4 efb8 d g8. fb16 efb8. d16 d4 r4 |
@@ -12,7 +12,7 @@ HaneOne = \relative c' {
   r8 c4 bfc8 c [bfc] c d16 f e8 d c bfc a4 g g8 [e'] d c c [bfc] bfc8. a16 a8. bfc16 c8 d e g f4 |
 }
 
-Teslim = \relative c' {
+teslim = \relative c' {
   \CustomSegno "Teslim" ""
   r8 f'4 e8 f g f e f a g f e8. d16 c4 r8 e4 d8 e f e d d c4 bfc8 d4 c
   r8 g'4 fb8 g a g f f e e d d c bfc a a f'4 f16 e e8. d16 d8. c16 d4. c8 bfc c d4 |
@@ -20,7 +20,7 @@ Teslim = \relative c' {
   g8 f'4 e8 f e f g a g f e r8 d16 e d8 c bfc8 c16 bfc c8 d16 f e8 d c bfc a8. e'16 d8 c16 bfc a4 r4-\MyRehearse #'(-2.0 . -2.0) "(Fine)" |
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   d'4 c bfc a a16 c bfc a bfc8 c d2 d4 e8. d16 c4 d8. c16 bfc8. d16 c8. bfc16 bfc8 \slashedGrace c8 bfc16 a a4
   r8 a4 f'8 f4 e g f a g8 f16 e d4 c8 bfc a4 g a bfc8 c d2 |
@@ -28,7 +28,7 @@ HaneTwo = \relative c' {
   d8 d4 a'8 a4 g c bfc8 a g f e d d e d c c [bfc] bfc8. a16 a8. bfc16 c8 d e g f4-\MySegno #'(-0.0 . -0.0) |
 }
 
-HaneThree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   a''4 g fb g a8. g16 c8 bfc16 a a2 g4 fb efb d c bfc8 a d2
   a'4 g g8. f16 e4 g f f8. e16 d4 f e e8. d16 c4 d c8 bfc d2 |
@@ -36,7 +36,7 @@ HaneThree = \relative c' {
   r8 c4 bfc8 a4 f' e8 f e a g f e d r8 e8 d c c bfc bfc a a8. bfc16 c8 d e g f4-\MySegno #'(-0.0 . -0.0) |
 }
 
-HaneFour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." ""
   g'8 a4 g8 a4 bfc8 c d4 c8 bfc e4 d e d8 c d4 c8 bfc d4 c8 bfc c8. bfc16 c4
   r8 a4 f'8 f4 e8 f a g f e efb8. d16 c4 d8 a' g fb fb efb efb d d4 c8 bfc d2~ |
@@ -56,16 +56,16 @@ TheBreaks = {
 MelodyForm = {
   \HafifTwo
   \key a \beyati
-  \HaneOne \bar "||"
-  \Teslim \bar "|."
-  \HaneTwo \bar "||"
-  \HaneThree \bar "||"
-  \HaneFour \bar "||"
+  \haneOne \bar "||"
+  \teslim \bar "|."
+  \haneTwo \bar "||"
+  \haneThree \bar "||"
+  \haneFour \bar "||"
 }
 
 % The usul, once under the first cycle.
 % Kantemir's pattern, in notes twice as long.
-UsulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
+usulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
 
 %%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%
 
@@ -103,7 +103,7 @@ UsulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
           \MelodyForm
         >>
       >>
-      \new DrumStaff { \kudumstaff \noSyllables \UsulKantemir }
+      \new DrumStaff { \kudumstaff \noSyllables \usulKantemir }
       \new DrumStaff { \kudumstaff \noSyllables \HafifVelveleTwo }
     >>
     \layout {

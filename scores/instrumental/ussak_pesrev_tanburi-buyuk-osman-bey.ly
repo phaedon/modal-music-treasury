@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   % Source page 23
   \Hane "I." ""
   g'4 a | a4 \tuplet 3/2 {bfc8( a bfc)} | a8[ g16( a)] g8[ fb] | g2~ |
@@ -21,15 +21,15 @@ HaneOne = \relative c' {
   g8[ \appoggiatura f'8 e d d] | d16( e) d-. c-. c( d) c-. bfc-. | d8[ c] \appoggiatura d8 c[ bfc16 a] |
 }
 
-HaneOneFirstEnding = \relative c' {
+haneOneFirstEnding = \relative c' {
   a'2 |
 }
 
-HaneOneSecondEnding = \relative c' {
+haneOneSecondEnding = \relative c' {
   a'8[ a'16( g)] g f f e |
 }
 
-Teslim = \relative c' {
+teslim = \relative c' {
   \HaneNoText "Teslim" ""
   f'2~ | f4. g16( f) | e4. f16( e) | d8[ c16( d)] c8[ bfc] |
   bfc16( c) bfc-. a-. a4 | a8[ \grace g'8 f] e[ d16( e)] | bfc8[ c] \grace g'8 f16 e d e | d2 |
@@ -41,15 +41,15 @@ Teslim = \relative c' {
   d16 e d c c d c d | bfc8[ a] c[ bfc16( a)] |
 }
 
-TeslimFirstEnding = \relative c' {
+teslimFirstEnding = \relative c' {
   a'8[ a'16( g)] g f f e |
 }
 
-TeslimSecondEnding = \relative c' {
+teslimSecondEnding = \relative c' {
   a'2 | g4 d' |
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   fb'4 d | fb16( efb) d-. efb-. d4 | c4 bfc | a8 g4. |
   c8 bfc4. | d4.( c8) | bfc4 a | r4 fb'8 g |
@@ -61,11 +61,11 @@ HaneTwo = \relative c' {
   bfc8[ a] c[ bfc16( a)] |
 }
 
-HaneTwoFirstEnding = \relative c' {
+haneTwoFirstEnding = \relative c' {
   a'8[ a'16( g)] g f f e |
 }
 
-HaneTwoSecondEnding = \relative c' {
+haneTwoSecondEnding = \relative c' {
   \partial 4. a'4.-\MyRehearse #'(-2.0 . -2.0) "D.C." |
 }
 
@@ -89,29 +89,29 @@ TheBreaks = {
 MelodyForm = {
   \NimSofyan
   \key a \ussak
-  \repeat volta 2 { \HaneOne }
+  \repeat volta 2 { \haneOne }
   \alternative {
-    { \HaneOneFirstEnding }
-    { \HaneOneSecondEnding }
+    { \haneOneFirstEnding }
+    { \haneOneSecondEnding }
   }
-  \repeat volta 2 { \Teslim }
+  \repeat volta 2 { \teslim }
   \alternative {
-    { \TeslimFirstEnding }
-    { \TeslimSecondEnding }
+    { \teslimFirstEnding }
+    { \teslimSecondEnding }
   }
-  \HaneTwo
+  \haneTwo
   \MyVolta \markup {\volta-number "1."}
-  \HaneTwoFirstEnding \bar "||"
+  \haneTwoFirstEnding \bar "||"
   \MyVoltaNext \markup {\volta-number "2."}
   \mark \markup {\musicglyph "scripts.segno"}
-  \HaneTwoSecondEnding \MyVoltaOff \bar "||"
+  \haneTwoSecondEnding \MyVoltaOff \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -161,7 +161,7 @@ UsulFormMidi = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
     >>
     \layout {
