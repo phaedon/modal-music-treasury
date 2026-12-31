@@ -6,7 +6,7 @@
 %%
 %%   \Duyek          its time signature and beams
 %%   \DuyekBars      the barlines of one cycle, dotted between its parts
-%%   \DuyekPattern   its basic pattern on the kudüm, for a \kudumstaff
+%%   \DuyekPattern   its basic pattern on the kudüm, for a \kudumStaff
 %%   \DuyekVelvele   a pattern with ornaments
 %%   \HafifKantemir  the pattern in Kantemir's treatise, in shorter note values
 %%

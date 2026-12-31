@@ -140,7 +140,7 @@ UsulFormMidi = \repeat unfold 12 {
         >>
         \lyricsOne \lyricsTwo \lyricsThree
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }

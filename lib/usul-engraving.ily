@@ -87,8 +87,8 @@ drumPitchNames = #'((kdl . loconga) (kdh . hiconga))
          UP
          DOWN)))
 
-% A staff with a line for each drum: \new DrumStaff { \kudumstaff \drummode { ... } }
-kudumstaff = {
+% A staff with a line for each drum: \new DrumStaff { \kudumStaff \drummode { ... } }
+kudumStaff = {
   \set DrumStaff.drumStyleTable =
   #(alist->hash-table '((loconga default #f 4) (hiconga default #f -4)))
   \clef percussion
@@ -100,5 +100,5 @@ kudumstaff = {
   \autoBeamOff
 }
 
-% Goes after \kudumstaff, to leave the syllables out.
+% Goes after \kudumStaff, to leave the syllables out.
 noSyllables = \omit TextScript

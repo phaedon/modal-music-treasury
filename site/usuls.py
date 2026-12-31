@@ -224,7 +224,7 @@ def source(usul, pattern, commands):
 \paper {{ indent = 0 line-width = {width}\mm page-breaking = #ly:one-page-breaking oddFooterMarkup = ##f evenFooterMarkup = ##f }}
 \score {{
   \new DrumStaff <<
-    \kudumstaff
+    \kudumStaff
     \numericTimeSignature
     \time {usul["time"]}
     \new DrumVoice {{ {bars}\bar "|." }}
