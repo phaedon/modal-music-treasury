@@ -1,5 +1,6 @@
 \version "2.26.0"
 
+#(if (not (ly:get-option 'preview)) (set-global-staff-size 19))
 \include "lib/makam-includes.ily"
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
@@ -11,7 +12,7 @@ measures={}
 haneone = \relative c' {
   \Hane "I." ""
   g''4 f8 g4 c16 bfk afk bfk g4 r8
-  d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d
+  d'32 c16. c32 bfc16. bfc32 afb16. afb8. g16 afb16 g f efc f8 efc d \break
   bfk'4 a8   bfk16 c bfk8   a16 bfk a8  g8 fb efb
   d4 c8 g'8 d efc16 f efc f g4 r8
 }
@@ -19,7 +20,7 @@ haneone = \relative c' {
 teslim = \relative c' {
   \CustomSegno "Teslim" ""
   g''16 afk g8 f efk8. d16 efk8 f g16 afk32 g f16 efk d c
-  d8 bfk' afk g f16 efk d16 c bfk d c4 r8
+  d8 bfk' afk g f16 efk d16 c bfk d c4 r8 \break
   bfk8 c d  \tuplet 3/2 {efk d c}  \tuplet 3/2 {bfk afk g} afk8 g f
   g8 efk'16 d c8 bfk16 d c d bfk afk afk g g4 r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
@@ -27,7 +28,7 @@ teslim = \relative c' {
 hanetwo = \relative c' {
   \Hane "II." ""
   g''4 bfc16 c bfc afb g fb g8 afb g fb efb
-  afb4. fb4 g efb r8
+  afb4. fb4 g efb r8 \break
   d4 afb'8 g fb16 efb d16 c bfc d c8 bfc afb
   g16 afb bfc c d bfc c8. d16 efc f efc f g4 r8-\MySegno #'(-0.0 . -0.0)
 }
@@ -35,7 +36,7 @@ hanetwo = \relative c' {
 hanethree = \relative c' {
   \Hane "III." ""
   bfk''4 afk16 g g4 c16 bfk afc bfk c8 dfb efc
-  f8. g16 efc dfb c8. bfk16 dfb16 c bfk a bfk4 r8
+  f8. g16 efc dfb c8. bfk16 dfb16 c bfk a bfk4 r8 \break
   bfk16 afc g afc g f efc8 cfc' bfk8 afc g4 f16 efc
   f4 d8 efc16 f efc8 f16 g f8 g4 r8-\MySegno #'(-0.0 . -0.0)
 }
@@ -67,7 +68,7 @@ MelodyForm = {
   \haneone \bar "||" \SectionBreak
   \teslim \bar "|." \SectionBreak
   \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar "||" \SectionBreak
+  \hanethree \bar "||" \SectionBreak \pageBreak
   \SenginSemai
   \hanefour \bar "||"
 }
@@ -137,7 +138,10 @@ UsulFormMidi = {
 }
 
 \paper {
+  system-system-spacing.basic-distance = #12
   ragged-last-bottom = ##t
+  % More room under the title at the top of page 2.
+  top-system-spacing.basic-distance = #18
 }
 
 \book {
