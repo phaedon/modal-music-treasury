@@ -182,15 +182,15 @@ daimaCesmim = \relative c' {
   g4) r2. |
 }
 
-BarlinesForm = \repeat unfold 24 \CenberBars
+barlinesForm = \repeat unfold 24 \CenberBars
 
 % Each bar takes two lines.
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 24 { s4*14 \break s4*10 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \Cenber
   \key g \rasticedid
   \navekiGamzen \bar "||"
@@ -203,8 +203,8 @@ MelodyForm = {
 }
 
 % The words as they are printed. A dot before π, τ, δ or τζ is in the source.
-LyricsOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+verseOne = {
+  \new Lyrics \lyricsto "melodyForm" {
     % navekiGamzen
     Αχ να -- ϐε -- κι γαμ -- ζε -- ζεμ κι χερ ·δεμ
     αχ πα -- γρι -- μι ·που -- ουρ χουν ϊ -- ·δερ
@@ -230,7 +230,7 @@ LyricsOne = {
 
 % The source has no poem of its own. These are the words under the notes, joined and in modern
 % Turkish spelling.
-LyricsPrint = \markup {
+poem = \markup {
   \fill-line {
     \column {
       \null
@@ -270,20 +270,20 @@ LyricsPrint = \markup {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
-        \LyricsOne
+        \verseOne
       >>
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/32) }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%
