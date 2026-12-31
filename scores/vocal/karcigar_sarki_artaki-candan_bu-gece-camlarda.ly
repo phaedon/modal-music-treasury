@@ -8,16 +8,16 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% Between \Saz and \Soz the instruments play alone, so the notes take no words.
-% \Saz goes after the note that carries the last syllable.
+% Between \saz and \soz the instruments play alone, so the notes take no words.
+% \saz goes after the note that carries the last syllable.
 % When a passage runs on to the next line, "(SAZ)" isn't repeated there.
 % The source slurs only its grace notes: \melisma and \melismaEnd hold a syllable without one.
-Saz = {
+saz = {
   \melisma
   \SpanTextUp "(SAZ)"
   \once \override TextSpanner.bound-details.left-broken.text = ##f
 }
-Soz = \melismaEnd
+soz = \melismaEnd
 
 buGece = \relative c'' {
   % Source page 1
@@ -25,46 +25,46 @@ buGece = \relative c'' {
   \repeat volta 2 {
     % The voice rests while the instruments play the A.
     << { \voiceOne r4 \oneVoice } \new Voice { \voiceTwo a4 } >>
-    d8[ d] a4 \Saz a8-.[\startTextSpan a-. a-.]\stopTextSpan |
-    \Soz bfc8[ \melisma c] \melismaEnd d[ d] d[ \melisma e] \melismaEnd d[ \melisma c] bfc |
-    a8. g16 \melismaEnd c8[ d] d4 \Saz g8.\startTextSpan fb16 efb d |
-    d4\stopTextSpan \Soz g8[ g16 \melisma fb] \melismaEnd
+    d8[ d] a4 \saz a8-.[\startTextSpan a-. a-.]\stopTextSpan |
+    \soz bfc8[ \melisma c] \melismaEnd d[ d] d[ \melisma e] \melismaEnd d[ \melisma c] bfc |
+    a8. g16 \melismaEnd c8[ d] d4 \saz g8.\startTextSpan fb16 efb d |
+    d4\stopTextSpan \soz g8[ g16 \melisma fb] \melismaEnd
     efb8[ \melisma \acciaccatura fb8 efb16 d] d4 efb16 d |
     d4 \melismaEnd c8[ d] d4
   }
   \alternative {
-    { \Saz c8.\startTextSpan bfc16 bfc a\stopTextSpan | }
-    { \Saz d16\startTextSpan efb fb g fb a | }
+    { \saz c8.\startTextSpan bfc16 bfc a\stopTextSpan | }
+    { \saz d16\startTextSpan efb fb g fb a | }
   }
 }
 
 felekden = \relative c'' {
   \CustomSegno "" ""
   \repeat volta 2 {
-    g'4\stopTextSpan \Soz fb8[ g] g[ \melisma fb] efb[ d] c |
+    g'4\stopTextSpan \soz fb8[ g] g[ \melisma fb] efb[ d] c |
     \melismaEnd d4 efb8[ \acciaccatura fb8 efb16 \melisma d] \melismaEnd
-    d16[ \melisma c c bfc] \melismaEnd c8. \Saz g'16\startTextSpan fb g |
-    a4\stopTextSpan \Soz g8[ a] a4 \melisma c16[ bfk a g] f[ efc] |
+    d16[ \melisma c c bfc] \melismaEnd c8. \saz g'16\startTextSpan fb g |
+    a4\stopTextSpan \soz g8[ a] a4 \melisma c16[ bfk a g] f[ efc] |
     efb8.[ d16] \melismaEnd g8[ g16 \melisma efc] \melismaEnd
     efc8.[ \melisma d16] d8[ \acciaccatura fb8 efb16 d] c[ bfc] |
   }
   \alternative {
-    { c8.[ bfc16] \melismaEnd d8[ d] a4 \Saz d16\startTextSpan efb fb g fb a\stopTextSpan | }
+    { c8.[ bfc16] \melismaEnd d8[ d] a4 \saz d16\startTextSpan efb fb g fb a\stopTextSpan | }
     {
-      \Soz \melisma c,8.[ bfc16] \melismaEnd d8[ d] a4 \Saz g'4\startTextSpan f16 a |
+      \soz \melisma c,8.[ bfc16] \melismaEnd d8[ d] a4 \saz g'4\startTextSpan f16 a |
       \bar "||"
     }
   }
 }
 
 denize = \relative c'' {
-  g'4\stopTextSpan \Soz f8[ g] g[ \melisma f] \melismaEnd g16[ \melisma f efc d] efc8 |
+  g'4\stopTextSpan \soz f8[ g] g[ \melisma f] \melismaEnd g16[ \melisma f efc d] efc8 |
   \melismaEnd f8[ \melisma g] \melismaEnd a[ \melisma f] \melismaEnd
-  \tuplet 3/2 { g16[ \melisma f efc } efc d] \melismaEnd d8. \Saz g16\startTextSpan fb g |
-  a4\stopTextSpan \Soz g8[ a] a4 \Saz a16.[\startTextSpan bfk32 a16 bfk] a[ g] |
-  g16.[ fb32 g8]\stopTextSpan \Soz fb8[ g] g4 \Saz g16.[\startTextSpan afk32 g16 afk] g[ fb] |
-  f16.[ efc32 f8]\stopTextSpan \Soz g8[ g] d4
-  \Saz d16[\startTextSpan efb fb g] fb[ a]\stopTextSpan-\MySegno #'(-0.0 . -0.0) |
+  \tuplet 3/2 { g16[ \melisma f efc } efc d] \melismaEnd d8. \saz g16\startTextSpan fb g |
+  a4\stopTextSpan \soz g8[ a] a4 \saz a16.[\startTextSpan bfk32 a16 bfk] a[ g] |
+  g16.[ fb32 g8]\stopTextSpan \soz fb8[ g] g4 \saz g16.[\startTextSpan afk32 g16 afk] g[ fb] |
+  f16.[ efc32 f8]\stopTextSpan \soz g8[ g] d4
+  \saz d16[\startTextSpan efb fb g] fb[ a]\stopTextSpan-\MySegno #'(-0.0 . -0.0) |
   \bar "|."
 }
 
@@ -97,7 +97,7 @@ MelodyForm = {
   \denize
 }
 
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % buGece
     Bu ge -- ce çam -- lar -- da kal -- sak __ ne o -- lur
@@ -112,9 +112,9 @@ LyricsOne={
   }
 }
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markuplist {
   \vspace #1
@@ -171,7 +171,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

@@ -210,7 +210,7 @@ needs it, for example to fit a page.
 
 - One syllable per sung note, with `--` within a word and `__` where the last syllable
   is held. Slurs hold a syllable by themselves. For instrumental passages and other
-  notes without words, use `\melisma` and `\melismaEnd`, as `\Saz` and `\Soz` do in the
+  notes without words, use `\melisma` and `\melismaEnd`, as `\saz` and `\soz` do in the
   Gerdâniye score. Mark longer instrumental passages with `\SpanTextUp "(SAZ)"`, as in
   the Karcığar score, and don't let the line that extends a syllable run into them.
 - Restore missing Turkish letters (ğ, ş, ı, circumflexes). Otherwise keep the scribe's
@@ -281,8 +281,8 @@ is the model. The commands set the font, its size and the spacing, so don't set 
   a long usul, turn off automatic breaks and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:
 
-      SakilLines = { s4*14 \break s4*18 \break s4*16 \break }
-      TheBreaks = { \autoLineBreaksOff \repeat unfold 5 \SakilLines }
+      sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
+      TheBreaks = { \autoLineBreaksOff \repeat unfold 5 \sakilLines }
 
   Otherwise LilyPond will start a new bar in the middle of a line. With automatic breaks
   off, music without a `\break` runs off the page with no

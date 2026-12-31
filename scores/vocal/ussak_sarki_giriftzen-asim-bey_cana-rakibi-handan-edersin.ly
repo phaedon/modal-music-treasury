@@ -86,7 +86,7 @@ MelodyForm = {
   \aranagme \bar "|."
 }
 
-LyricsOne = {
+lyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % canaRakibi
     Câ -- nâ ra -- kî -- bi han -- dân e -- der -- sin \MySkip #16
@@ -99,7 +99,7 @@ LyricsOne = {
   }
 }
 
-LyricsTwo = {
+lyricsTwo = {
   \new Lyrics \lyricsto "MelodyForm" {
     % canaRakibi
     \MySkip #26
@@ -159,7 +159,7 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \LyricsOne \LyricsTwo
+        \lyricsOne \lyricsTwo
       >>
     >>
     \layout {

@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-haneone = \relative c'' {
+haneOne = \relative c'' {
   % Source page 1
   \Hane "I." ""
   c4~ c16 bfk' afk g g2 f8[ g f efk] f4 g
@@ -26,26 +26,26 @@ teslim = \relative c'' {
   efk16 d c d bfk8 c bfk afk g f r8 g'16 f efk d c8 bfk8. afk16 bfk afk afk g
 }
 
-teslimfirst = \relative c'' {
+teslimFirst = \relative c'' {
   g4. efc'16 f g f efc f g4 |
 }
 
-haneyetwo = \relative c'' {
+haneyeTwo = \relative c'' {
   \MyVoltaNext \markup {"II." \HaneyeText}
   g4. d'16 efk d c bfc c d4 |
 }
 
-haneyethree = \relative c'' {
+haneyeThree = \relative c'' {
   \MyVoltaNext \markup {"III." \HaneyeText}
   g4. bfk'8 a c bfk4 |
 }
 
-haneyefour = \relative c'' {
+haneyeFour = \relative c'' {
   \MyVoltaNext \markup {"IV." \HaneyeText}
   g4. f'8 g2 | \MyVoltaOff
 }
 
-hanetwo = \relative c'' {
+haneTwo = \relative c'' {
   % Source page 2
   \Hane "II." ""
   d8.[ efk16 f8 g] f efk16 f d8 c bfk8. afk16 g4 f'8. efk16 d4
@@ -56,7 +56,7 @@ hanetwo = \relative c'' {
   bfk8[ c bfk afk] g f r16 efk' d c c4. \TripletSixteen {f16 efc f} g2-\MySegno #'(-0.0 . -0.0) |
 }
 
-hanethree = \relative c'' {
+haneThree = \relative c'' {
   \Hane "III." ""
   a'8.[ bfk16 c8 d] c bfk a g f4 d'8 c16 bfk bfk2
   bfk8[ a bfk c] bfk[ c bfk a] a8 gfb4 f8 bfk16 a gfb f efk4 d4 efk efk8[ gfb f efk]
@@ -67,7 +67,7 @@ hanethree = \relative c'' {
   c8[ bfk a g] fb efk fb16 efk efk d d4. c8 g'16 f! efc f g4-\MySegno #'(-0.0 . -0.0) |
 }
 
-hanefour = \relative c'' {
+haneFour = \relative c'' {
   \Hane "IV." ""
   afk'16 g f efc d efc f g \slashedGrace afk8 g8 f f16 bfk afk g g2~ g
   g2~ g4 r \Triplet {bfk8 a g f efk d c d efk f g a} c8 bfk4 a16 g g2
@@ -87,36 +87,36 @@ BarlinesForm = {
 }
 
 % Each bar takes three lines: 3, 3 and 2 of the usul's eight groups of 4/4.
-MuhammesLines = { s1*3 \break s1*3 \break s1*2 \break }
+muhammesLines = { s1*3 \break s1*3 \break s1*2 \break }
 
 TheBreaks = {
   \autoLineBreaksOff
-  \repeat unfold 3 \MuhammesLines
+  \repeat unfold 3 \muhammesLines
   % The endings that lead on to hanes II, III and IV
   s1*3 \break
-  \repeat unfold 6 \MuhammesLines
+  \repeat unfold 6 \muhammesLines
 }
 
 MelodyForm = {
   \Muhammes
   \key g \kurdilihicazkar
-  \haneone \bar ".|:-||" \SectionBreak
+  \haneOne \bar ".|:-||" \SectionBreak
   \teslim
   \MyVolta \markup {""}
-  \teslimfirst \bar ":|."
-  \lastCell \haneyetwo \bar "||"
-  \lastCell \haneyethree \bar "||"
-  \lastCell \haneyefour \bar "||" \SectionBreak
-  \hanetwo \bar "||" \SectionBreak
-  \hanethree \bar "||" \SectionBreak
-  \hanefour \bar "||"
+  \teslimFirst \bar ":|."
+  \lastCell \haneyeTwo \bar "||"
+  \lastCell \haneyeThree \bar "||"
+  \lastCell \haneyeFour \bar "||" \SectionBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -127,12 +127,12 @@ usulcreate = {
 MelodyFormMidi = {
   \Muhammes
   \key g \kurdilihicazkar
-  \haneone
+  \haneOne
   \teslim
-  \teslimfirst
-  \hanetwo
-  \hanethree
-  \hanefour
+  \teslimFirst
+  \haneTwo
+  \haneThree
+  \haneFour
 }
 
 UsulFormMidi = \repeat unfold 9 {
@@ -180,7 +180,7 @@ UsulFormMidi = \repeat unfold 9 {
         \new Voice = "MelodyForm" \transpose g g <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
     >>
     \layout {

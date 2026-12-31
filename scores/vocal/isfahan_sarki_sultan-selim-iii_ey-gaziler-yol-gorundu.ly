@@ -8,26 +8,26 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% The source has no slurs, only ties. Between \Tut and \Son a syllable is held, so the
-% notes take no words. \Tut goes after the note that carries the syllable.
-Tut = \melisma
-Son = \melismaEnd
+% The source has no slurs, only ties. Between \tut and \son a syllable is held, so the
+% notes take no words. \tut goes after the note that carries the syllable.
+tut = \melisma
+son = \melismaEnd
 
 eyGaziler = \relative c'' {
   \repeat volta 2 {
     % Source page 1
     \tempo 4 = 104
     \bar ".|:"
-    g4 d' c d4. \Tut e8 d e d c |
-    \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc |
+    g4 d' c d4. \tut e8 d e d c |
+    \son g'8 \tut f \son e \tut d \son c \tut bfc \son c4. \tut d8 c d c bfc |
     \NimSofyan \quarterBeams
-    bfc4 \Son bfc8 c |
+    bfc4 \son bfc8 c |
     d4~ d |
-    e8 \Tut f e d |
-    \Son e8. \Tut d16 cb8 d |
-    cb8 d e16 f \Son
-    { e16 \Tut d } |
-    \Son d4~ d~ |
+    e8 \tut f e d |
+    \son e8. \tut d16 cb8 d |
+    cb8 d e16 f \son
+    { e16 \tut d } |
+    \son d4~ d~ |
     d4 r |
   }
 }
@@ -35,15 +35,15 @@ eyGaziler = \relative c'' {
 daglarTaslar = \relative c'' {
   \repeat volta 2 {
     \DevriHindiFour
-    f4 f f8 \Tut e \Son f \Tut e f g g f e d |
-    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc |
+    f4 f f8 \tut e \son f \tut e f g g f e d |
+    \son g8 \tut f \son e \tut d \son c \tut bfc \son c \tut bfc c d c d c bfc |
     \NimSofyan \quarterBeams
-    bfc4 \Son bfc8 c |
+    bfc4 \son bfc8 c |
     d4~ d |
-    e8 \Tut f e d |
-    \Son e8. \Tut d16 cb8 d |
-    cb8 d e16 f \Son e \Tut d |
-    \Son d4~ d~ |
+    e8 \tut f e d |
+    \son e8. \tut d16 cb8 d |
+    cb8 d e16 f \son e \tut d |
+    \son d4~ d~ |
     d4 r |
   }
 }
@@ -51,40 +51,40 @@ daglarTaslar = \relative c'' {
 benimAhuzarima = \relative c'' {
   r4 bfc8 c |
   d4~ d |
-  a4. \Tut e'8 |
-  \Son e8 \Tut d c bfc |
-  bfc8 a c \Son bfc16 \Tut a |
-  \Son a4~ a~ |
+  a4. \tut e'8 |
+  \son e8 \tut d c bfc |
+  bfc8 a c \son bfc16 \tut a |
+  \son a4~ a~ |
   a4 r
   \bar ".|:-||"
 }
 
 dunGece = \relative c'' {
   \DevriHindiFour
-  g4 d' c d4. \Tut e8 d e d c |
-  \Son g'8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c4. \Tut d8 c d c bfc |
+  g4 d' c d4. \tut e8 d e d c |
+  \son g'8 \tut f \son e \tut d \son c \tut bfc \son c4. \tut d8 c d c bfc |
   \NimSofyan \quarterBeams
-  bfc4 \Son bfc8 c |
+  bfc4 \son bfc8 c |
   d4~ d |
-  e8 \Tut f e d |
-  \Son e8. \Tut d16 cb8 d |
-  cb8 d e16 f \Son e \Tut d |
-  \Son d4~ d~ |
+  e8 \tut f e d |
+  \son e8. \tut d16 cb8 d |
+  cb8 d e16 f \son e \tut d |
+  \son d4~ d~ |
   d4 r \bar ":|.|:"
 }
 
 altimToprak = \relative c'' {
   \repeat volta 2 {
     \DevriHindiFour
-    f4 f f8 \Tut e \Son f \Tut e f g g f e d |
-    \Son g8 \Tut f \Son e \Tut d \Son c \Tut bfc \Son c \Tut bfc c d c d c bfc |
+    f4 f f8 \tut e \son f \tut e f g g f e d |
+    \son g8 \tut f \son e \tut d \son c \tut bfc \son c \tut bfc c d c d c bfc |
     \NimSofyan \quarterBeams
-    bfc4 \Son bfc8 c |
+    bfc4 \son bfc8 c |
     d4~ d |
-    e8 \Tut f e d |
-    \Son e8. \Tut d16 cb8 d |
-    cb8 d e16 f \Son e \Tut d |
-    \Son d4~ d~ |
+    e8 \tut f e d |
+    \son e8. \tut d16 cb8 d |
+    cb8 d e16 f \son e \tut d |
+    \son d4~ d~ |
     d4 r |
   }
 }
@@ -92,10 +92,10 @@ altimToprak = \relative c'' {
 birYanaSen = \relative c'' {
   r4 bfc8 c |
   d4~ d |
-  a4. \Tut e'8 |
+  a4. \tut e'8 |
   e8 d c bfc |
-  \Son bfc8 \Tut a c \Son bfc16 \Tut a |
-  \Son a4~ a~ |
+  \son bfc8 \tut a c \son bfc16 \tut a |
+  \son a4~ a~ |
   a4 r \bar "||"
 }
 
@@ -142,7 +142,7 @@ MelodyForm = {
   \birYanaSen
 }
 
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % eyGaziler
     Ey gâ -- zi -- ler __ yol gö -- rün -- dü __
@@ -163,13 +163,13 @@ LyricsOne={
   }
 }
 
-LyricsTwo={
+lyricsTwo={
   \new Lyrics \lyricsto "MelodyForm" {
     % eyGaziler
     \repeat unfold 15 { \skip 1 }
     % daglarTaslar
     u -- çan kuş -- lar __ da -- ya -- na --
-    % The next line has words only in LyricsOne, so the extender doesn't go on there.
+    % The next line has words only in lyricsOne, so the extender doesn't go on there.
     \once \override LyricExtender.after-line-breaking =
     #(lambda (grob)
        (unless (unbroken-or-first-broken-spanner? grob)
@@ -248,7 +248,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo
+        \lyricsOne \lyricsTwo
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

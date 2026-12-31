@@ -8,13 +8,13 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-% Between \Saz and \Soz the instruments play alone, so the notes take no words.
-% \Saz goes after the note that carries the last syllable.
-Saz = {
+% Between \saz and \soz the instruments play alone, so the notes take no words.
+% \saz goes after the note that carries the last syllable.
+saz = {
   \melisma
   \SpanTextUp "(SAZ)"
 }
-Soz = \melismaEnd
+soz = \melismaEnd
 
 bilmemKi = \relative c'' {
   % Source page 1
@@ -28,15 +28,15 @@ bilmemKi = \relative c'' {
     a'16( g) g( fb) fb16.( g32 fb16 efb efb d) |
   }
   \alternative {
-    { d4 \Saz c8\startTextSpan bfc16 a a8\stopTextSpan | }
-    { \Soz d4 \Saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan | }
+    { d4 \saz c8\startTextSpan bfc16 a a8\stopTextSpan | }
+    { \soz d4 \saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan | }
   }
 }
 
 sadOlsa = \relative c'' {
   \CustomSegno "" ""
   \repeat volta 2 {
-    \Soz g'8.( a16) a4. |
+    \soz g'8.( a16) a4. |
     c8 bfk16( a) g( fb efb d c8) |
     d8( c16 bfc fb'8[ efb d]) |
     d16( c) c( bfc) d8[( c bfc)] |
@@ -45,14 +45,14 @@ sadOlsa = \relative c'' {
     e16( d) d( c) c8( bfc bfc16 a) |
   }
   \alternative {
-    { a4 \Saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan | }
-    { \Soz a,4 \Saz a16.\startTextSpan bfc32 c16 d e8\stopTextSpan | }
+    { a4 \saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan | }
+    { \soz a,4 \saz a16.\startTextSpan bfc32 c16 d e8\stopTextSpan | }
   }
 }
 
 halaElemi = \relative c'' {
   \repeat volta 2 {
-    \Soz d8.( e16) e4( d8) |
+    \soz d8.( e16) e4( d8) |
     d8 efb16( d) d4. |
     efb16( d c bfc c d efb fb d c) |
     c16( bfc) bfc( a) a4. |
@@ -61,8 +61,8 @@ halaElemi = \relative c'' {
     a'16( g) g( fb) fb16.( g32 fb16 efb efb d) |
   }
   \alternative {
-    { d4 \Saz e16.\startTextSpan d32 c16 d e8\stopTextSpan | }
-    { \Soz d4 \Saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan-\MySegno #'(-0.0 . -0.0) | }
+    { d4 \saz e16.\startTextSpan d32 c16 d e8\stopTextSpan | }
+    { \soz d4 \saz d16.\startTextSpan efb32 fb16 g a8\stopTextSpan-\MySegno #'(-0.0 . -0.0) | }
   }
 }
 
@@ -114,7 +114,7 @@ MelodyForm = {
   \aranagme
 }
 
-LyricsOne={
+lyricsOne={
   \new Lyrics \lyricsto "MelodyForm" {
     % bilmemKi
     Bil -- mem ki sa -- fâ neş -- e bu öm -- rün __ ne -- re -- sin -- de de
@@ -125,9 +125,9 @@ LyricsOne={
   }
 }
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markuplist {
   \vspace #1
@@ -191,7 +191,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

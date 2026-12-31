@@ -96,49 +96,49 @@ mulazimeLast = \relative c'' {
   fb8 eb d eb fb4~ fb8 r |
 }
 
-MulazimeMark = \HaneNoText \MulazimeText ""
+mulazimeMark = \HaneNoText \MulazimeText ""
 
 % One cycle, divided as the usul is: 3+2+2+3+2+2 half notes. The source has a dotted
 % barline after every two.
-CycleBars = {
+cycleBars = {
   s1. \dottedLine s1 \dottedLine s1 \dottedLine
   s1. \dottedLine s1 \dottedLine s1
 }
 
 BarlinesForm = {
   % I. Hâne, Mülâzime
-  \repeat unfold 3 \CycleBars
-  \CycleBars \forgetAccidentals s1
+  \repeat unfold 3 \cycleBars
+  \cycleBars \forgetAccidentals s1
   % II. Hâne, Mülâzime
-  \repeat unfold 4 \CycleBars \forgetAccidentals s1 \dottedLine s1
+  \repeat unfold 4 \cycleBars \forgetAccidentals s1 \dottedLine s1
   % III. Hâne. The second ending starts at the usul's third group. The source starts both
   % endings three notes earlier, but those are the same in both.
-  \repeat unfold 2 \CycleBars \forgetAccidentals
+  \repeat unfold 2 \cycleBars \forgetAccidentals
   s1 \dottedLine s1. \dottedLine s1 \dottedLine s1
   % Mülâzime
-  \repeat unfold 2 \CycleBars \forgetAccidentals s1 \dottedLine s1
+  \repeat unfold 2 \cycleBars \forgetAccidentals s1 \dottedLine s1
   % IV. Hâne, Mülâzime
-  \repeat unfold 6 \CycleBars
+  \repeat unfold 6 \cycleBars
 }
 
 % Each bar takes two lines, the two halves of the usul: 3+2+2 half notes each.
-CycleLines = { s2*7 \break s2*7 \break }
+cycleLines = { s2*7 \break s2*7 \break }
 
 TheBreaks = {
   \autoLineBreaksOff
-  \repeat unfold 3 \CycleLines
+  \repeat unfold 3 \cycleLines
   s2*7 \break s2*9 \break
-  \repeat unfold 4 \CycleLines s1*2 \break
-  \repeat unfold 2 \CycleLines s2*9 \break
-  \repeat unfold 2 \CycleLines s1*2 \break
-  \repeat unfold 6 \CycleLines
+  \repeat unfold 4 \cycleLines s1*2 \break
+  \repeat unfold 2 \cycleLines s2*9 \break
+  \repeat unfold 2 \cycleLines s1*2 \break
+  \repeat unfold 6 \cycleLines
 }
 
 MelodyForm = {
   \DevriKebirFourteenTwo
   \key fb \bestenigar
   \haneOne \bar "||" \SectionBreak
-  \MulazimeMark
+  \mulazimeMark
   \mulazime \toLow
   % The source closes this repeat and the one after the III. Hâne without opening them.
   \MyVolta \markup \volta-number "1." \relative c'' { bfc8 dfb c4~ c c8 c | } \bar ":|."
@@ -146,7 +146,7 @@ MelodyForm = {
   \repeat volta 2 {
     \haneTwo \bar "||"
     % Source page 2
-    \MulazimeMark
+    \mulazimeMark
     \mulazime
     \alternative {
       { \toLow \endLow }
@@ -162,20 +162,20 @@ MelodyForm = {
     }
   }
   \bar "||" \SectionBreak
-  \MulazimeMark
+  \mulazimeMark
   \mulazime
   \MyVolta \markup \volta-number "1." \endHigh \bar ":|."
   \MyVoltaNext \markup \volta-number "2." \partial 1*2 \toLow \endLow \MyVoltaOff \bar "||" \SectionBreak
   \haneFour \bar "||" \SectionBreak
-  \MulazimeMark
+  \mulazimeMark
   \mulazimeLast \bar "|."
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -221,7 +221,7 @@ usulcreate = {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
     >>
     \layout {

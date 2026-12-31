@@ -75,7 +75,7 @@ MelodyForm = {
   \aranagme \bar "|."
 }
 
-LyricsOne = {
+lyricsOne = {
   \new Lyrics \lyricsto "MelodyForm" {
     % kimselerGelmez
     Kim -- se -- ler gel -- mez se -- nin fer \MySkip #5 yâ -- dı â -- teş
@@ -139,7 +139,7 @@ LyricsPrint = \markup {
           \StaffOverrides
           \MelodyForm
         >>
-        \LyricsOne
+        \lyricsOne
       >>
     >>
     \layout {

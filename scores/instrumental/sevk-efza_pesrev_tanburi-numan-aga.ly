@@ -4,7 +4,7 @@
 
 %%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   \repeat volta 2 {
     c'4. g'8 afb4. g8 f2 e f8 e f g afb g f e f g f e f4 g e f4~ f e4
@@ -23,7 +23,7 @@ HaneOne = \relative c' {
   }
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   \repeat volta 2 {
     g'4 a4~ a c4 c16 bfk c d c8 bfk a8. g16 f4 c'8 e dfb c c bfk a4 bfk8 c bfk a bfk4 c8 dfb bfk4 c4~ c dfb4
@@ -42,7 +42,7 @@ HaneTwo = \relative c' {
   }
 }
 
-HaneThree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   \repeat volta 2 {
     g''4 a4~ a c8 bfk a4 a8 g a bfk c bfk c8. bfk16 a8 bfk a4 g a8. g16 f8 g a g a4 f g4~ g a4
@@ -61,7 +61,7 @@ HaneThree = \relative c' {
   }
 }
 
-HaneFour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." ""
   \repeat volta 2 {
     bfk'4 c4~ c dfb4 dfb c8 dfb c4 bfk8 c bfk4 a8 bfk a4 gb a4. bfk8 c bfk c4 bfk c4~ c dfb4
@@ -94,15 +94,15 @@ MelodyForm = {
   \AgirSakil
   \key f \sevkefza
   \bar ".|:"
-  \HaneOne \bar ".|:-||"
-  \HaneTwo \bar ".|:-||"
-  \HaneThree \bar ".|:-||"
-  \HaneFour \bar "|."
+  \haneOne \bar ".|:-||"
+  \haneTwo \bar ".|:-||"
+  \haneThree \bar ".|:-||"
+  \haneFour \bar "|."
 }
 
 % The usul, once under the first cycle.
 % Kantemir's pattern, in notes four times as long.
-UsulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
+usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
 
 %%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%
 
@@ -141,7 +141,7 @@ UsulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
           \MelodyForm
         >>
       >>
-      \new DrumStaff { \kudumstaff \UsulKantemir }
+      \new DrumStaff { \kudumstaff \usulKantemir }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

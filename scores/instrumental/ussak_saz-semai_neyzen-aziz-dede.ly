@@ -8,7 +8,7 @@ usulbreak=\breakUsulOff
 SectionBreak=\breakSectionOn
 measures={}
 
-HaneOne = \relative c' {
+haneOne = \relative c' {
   \Hane "I." ""
   g'8 a a a16 bfc a g a g fb g a4 bfc8
   g4 c8 bfc16. a32 bfc16 c bfc16. a32 g16 bfc a4 r8
@@ -17,7 +17,7 @@ HaneOne = \relative c' {
 
 }
 
-Teslim = \relative c' {
+teslim = \relative c' {
   \CustomSegno "Teslim" ""
   a'4 f'8 e8. c16 d8 e f g f16 e
   d4 c16 bfc a8. g16 f'16. e32 d16 e d4 r8
@@ -26,7 +26,7 @@ Teslim = \relative c' {
   r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)"
 }
 
-HaneTwo = \relative c' {
+haneTwo = \relative c' {
   \Hane "II." ""
   g'4 d'8 d8. efb16 fb8 g16 a fb8 efb d
   d4 bfc8 c16 d c d c bfc bfc a a4 r8
@@ -35,7 +35,7 @@ HaneTwo = \relative c' {
   r8-\MySegno #'(-0.0 . -0.0)
 }
 
-HaneThree = \relative c' {
+haneThree = \relative c' {
   \Hane "III." ""
   g''8 a a a16 bfk a g a g fb g fb8 g a
   fb efb d a' g16 fb fb efb efb d d efb fb g a8
@@ -44,7 +44,7 @@ HaneThree = \relative c' {
 
 }
 
-HaneFour = \relative c' {
+haneFour = \relative c' {
   \Hane "IV." \SenginSemaiText a'8. f'16 f8. e16 e8. d16 c8. e16 d2
   c8. d16 e8. f16 g8. a16 g8. f16 e8. d16 c8. bfc16
   a8. a'16 g8. f16 f8. e16 e8. d16 \TupletString \tuplet 3/2 { f8 e d c bfc a}
@@ -59,19 +59,19 @@ TheBreaks = { }
 MelodyForm = {
   \AksakSemai
   \key a \ussak
-  \HaneOne \bar "||" \SectionBreak
-  \Teslim \bar "|." \SectionBreak
-  \HaneTwo \bar "||" \SectionBreak
-  \HaneThree \bar "||" \SectionBreak
+  \haneOne \bar "||" \SectionBreak
+  \teslim \bar "|." \SectionBreak
+  \haneTwo \bar "||" \SectionBreak
+  \haneThree \bar "||" \SectionBreak
   \SenginSemai
-  \HaneFour \bar "||"
+  \haneFour \bar "||"
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -84,20 +84,20 @@ MelodyFormMidi = {
   \AksakSemai
   \key a \ussak
   \tempo 4=50
-  \HaneOne
-  \Teslim
-  \HaneTwo
-  \Teslim
-  \HaneThree
-  \Teslim
+  \haneOne
+  \teslim
+  \haneTwo
+  \teslim
+  \haneThree
+  \teslim
 
   \SenginSemai
   \tempo 4=70
-  \HaneFour
+  \haneFour
 
   \AksakSemai
   \tempo 4=60
-  \Teslim
+  \teslim
 }
 
 UsulFormMidi = {
@@ -139,7 +139,7 @@ UsulFormMidi = {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
       %\new DrumStaff << \kudumstaff \UsulForm >>
     >>

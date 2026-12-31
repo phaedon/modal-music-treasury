@@ -9,7 +9,7 @@ SectionBreak=\breakSectionOn
 measures={}
 
 % The source has six sections without names
-SectionOne = \relative c' {
+sectionOne = \relative c' {
   % Source page 24
   g'8 r d' efb16( fb) | efb8 d16( efb) d8 c | d16( c) bfc( c) bfc( c) a8 | r8 bfc16( c) bfc( c) a8 |
   bfc16( c bfc c) d( efb d c) | d16( c bfc c) bfc8 g | a16( bfc a g) a8 bfc16( c) | bfc16( a) g8 d' efb16( fb) |
@@ -20,14 +20,14 @@ SectionOne = \relative c' {
   bfc16( a) g8~ g \tuplet 3/2 { a16( g a) } | g8. c16 bfc8 c | d16( e f g) e( f d e) | c16 d bfc c a8 bfc |
 }
 
-SectionTwo = \relative c' {
+sectionTwo = \relative c' {
   g'8 r d' efb16( fb) | efb8 d16( efb) d8 cb | d16( cb) bfc8 cb d | r8 fb4 efb8 |
   fb8 d efb16 d cb d | cb8 d4 c8 | c16( d c bfc) c8 d | d8 r a'4 |
   g8. a16 bfk( c bfk a) | a16( g) g( fb) efb( d) c8-. | d8. efb16 fb8 g16( a) | g16( fb efb fb) efb( d c d) |
   c8 d4 bfc8 | c16( d c bfc) c8 d |
 }
 
-SectionThree = \relative c'' {
+sectionThree = \relative c'' {
   d8. efb16 d8 c | d8 efb16( fb) efb8 fb16( g) | fb16( efb d efb) d8 c | d16( c bfc c) bfc( ab) bfc8 |
   bfc8 c16( d) c8 bfc | c8 d \slashedGrace e8 d16( cb) d8 | g,8. a16 bfc8 c | d8 efb4-> d8 |
   d8 cb16( d) cb8 d | efb8 d a' g16( fb) | fb16 efb d8 r \tuplet 3/2 { efb16( d efb) } | d8. bfc16 c( d c bfc) |
@@ -36,30 +36,30 @@ SectionThree = \relative c'' {
   g8. d'16 e8 d16( c) | d16( c bfc c) bfc8 g | a16( bfc a g) d'8 c16( bfc) | bfc16( a) g4 \tuplet 3/2 { a16( g a) } |
 }
 
-SectionThreeFirstEnding = \relative c' {
+sectionThreeFirstEnding = \relative c' {
   g'8. c16 bfc8 c | d16( e f g) e( f) d( e) | c16( d) bfc( c) a8( bfc) |
 }
 
-SectionThreeSecondEnding = \relative c' {
+sectionThreeSecondEnding = \relative c' {
   g'8. g'16 e( fb g a) | fb8 g4. | g32( fb g a) g16 fb efb( d) c8 |
 }
 
-SectionFour = \relative c'' {
+sectionFour = \relative c'' {
   g'4 fb | a16( g fb g) fb( g a bfk) | g8 a4. | r8 g4 c8 |
   a8 bfk16( a) g8 a16( g) | fb8 g16( fb) efb8 fb16( efb) | d8 efb16 d c4 | fb16( g) fb( g) a8 g |
   a16( g) fb4-> d8 | efb8( d) a' g16( fb) | fb16 efb d4-> \tuplet 3/2 { efb16( d efb) } |
 }
 
-SectionFourFirstEnding = \relative c'' {
+sectionFourFirstEnding = \relative c'' {
   % Source page 25
   d8. g16 fb8 g | a8 bfk16 c bfk8 a | bfk16 a g fb efb d c8 |
 }
 
-SectionFourSecondEnding = \relative c'' {
+sectionFourSecondEnding = \relative c'' {
   d8. bfc16 c( d c bfc) | d8. f16 e8 d | c16 d c bfc a8 bfc |
 }
 
-SectionFive = \relative c' {
+sectionFive = \relative c' {
   g'4 d'8 efb16( fb) | efb16( fb) d4. | d16( cb) bfc8 cb d | r8 fb4 d8 |
   fb8 d efb16( d cb d) | cb8 d4 bfc8 | c16( d c bfc) d8 cb | d8 r a'4 |
   g8. a16 bfk8 a | g8 fb efb16( d) c8-. | d8. efb16 fb8 g | fb8 efb16( fb) efb( d cb d) |
@@ -73,7 +73,7 @@ SectionFive = \relative c' {
   g8. bfk16 a8 g | f8[ e d] r |
 }
 
-SectionSix = \relative c' {
+sectionSix = \relative c' {
   g'4 g8 afb16( bfc) | afb8 g4 fb8 | g8 afb bfc afb16( bfc) | afb8 g4. |
   g16 fb e8 fb g | fb8 g4 fb8 | g8 afb4 g8 | r8 c4 bfc8 |
   bfc16( afb) g8-. afb bfc | c8[ bfc c d] | d16( c) bfc4. | bfc16( afb) g8 bfc c |
@@ -83,11 +83,11 @@ SectionSix = \relative c' {
   bfc16( a) g4 \tuplet 3/2 { a16( g a) } | g8. e16 f g f e |
 }
 
-SectionSixFirstEnding = \relative c' {
+sectionSixFirstEnding = \relative c' {
   g'8. bfc16 a8 g |
 }
 
-SectionSixSecondEnding = \relative c' {
+sectionSixSecondEnding = \relative c' {
   g'4. \tuplet 3/2 { a16( g a) } | g4 r |
 }
 
@@ -112,34 +112,34 @@ TheBreaks = {
 MelodyForm = {
   \NimSofyan \quarterBeams
   \key g \suznak
-  \repeat volta 2 { \SectionOne }
-  \repeat volta 2 { \SectionTwo }
-  \repeat volta 2 { \SectionThree }
+  \repeat volta 2 { \sectionOne }
+  \repeat volta 2 { \sectionTwo }
+  \repeat volta 2 { \sectionThree }
   \alternative {
-    { \SectionThreeFirstEnding }
-    { \SectionThreeSecondEnding }
+    { \sectionThreeFirstEnding }
+    { \sectionThreeSecondEnding }
   }
-  \repeat volta 2 { \SectionFour }
+  \repeat volta 2 { \sectionFour }
   \alternative {
-    { \SectionFourFirstEnding }
-    { \SectionFourSecondEnding }
+    { \sectionFourFirstEnding }
+    { \sectionFourSecondEnding }
   }
   % The source opens a repeat here and never closes it
   \bar ".|:-||"
-  \SectionFive
-  \repeat volta 2 { \SectionSix }
+  \sectionFive
+  \repeat volta 2 { \sectionSix }
   \alternative {
-    { \SectionSixFirstEnding }
-    { \SectionSixSecondEnding }
+    { \sectionSixFirstEnding }
+    { \sectionSixSecondEnding }
   }
   \bar "|."
 }
 
-LyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
-LyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
+lyricsThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
 
 LyricsPrint = \markup { }
 
@@ -190,7 +190,7 @@ UsulFormMidi = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \lyricsOne \lyricsTwo \lyricsThree
       >>
     >>
     \layout {
