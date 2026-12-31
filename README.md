@@ -1,5 +1,7 @@
 # Modal Music Treasury
 
+[![Scores](https://github.com/phaedon/modal-music-treasury/actions/workflows/scores.yml/badge.svg)](https://github.com/phaedon/modal-music-treasury/actions/workflows/scores.yml)
+
 **Read the scores: <https://phaedon.github.io/modal-music-treasury/>**
 
 Makam and related music from Turkey, Greece, the Balkans and their neighbours,
