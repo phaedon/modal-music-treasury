@@ -48,14 +48,6 @@ MelodyForm = {
   \haneFour \bar "||"
 }
 
-verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-poem = \markup { }
-
 usulcreate = {
   %{  \AksakSemaiPattern \break
   \SenginSemaiPattern%}
@@ -115,12 +107,10 @@ UsulFormMidi = {
       \new Voice = "MelodyForm" {
         \transpose g g { \StaffOverrides \MelodyForm }
       }
-      \verseOne \verseTwo \verseThree
     >>
     \layout {
     }
   }
-  %{  \poem%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

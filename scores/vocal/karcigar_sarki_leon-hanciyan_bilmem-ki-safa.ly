@@ -125,10 +125,6 @@ verseOne={
   }
 }
 
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
 poem = \markuplist {
   \vspace #1
   \line {
@@ -191,7 +187,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
+        \verseOne
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>

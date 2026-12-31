@@ -85,14 +85,6 @@ MelodyForm = {
   \haneFour \bar "|."
 }
 
-verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-poem = \markup { }
-
 usulcreate = {
   %\sakilPattern
 }
@@ -149,7 +141,6 @@ UsulFormMidi = \repeat unfold 8 {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
       >>
     >>
     \layout {

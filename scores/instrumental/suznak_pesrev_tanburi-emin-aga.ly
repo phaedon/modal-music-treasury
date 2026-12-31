@@ -135,14 +135,6 @@ MelodyForm = {
   \bar "|."
 }
 
-verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-poem = \markup { }
-
 usulcreate = { }
 
 MelodyFormMidi = { }
@@ -190,7 +182,6 @@ UsulFormMidi = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
       >>
     >>
     \layout {
