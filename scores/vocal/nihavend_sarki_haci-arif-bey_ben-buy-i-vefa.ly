@@ -166,7 +166,7 @@ UsulFormMidi = {}
           \StaffOverrides \MelodyForm
         >>
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }

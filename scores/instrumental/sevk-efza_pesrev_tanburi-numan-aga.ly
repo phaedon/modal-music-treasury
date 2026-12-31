@@ -141,7 +141,7 @@ usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
           \MelodyForm
         >>
       >>
-      \new DrumStaff { \kudumstaff \usulKantemir }
+      \new DrumStaff { \kudumStaff \usulKantemir }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

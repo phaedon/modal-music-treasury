@@ -139,7 +139,7 @@ UsulFormMidi = {
         >>
         \lyricsOne \lyricsTwo \lyricsThree
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1 32) }

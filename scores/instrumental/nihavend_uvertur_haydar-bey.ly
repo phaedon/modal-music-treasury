@@ -317,7 +317,7 @@ UsulFormMidi = {}
         >>
         \lyricsOne \lyricsTwo \lyricsThree
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }

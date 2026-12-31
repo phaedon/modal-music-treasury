@@ -250,7 +250,7 @@ UsulFormMidi = {}
         >>
         \lyricsOne \lyricsTwo
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
       \context {
