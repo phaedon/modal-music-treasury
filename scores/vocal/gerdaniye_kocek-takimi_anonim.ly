@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Between \saz and \soz the instruments play alone or a syllable is held, so the
@@ -418,47 +418,47 @@ beyogluSon = \relative c'' {
   a2(^\markup \italic "son" a4) r \bar "|."
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \Sofyan
   \key a \gerdaniye
-  \tavladaBesler \SectionBreak
-  \aranagmeA \SectionBreak
-  \adanaIcinde \SectionBreak
+  \tavladaBesler \sectionBreak
+  \aranagmeA \sectionBreak
+  \adanaIcinde \sectionBreak
   \aksakUc
-  \aranagmeD \SectionBreak
+  \aranagmeD \sectionBreak
   \Sofyan
-  \beyogluBir \SectionBreak
-  \aranagmeF \SectionBreak
-  \yalcinKayalar \SectionBreak
+  \beyogluBir \sectionBreak
+  \aranagmeF \sectionBreak
+  \yalcinKayalar \sectionBreak
   \devriTuranUc
-  \aranagmeG \SectionBreak
+  \aranagmeG \sectionBreak
   \Sofyan
-  \isteGeldi \SectionBreak
-  \kasabHavasi \SectionBreak
-  \aranagmeH \SectionBreak
-  \beyogluIki \SectionBreak
-  \aranagmeI \SectionBreak
+  \isteGeldi \sectionBreak
+  \kasabHavasi \sectionBreak
+  \aranagmeH \sectionBreak
+  \beyogluIki \sectionBreak
+  \aranagmeI \sectionBreak
   \Curcuna
-  \aranagmeK \SectionBreak
+  \aranagmeK \sectionBreak
   \Sofyan
-  \cifteTabanca \SectionBreak
+  \cifteTabanca \sectionBreak
   \aksakUc
-  \cirpanHavasi \SectionBreak
+  \cirpanHavasi \sectionBreak
   \Sofyan
-  \nazliYarden \SectionBreak
+  \nazliYarden \sectionBreak
   \aksakUc
-  \tekfurdagiHavasi \SectionBreak
-  \kinaHavasi \SectionBreak
+  \tekfurdagiHavasi \sectionBreak
+  \kinaHavasi \sectionBreak
   \Sofyan
   \beyogluSon
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % tavladaBesler
     Tav -- la -- da bes -- ler -- ler __ bir __ sa -- çı du -- ru __ ah __
     al -- nı -- ma ya -- zıl -- mış __ mev -- lâ -- nın __ yo -- lu
@@ -542,13 +542,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\sofyanPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -578,14 +578,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % The source has segno and coda signs for the jumps. Here they're in words, at the end of
@@ -115,7 +115,7 @@ taksim = \relative c' {
   \jumpText "After the taksim: back to E"
 }
 
-TheBreaks = {
+breaksForm = {
   % sectionA
   \repeat unfold 2 { s8*9*4 \break }
   % sectionAEnd
@@ -136,7 +136,7 @@ TheBreaks = {
   s8*9*2
 }
 
-MelodyForm = {
+melodyForm = {
   \Aksak
   % The last three eighths are beamed together, as in the source.
   \set Timing.beatStructure = 2,2,2,3
@@ -181,8 +181,8 @@ MelodyForm = {
 \book {
   \score {
     \new Staff <<
-      \new Voice = "BreaksForm" { \TheBreaks }
-      \new Voice = "MelodyForm" { \StaffOverrides \MelodyForm }
+      \new Voice = "breaksForm" { \breaksForm }
+      \new Voice = "melodyForm" { \StaffOverrides \melodyForm }
     >>
     \layout {
     }

@@ -45,14 +45,14 @@ aranagme = \relative c' {
   }
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 6 \AgirCenberBars
   % The aranağme is outside the usul, in short bars.
   \omit Staff.TimeSignature
   \time 4/4 \quarterBeams
 }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   % camiLalin and eylesunVaslin
   \repeat unfold 6 { s2*8 \break s2*6 \break s2*10 \break }
@@ -60,7 +60,7 @@ TheBreaks = {
   \repeat unfold 3 { s1*2 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \AgirCenber
   \key a \ussak
   \camiLalin \bar "||"
@@ -69,7 +69,7 @@ MelodyForm = {
 }
 
 verseOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % camiLalin
     Ah câ -- mı lâ -- lin su su sun sun pe -- yâ pey pey
     hâ -- tı -- rı mes -- tâ -- tâ -- tâ -- ne yap
@@ -126,11 +126,11 @@ poem = \markup {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
         \verseOne
       >>

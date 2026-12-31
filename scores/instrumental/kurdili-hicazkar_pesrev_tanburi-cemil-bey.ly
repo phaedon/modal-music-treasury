@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c'' {
@@ -80,7 +80,7 @@ haneFour = \relative c'' {
 % The endings are each the last 4/4 of the teslim's bar.
 lastCell = { \set Timing.measurePosition = #(ly:make-moment 28 4) }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 3 \MuhammesBars
   s1*3
   \repeat unfold 6 \MuhammesBars
@@ -89,7 +89,7 @@ BarlinesForm = {
 % Each bar takes three lines: 3, 3 and 2 of the usul's eight groups of 4/4.
 muhammesLines = { s1*3 \break s1*3 \break s1*2 \break }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 3 \muhammesLines
   % The endings that lead on to hanes II, III and IV
@@ -97,26 +97,26 @@ TheBreaks = {
   \repeat unfold 6 \muhammesLines
 }
 
-MelodyForm = {
+melodyForm = {
   \Muhammes
   \key g \kurdilihicazkar
-  \haneOne \bar ".|:-||" \SectionBreak
+  \haneOne \bar ".|:-||" \sectionBreak
   \teslim
   \MyVolta \markup {""}
   \teslimFirst \bar ":|."
   \lastCell \haneyeTwo \bar "||"
   \lastCell \haneyeThree \bar "||"
-  \lastCell \haneyeFour \bar "||" \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak
+  \lastCell \haneyeFour \bar "||" \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak
   \haneFour \bar "||"
 }
 
-usulcreate = {
+usulCreate = {
   %\muhammesPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \Muhammes
   \key g \kurdilihicazkar
   \haneOne
@@ -127,7 +127,7 @@ MelodyFormMidi = {
   \haneFour
 }
 
-UsulFormMidi = \repeat unfold 9 {
+usulFormMidi = \repeat unfold 9 {
   %\muhammesPatternMidi
 }
 
@@ -163,14 +163,14 @@ UsulFormMidi = \repeat unfold 9 {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose g g <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose g g <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

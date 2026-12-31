@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Between \saz and \soz the instruments play alone, so the notes take no words.
@@ -68,7 +68,7 @@ denize = \relative c'' {
   \bar "|."
 }
 
-BarlinesForm = {
+barlinesForm = {
   % buGece
   \repeat unfold 5 { \AksakBars }
   s8*3
@@ -78,7 +78,7 @@ BarlinesForm = {
   \repeat unfold 5 { \AksakBars }
 }
 
-TheBreaks = {
+breaksForm = {
   % buGece
   \repeat unfold 2 { s8*9*2 \break }
   s8*9 \noBreak s8*3 \break
@@ -89,16 +89,16 @@ TheBreaks = {
   s8*9*3 \break
 }
 
-MelodyForm = {
+melodyForm = {
   \Aksak
   \key a \karcigar
-  \buGece \SectionBreak
-  \felekden \SectionBreak
+  \buGece \sectionBreak
+  \felekden \sectionBreak
   \denize
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % buGece
     Bu ge -- ce çam -- lar -- da kal -- sak __ ne o -- lur
     ne o -- lur __ ne o -- lur
@@ -126,13 +126,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\AksakPatternOne
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -158,14 +158,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

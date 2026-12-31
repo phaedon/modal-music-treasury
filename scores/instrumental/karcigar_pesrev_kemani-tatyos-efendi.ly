@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -84,7 +84,7 @@ haneFour = \relative c' {
   e4-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine"
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 4 { \CifteDuyekBars }
 
   \CifteDuyekBars \CifteDuyekBars
@@ -96,27 +96,27 @@ BarlinesForm = {
   \repeat unfold 4 { \CifteDuyekBars }
 }
 
-TheBreaks = { }
+breaksForm = { }
 
-MelodyForm = {
+melodyForm = {
   \CifteDuyek
   \key a \karcigar
-  \haneOne \bar "||" \SectionBreak
+  \haneOne \bar "||" \sectionBreak
   \teslim
   \haneyeTwo \bar "|."
   \haneyeThree \bar "|."
   \haneyeFour \bar "|."
-  \karar \bar "|." \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak
+  \karar \bar "|." \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak
   \haneFour \bar "||"
 }
 
-usulcreate = {
+usulCreate = {
   %\cifteduyekPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \CifteDuyek
   \key a \karcigar
   \tempo 4=70
@@ -134,7 +134,7 @@ MelodyFormMidi = {
   \haneyeTwo
 }
 
-UsulFormMidi = \repeat unfold 24 {
+usulFormMidi = \repeat unfold 24 {
   %\cifteduyekPatternMidi
 }
 
@@ -161,10 +161,10 @@ UsulFormMidi = \repeat unfold 24 {
 \book {
   \score {
     \new Staff  <<
-      \new Voice = "BarlinesForm" { \BarlinesForm }
-      \new Voice = "TheBreaks" { \TheBreaks }
-      \new Voice = "MelodyForm" {
-        \transpose g g { \StaffOverrides \MelodyForm }
+      \new Voice = "barlinesForm" { \barlinesForm }
+      \new Voice = "breaksForm" { \breaksForm }
+      \new Voice = "melodyForm" {
+        \transpose g g { \StaffOverrides \melodyForm }
       }
     >>
     \layout {

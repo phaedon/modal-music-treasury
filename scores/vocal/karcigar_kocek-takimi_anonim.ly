@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 agirlama = \relative c' {
@@ -193,7 +193,7 @@ yuruDilber = \relative c' {
   a[( g f e] | d c) bfc c | d[( e) f( g]) | e[( d c bfc]) | d4. c16( bfc)
 }
 
-araNagme = \relative c' {
+aranagme = \relative c' {
   \partial 8*5
   % Source page 4
   a'8 r \SpanTextUp "(SAZ)" c-.[\startTextSpan c-. c-.] |
@@ -600,7 +600,7 @@ agirlamaSon = \relative c' {
   a4~ a r r r8_\markup \small "(SON)"
 }
 
-BarlinesForm = {
+barlinesForm = {
   % agirlama
   \repeat unfold 9 { \AksakBars }
   % bulbulKondu
@@ -617,7 +617,7 @@ BarlinesForm = {
   \repeat unfold 10 { \AksakBars }
   % yuruDilber
   \repeat unfold 68 { s2 }
-  % araNagme
+  % aranagme
   s8*5
   \repeat unfold 21 { \AksakBars }
   % benliyiAldim
@@ -660,7 +660,7 @@ BarlinesForm = {
 }
 
 % Where each line ends, chosen to follow the verses and repeats
-TheBreaks = {
+breaksForm = {
   % agirlama
   \repeat unfold 3 { s8*9*2 \break }
   s8*9*3 \break
@@ -695,7 +695,7 @@ TheBreaks = {
   s8*4*7 \break
   \repeat unfold 3 { s8*4*8 \break }
   s8*4*6 \break
-  % araNagme
+  % aranagme
   s8*5 s8*9*3 \break
   \repeat unfold 6 { s8*9*3 \break }
   % benliyiAldim
@@ -770,23 +770,23 @@ TheBreaks = {
   s8*9*3
 }
 
-MelodyForm = {
+melodyForm = {
   \Aksak
   \key a \karcigar
-  \agirlama \SectionBreak
-  \bulbulKondu \SectionBreak
-  \ikimiziDa \SectionBreak
-  \gelDerim \SectionBreak
-  \uzakdanGecer \bar "||" \SectionBreak
+  \agirlama \sectionBreak
+  \bulbulKondu \sectionBreak
+  \ikimiziDa \sectionBreak
+  \gelDerim \sectionBreak
+  \uzakdanGecer \bar "||" \sectionBreak
   \NimSofyan
-  \yuruDilber \bar "||" \SectionBreak
+  \yuruDilber \bar "||" \sectionBreak
   \Aksak
-  \araNagme \SectionBreak
-  \benliyiAldim \bar "||" \SectionBreak
-  \birinciCik \SectionBreak
-  \elemCekme \bar "||" \SectionBreak
+  \aranagme \sectionBreak
+  \benliyiAldim \bar "||" \sectionBreak
+  \birinciCik \sectionBreak
+  \elemCekme \bar "||" \sectionBreak
   \Sofyan
-  \yabandanGeldim \bar "||" \SectionBreak
+  \yabandanGeldim \bar "||" \sectionBreak
   \Aksak
   \aleylim \bar "||"
   \Sofyan
@@ -800,18 +800,18 @@ MelodyForm = {
   \Sofyan
   \gelGidelim \bar "||"
   \NimSofyan
-  \sazIki \bar "||" \SectionBreak
+  \sazIki \bar "||" \sectionBreak
   \TurkAksagi
-  \yineYol \SectionBreak
-  \gelAyvazim \bar ".|:-||" \SectionBreak
+  \yineYol \sectionBreak
+  \gelAyvazim \bar ".|:-||" \sectionBreak
   \DevriHindi
-  \yineDeKaynadi \bar "||" \SectionBreak
+  \yineDeKaynadi \bar "||" \sectionBreak
   \Aksak
   \agirlamaSon \bar "|."
 }
 
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % bulbulKondu
     \MySkip #50 Bül -- bül ol -- sam ko -- na -- da bil -- _ sem dal -- le -- re
     Bül -- bül ol -- sam ko -- na -- da bil -- _ sem dal -- le -- re A -- kan da
@@ -848,7 +848,7 @@ verseOne={
     sün a -- man \MySkip #8 Ev -- vel be -- nim i -- din şim -- di ki -- min --
     sin yar a -- man \MySkip #15 Â -- kı -- bet bu hâ -- le dü -- şür -- dün be
     -- ni yar a --
-    % araNagme
+    % aranagme
     man
     % benliyiAldim
     \MySkip #67 Ben -- li -- yi al -- dım ka -- çak -- dan ben -- li -- yi al --
@@ -1050,13 +1050,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\aksakPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -1085,14 +1085,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne
       >>

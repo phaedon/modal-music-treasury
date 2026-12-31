@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 
 sectionOne = \relative c'' {
   % Source page 1
@@ -161,9 +161,9 @@ sectionFour = \relative c'' {
   \bar "||"
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % sectionOne
   \repeat unfold 4 { s1*4 \break }
   \repeat unfold 2 { s1*3 \break }
@@ -185,12 +185,12 @@ TheBreaks = {
   \repeat unfold 2 { s1*3 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \time 4/4
   \key g \suzidilara
-  \sectionOne \SectionBreak
-  \sectionTwo \SectionBreak
-  \sectionThree \SectionBreak
+  \sectionOne \sectionBreak
+  \sectionTwo \sectionBreak
+  \sectionThree \sectionBreak
   \sectionFour
 }
 
@@ -225,11 +225,11 @@ MelodyForm = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
     >>

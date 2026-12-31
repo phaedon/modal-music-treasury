@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Source page 1
@@ -80,17 +80,17 @@ haneFour = \relative c'' {
   bfc8.~ bfc8 c8~ c8.-\MySegno #'(-0.0 . -0.0) |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
 twoBars = { s4*10 \break }
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 8 \twoBars
   \repeat unfold 5 { s16*40 \break }
   \repeat unfold 2 { s16*30 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \AksakSemai
   \key a \karcigar
   \haneOne \bar "||"
@@ -101,11 +101,11 @@ MelodyForm = {
   \haneFour \bar "|."
 }
 
-usulcreate = { }
+usulCreate = { }
 
-MelodyFormMidi = { }
+melodyFormMidi = { }
 
-UsulFormMidi = { }
+usulFormMidi = { }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -131,14 +131,14 @@ UsulFormMidi = { }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

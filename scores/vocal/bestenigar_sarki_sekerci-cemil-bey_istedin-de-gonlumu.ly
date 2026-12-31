@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % The brackets over the endings have no numbers in the source.
@@ -80,9 +80,9 @@ sectionFour = \relative c' {
   \bar ":|."
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % istedinDe
   \repeat unfold 2 { s8*10*4 \break }
   % sectionTwo
@@ -94,12 +94,12 @@ TheBreaks = {
   \repeat unfold 2 { s8*10*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \Curcuna
   \key fb \bestenigar
-  \istedinDe \SectionBreak
-  \sectionTwo \SectionBreak
-  \sectionThree \SectionBreak
+  \istedinDe \sectionBreak
+  \sectionTwo \sectionBreak
+  \sectionThree \sectionBreak
   \sectionFour
 }
 
@@ -119,13 +119,13 @@ poem = \markuplist {
   \vspace #1.5
 }
 
-usulcreate = {
+usulCreate = {
   %\CurcunaPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -157,14 +157,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

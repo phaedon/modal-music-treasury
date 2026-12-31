@@ -44,16 +44,16 @@ haneFour = \relative c' {
   r8 f4 e8 f e f g a g f e e [d] d c16 bfc bfc8 e d8 c c [bfc] bfc8. a16 a8. bfc16 c8 d e g f4-\MyRehearse #'(-7.0 . -2.0) "D.S. al fine" |
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 10 \HafifTwoBars
 }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 20 { s1*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \HafifTwo
   \key a \beyati
   \haneOne \bar "||"
@@ -96,11 +96,11 @@ usulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
       \new DrumStaff { \kudumStaff \noSyllables \usulKantemir }

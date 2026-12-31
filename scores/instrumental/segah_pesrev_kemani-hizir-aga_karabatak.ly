@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Who plays: a dashed line runs from the first to the last note of a solo.
@@ -60,7 +60,7 @@ haneFour = \relative c'' {
   bfc8. g16 bfc8 c d efc fb g a g f efc d efc d c bfc4 c8. bfc16 d8 c16 d c8. bfc16 ab8. g16 d' c c bfc bfc4. r8-\MyRehearse #'(-2.0 . -2.0) "(Fine)" |
 }
 
-BarlinesForm = {
+barlinesForm = {
   % 4 6 4 6 6 6 4 4 4 4
   \repeat unfold 8 {
     s1 \dottedLine s1. \dottedLine s1 \dottedLine s1. \dottedLine s1. \dottedLine
@@ -71,25 +71,25 @@ BarlinesForm = {
 % Each bar takes three lines: 4+6+4, 6+6+6 and 4+4+4+4.
 sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 8 \sakilLines
 }
 
-MelodyForm = {
+melodyForm = {
   \Sakil
   \key bfc \segah
-  \haneOne \bar "||" \SectionBreak
-  \haneTwo \bar "||" \SectionBreak
-  \haneThree \bar "||" \SectionBreak
+  \haneOne \bar "||" \sectionBreak
+  \haneTwo \bar "||" \sectionBreak
+  \haneThree \bar "||" \sectionBreak
   \haneFour \bar "|."
 }
 
-usulcreate = {
+usulCreate = {
   %\sakilPattern
 }
 
-MelodyFormMidi = {
+melodyFormMidi = {
   \Sakil
   \key bfc \segah
   \haneOne
@@ -98,7 +98,7 @@ MelodyFormMidi = {
   \haneFour
 }
 
-UsulFormMidi = \repeat unfold 8 {
+usulFormMidi = \repeat unfold 8 {
   %\sakilPatternMidi
 }
 
@@ -132,14 +132,14 @@ UsulFormMidi = \repeat unfold 8 {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

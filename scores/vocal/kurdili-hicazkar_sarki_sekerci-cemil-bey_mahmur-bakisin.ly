@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % A row of dots from one note to the next, as in the source
@@ -75,9 +75,9 @@ meyan = \relative c'' {
   }
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % mahmurBakisin
   s1*3 \break
   s1*2 \break
@@ -91,12 +91,12 @@ TheBreaks = {
   \repeat unfold 2 { s1*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \Sofyan
   \key g \kurdilihicazkar
-  \mahmurBakisin \SectionBreak
-  \vallahiGuzel \SectionBreak
-  \birKere \SectionBreak
+  \mahmurBakisin \sectionBreak
+  \vallahiGuzel \sectionBreak
+  \birKere \sectionBreak
   \meyan
 }
 
@@ -111,13 +111,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\SofyanPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -149,14 +149,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 haneOne = \relative c' {
@@ -69,9 +69,9 @@ haneTwoSecondEnding = \relative c' {
   \partial 4. a'4.-\MyRehearse #'(-2.0 . -2.0) "D.C." |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % A line that starts with a grace note needs one here too
   % I. Hâne: 31 bars and two endings
   \repeat unfold 2 { s2*8 \break }
@@ -86,7 +86,7 @@ TheBreaks = {
   \repeat unfold 3 { s2*8 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \NimSofyan
   \key a \ussak
   \repeat volta 2 { \haneOne }
@@ -107,11 +107,11 @@ MelodyForm = {
   \haneTwoSecondEnding \MyVoltaOff \bar "||"
 }
 
-usulcreate = { }
+usulCreate = { }
 
-MelodyFormMidi = { }
+melodyFormMidi = { }
 
-UsulFormMidi = { }
+usulFormMidi = { }
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -144,14 +144,14 @@ UsulFormMidi = { }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
     >>

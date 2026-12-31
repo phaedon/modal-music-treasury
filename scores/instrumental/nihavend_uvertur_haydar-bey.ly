@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOff
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOff
 measures={}
 
 giris = \relative c'' {
@@ -174,7 +174,7 @@ melodyK = \relative c'' {
   a'16 g g f f efk efk d r4 r r8 \bar "||"
 }
 
-% The taksim has no bars, so its line breaks are here instead of in TheBreaks
+% The taksim has no bars, so its line breaks are here instead of in \breaksForm
 taksim = \relative c'' {
   \cadenzaOn
   \tuplet 3/2 { g'16[^\markup \italic "Taksim" f g] } a4\fermata r4 \bar ""
@@ -215,11 +215,11 @@ son = \relative c'' {
   efk8 d g f efk d d4. |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
 fourBars = { s8*9*4 \break }
 
-TheBreaks = {
+breaksForm = {
   \repeat unfold 3 { \fourBars } % giris
   \fourBars % melodyA
   s8*36 \grace { \break s8 } % before the grace note that starts the next line
@@ -239,7 +239,7 @@ TheBreaks = {
   \fourBars % son
 }
 
-MelodyForm = {
+melodyForm = {
   \Aksak
   \key g \nihavend
   \giris
@@ -261,13 +261,13 @@ MelodyForm = {
   \son \bar "|."
 }
 
-usulcreate = {
+usulCreate = {
   %\aksakPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -298,14 +298,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>

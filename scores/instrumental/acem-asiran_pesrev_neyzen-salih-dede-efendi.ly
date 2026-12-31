@@ -37,16 +37,16 @@ haneFour = \relative c' {
   f8 g f e e f e d e d c bfc c4 d4~ \teslim c,8 d e f4-\MyRehearse #'(-2.0 . -2.0) "(Fine)" |
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 4 \DevriKebirFourteenOneBars
 }
 
-TheBreaks = {
+breaksForm = {
   \autoLineBreaksOff
   \repeat unfold 4 { s1*3 \break s1*4 \break s1*3 \break s1*4 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \DevriKebirFourteenOne
   \key f \acemasiran
   \haneOne \bar "||"
@@ -88,11 +88,11 @@ usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" \BarlinesForm
-        \new Voice = "BreaksForm" \TheBreaks
-        \new Voice = "MelodyForm" <<
+        \new Voice = "barlinesForm" \barlinesForm
+        \new Voice = "breaksForm" \breaksForm
+        \new Voice = "melodyForm" <<
           \StaffOverrides
-          \MelodyForm
+          \melodyForm
         >>
       >>
       \new DrumStaff { \kudumStaff \usulKantemir }

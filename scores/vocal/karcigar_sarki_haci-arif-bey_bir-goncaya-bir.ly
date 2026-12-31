@@ -4,8 +4,8 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-usulbreak=\breakUsulOff
-SectionBreak=\breakSectionOn
+usulBreak=\breakUsulOff
+sectionBreak=\breakSectionOn
 measures={}
 
 % Between \saz and \soz the instruments play alone, so the notes take no words.
@@ -79,29 +79,29 @@ aranagme = \relative c'' {
   \bar "||"
 }
 
-BarlinesForm = {
+barlinesForm = {
   \repeat unfold 28 { s1. }
 }
 
-TheBreaks = {
+breaksForm = {
   \repeat unfold 14 { s1.*2 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \SenginSemai
   \key a \karcigar
-  \birGoncaya \SectionBreak
-  \derdiIki \SectionBreak
-  \derdiIkiTekrar \SectionBreak
-  \matemzede \SectionBreak
-  \birAhIle \SectionBreak
-  \birAhIleTekrar \SectionBreak
+  \birGoncaya \sectionBreak
+  \derdiIki \sectionBreak
+  \derdiIkiTekrar \sectionBreak
+  \matemzede \sectionBreak
+  \birAhIle \sectionBreak
+  \birAhIleTekrar \sectionBreak
   \aranagme
 }
 
 % The source has no slurs. Each _ is a note that holds the syllable before it.
 verseOne={
-  \new Lyrics \lyricsto "MelodyForm" {
+  \new Lyrics \lyricsto "melodyForm" {
     % birGoncaya
     Bir gon -- ca -- ya __ _ _ _ bir __ _
     hâ -- _ _ _ _ _ ra __ _ ni -- _ _ _ gâh
@@ -138,7 +138,7 @@ verseOne={
 % The syllables as the source spells them, with its vowel signs. They run from left to right
 % with the notes.
 verseOneOttoman={
-  \new Lyrics \with \OttomanLyrics \lyricsto "MelodyForm" {
+  \new Lyrics \with \OttomanLyrics \lyricsto "melodyForm" {
     % birGoncaya
     بر غون جه يه _ _ _ بر _
     خا _ _ _ _ _ ره _ نى _ _ _ گاه
@@ -182,13 +182,13 @@ poem = \markuplist {
   }
 }
 
-usulcreate = {
+usulCreate = {
   %\SenginSemaiPattern
 }
 
-MelodyFormMidi = {}
+melodyFormMidi = {}
 
-UsulFormMidi = {}
+usulFormMidi = {}
 
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
@@ -215,14 +215,14 @@ UsulFormMidi = {}
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
         \verseOne \verseOneOttoman
       >>

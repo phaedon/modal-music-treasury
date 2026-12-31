@@ -72,9 +72,9 @@ partSix = \relative c'' {
   g8[ f' e d] c8.[ bfc16] bfc8.[ a16] a4 r |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % partOne, partTwo
   \repeat unfold 2 { s4*10 \break }
   s4*10 \break
@@ -88,7 +88,7 @@ TheBreaks = {
   \repeat unfold 4 { s4*12 \break }
 }
 
-MelodyForm = {
+melodyForm = {
   \aksakSemaiQuarters
   \key a \huseyni
   \bar ".|:"
@@ -129,14 +129,14 @@ MelodyForm = {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverrides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
