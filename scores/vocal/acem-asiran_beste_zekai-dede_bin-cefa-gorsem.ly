@@ -80,10 +80,6 @@ verseOne={
   }
 }
 
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
 poem = \markup {
   \fill-line {
     \column {
@@ -138,7 +134,7 @@ UsulFormMidi = \repeat unfold 12 {
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
+        \verseOne
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>

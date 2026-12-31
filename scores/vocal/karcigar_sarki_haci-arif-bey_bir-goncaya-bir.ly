@@ -172,8 +172,6 @@ verseOneOttoman={
   }
 }
 
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
 poem = \markuplist {
   \vspace #1
   \OttomanVerses {
@@ -226,7 +224,7 @@ UsulFormMidi = {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseOneOttoman \verseThree
+        \verseOne \verseOneOttoman
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>

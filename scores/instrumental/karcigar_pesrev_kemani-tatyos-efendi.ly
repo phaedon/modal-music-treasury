@@ -112,14 +112,6 @@ MelodyForm = {
   \haneFour \bar "||"
 }
 
-verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-poem = \markup { }
-
 usulcreate = {
   %\cifteduyekPattern
 }
@@ -174,12 +166,10 @@ UsulFormMidi = \repeat unfold 24 {
       \new Voice = "MelodyForm" {
         \transpose g g { \StaffOverrides \MelodyForm }
       }
-      \verseOne \verseTwo \verseThree
     >>
     \layout {
     }
   }
-  %{  \poem%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

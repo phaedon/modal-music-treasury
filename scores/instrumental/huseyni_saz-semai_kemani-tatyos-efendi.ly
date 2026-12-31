@@ -103,12 +103,6 @@ MelodyForm = {
   \partSix \bar "|."
 }
 
-verseOne = { }
-
-verseTwo = { }
-
-verseThree = { }
-
 %%%%%%%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%%%%%%
 
 \header {
@@ -144,14 +138,12 @@ verseThree = { }
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }
   }
-  %{  \poem%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%

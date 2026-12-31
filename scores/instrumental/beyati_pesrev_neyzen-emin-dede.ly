@@ -83,14 +83,6 @@ MelodyForm = {
   \haneFour \bar "||"
 }
 
-verseOne={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseTwo={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-verseThree={\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-poem = \markup { }
-
 usulcreate = {
   %\devrikebirPattern
 }
@@ -133,8 +125,6 @@ UsulFormMidi = \repeat unfold 15 {
   datecreated = \markup {""}
 }
 
-poem = \markup {}
-
 \paper {
   ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #16
@@ -153,14 +143,12 @@ poem = \markup {}
         \new Voice = "MelodyForm" \transpose d d <<
           \StaffOverrides \MelodyForm
         >>
-        \verseOne \verseTwo \verseThree
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
     }
   }
-  %{  \poem%}
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
