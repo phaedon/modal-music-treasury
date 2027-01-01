@@ -5,8 +5,8 @@
     tools/neumes_to_lilypond.py piece.byzx 4,4,6,6,4
 
 The numbers are the quarter notes between the dotted barlines of the usul. It prints one
-\\relative block and one list of syllables for each section. A comment gives the page and line of
-the source where they begin. .github/agents/byzantine-to-lilypond.agent.md says what is left to do.
+\\relative block and one list of syllables for each section, with a \\sourceStaff mark where each
+line of the source begins. .github/agents/byzantine-to-lilypond.agent.md says what is left to do.
 """
 
 import json
@@ -274,6 +274,11 @@ def engrave(line, groups):
         text = []
         for piece in beat[:size]:
             note, n = piece["note"], piece["n"]
+            source = re.match(r"\d+\.\d+", note["where"])
+            if source and source[0] != place:
+                place = source[0]
+                # If a tuplet begins with the line, the mark goes before it.
+                (text or row).append(f'\\sourceStaff "{place}"')
             if size > 1:
                 piece["text"] = {F(1, 3): "8", F(2, 3): "4", F(1, 6): "16"}[piece["length"]]
             if note["step"] is None:
@@ -294,13 +299,10 @@ def engrave(line, groups):
         row.append(f"\\tuplet 3/2 {{ {' '.join(text)} }}" if size > 1 else text[0])
         last = beat[size - 1]
         i += size
-        source = re.match(r"\d+\.\d+", last["note"]["where"])
         end = last["at"] + last["length"]
         if end in edges:
             bar = " |" if end % sum(groups) == 0 else ""
-            where = f"  % {source[0]}" if source and source[0] != place else ""
-            place = source[0] if source else None
-            out.append("  " + " ".join(row) + bar + where)
+            out.append("  " + " ".join(row) + bar)
             row = []
     if row:
         out.append("  " + " ".join(row) + "  % not a whole cycle")

@@ -34,6 +34,7 @@ To add the marks to another score, you need
 1. `tools/read_source.py SOURCE.pdf scores/FOLDER/NAME.ly` finds the staves, writes
    `NAME.staves.json` and makes numbered images of the pages. Instead of a PDF, you can give it
    photos in `manuscripts/`, such as `manuscripts/kereakoglow/book1/24.jpg`.
+   For Byzantine notation, add `--neumes`.
 2. Look at those images, and use their numbers in the marks, as described in
    `lib/source-staves.ily`.
 3. Correct the left and right of each staff in `NAME.staves.json`. Left is its first note or rest,

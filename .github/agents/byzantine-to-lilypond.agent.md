@@ -70,9 +70,15 @@ three notes. The tool joins these and slurs the notes. After a rest the vowel st
 
 ## 3. Finish the score
 
-Start from `scores/vocal/rast-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly`.
+Start from `scores/vocal/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly`.
 
-- One variable per section. Keep the comments with the page and line of the source.
+- One variable per section. Keep the `\sourceStaff` marks, which say where each line of the source
+  begins. A line of neumes counts as a staff.
+- Write where those lines are, for the strip in the score editor:
+  `tools/read_source.py SOURCE.pdf scores/<folder>/<name>.ly --neumes`. Look at every `check-*.webp`
+  it makes, and correct the `.staves.json` as the tool says. Each page must have as many lines as in
+  the `.txt`. Put its `source`, `link` and `file` in the header too, as `musicsource`, `sourcelink`
+  and `sourcefile`.
 - **Greek letters under the notes,** as in the source, with its dots and arcs (`·που`, `κι̮α`). The
   library sets the fonts: don't set any in the score. Put ` -- ` within words. The poem's metre
   helps to find where they end. Don't correct the spelling. Greek puts a π or β between μ and ρ, so
