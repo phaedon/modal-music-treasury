@@ -9,48 +9,47 @@ sectionBreak=\breakSectionOn
 measures={}
 
 zemin = \relative c'' {
-  % Source page 1
-  \slashedGrace a8 d4. d4 e8 |
+  \sourceStaff "68.10" \slashedGrace a8 d4. d4 e8 |
   fb4 g8 a4 g8 |
   fb4 d8 fb8[ e d] |
   cb4 b8 a8 r r |
   \slashedGrace a8 d4. d4 e8 |
   fb4 g8 b8[ a g] |
   fb8[ e d] cb[ d e] |
-  d4. d8 r r |
+  \sourceStaff "68.11" d4. d8 r r |
 }
 
 nakarat = \relative c'' {
   \CustomSegno "" ""
-  \slashedGrace e8 d8[\p cb b] a4 b8 |
+  \sourceStaff "68.11" \slashedGrace e8 d8[\p cb b] a4 b8 |
   cb4.~ cb4. |
   a8[\< b cb] d8[\> cb b] |
   % The source has a dotted quarter for the first note, an eighth too long
   a4 g8 fb4. |
   fb4\! g8 a4 b8 |
   d8[ cb b] a4 fb8 |
-  a8[ g fb] eb[ fb g] |
+  \sourceStaff "68.12" a8[ g fb] eb[ fb g] |
   fb4. fb8 r r |
   \textEndMark \markup \musicglyph "scripts.ufermata"
 }
 
 meyan = \relative c'' {
-  fb4.\f \slashedGrace d8 fb4. |
+  \sourceStaff "68.12" fb4.\f \slashedGrace d8 fb4. |
   e8[ fb g] fb4. |
   e4.\p e4 d8 |
   g8[ fb e] d4. |
   fb4.\f \slashedGrace d8 fb4. |
-  e8[ fb g] b[ a g] |
+  \sourceStaff "68.13" e8[ fb g] b[ a g] |
   fb8[ e d] cb[ d e] |
   d4. d8[ cb16 d] e8 |
 }
 
 meyanTwo = \relative c'' {
   \CustomSegno "" ""
-  a16[\p d] fb8[ fb] a,16[ d] fb8[ fb] |
+  \sourceStaff "68.13" a16[\p d] fb8[ fb] a,16[ d] fb8[ fb] |
   e8[ fb g] fb4. |
   a,16[ cb] e8[ e] a,16[ cb] e8[ e] |
-  d16[ fb] e[ d] cb[ b] a4. |
+  \sourceStaff "68.14" d16[ fb] e[ d] cb[ b] a4. |
   a16[\p d] fb8[ fb] a,16[ d] fb8[ fb] |
   bfb8[ a afb] g4. |
   fb8[\> e fb] a[ g fb] |
@@ -58,10 +57,10 @@ meyanTwo = \relative c'' {
 }
 
 nakaratTwo = \relative c'' {
-  \slashedGrace e8 d8[\< cb b] a4 b8 |
+  \sourceStaff "68.14" \slashedGrace e8 d8[\< cb b] a4 b8 |
   % A wavy pencil line over the bar, without "tr"
   \once \override TrillSpanner.bound-details.left.text = ##f
-  cb4.~\f\startTrillSpan cb4. |
+  \sourceStaff "68.15" cb4.~\f\startTrillSpan cb4. |
   a8[\stopTrillSpan b cb] d[ cb b] |
   % The barline is thickened in pencil, with a wavy line after it
   a4 g8 fb4. \bar "||"

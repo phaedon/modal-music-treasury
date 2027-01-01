@@ -57,6 +57,12 @@ def files_at(commit):
     return texts | {name: font for name, font in files.items() if name.endswith((".ttf", ".otf"))}
 
 
+@functools.lru_cache(maxsize=32)
+def photo_at(commit, name):
+    """A photo in manuscripts/. They are too large to read them all, as files_at does."""
+    return git("show", f"{commit}:{name}")
+
+
 def latest(branch):
     """Download a branch, without changing the files that are checked out. Return its commit."""
     if HERE:
@@ -183,6 +189,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 branch = urllib.parse.parse_qs(address.query).get("branch", [BRANCH])[0]
                 commit = latest(branch)
                 self.send_json(200, {"commit": commit, "scores": scores(files_at(commit))})
+            elif file and re.fullmatch(r"manuscripts/[\w/-]+\.jpg", file[2], re.ASCII):
+                self.send_body(200, "image/jpeg", photo_at(file[1], file[2]))
             elif file:
                 content = files_at(file[1]).get(urllib.parse.unquote(file[2]))
                 if content is None:

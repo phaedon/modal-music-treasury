@@ -7,6 +7,8 @@
 %
 %   \sourceStaff "2.3" c4 d e f |
 %
+% For the photos in manuscripts/, the page is the number in the book, as in "24.3".
+%
 % It counts until the next mark in the same variable. For notes that the source doesn't have,
 % write \sourceStaff "none". It prints nothing and never moves the music.
 

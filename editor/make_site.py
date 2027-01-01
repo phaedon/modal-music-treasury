@@ -18,6 +18,8 @@ from scores import scores
 
 # Signs readers in and sends their corrections. See worker/README.md.
 SERVICE = "https://treasury-editor.phaedonsinis.workers.dev"
+# Where the page gets manuscripts/, which would make the website ten times as large.
+PHOTOS = "https://raw.githubusercontent.com/phaedon/modal-music-treasury/main/"
 
 OUT = Path(sys.argv[1])
 FILES = dict(argument.split("=", 1) for argument in sys.argv[2:])
@@ -71,6 +73,6 @@ def add_page(name, *links):
 add_page("index.html", 'href="style.css"', 'src="app.mjs"')
 add_page("app.mjs", "from './source.mjs'")
 
-main = {"branch": "main", "changed": [], "service": SERVICE, "page": page}
+main = {"branch": "main", "changed": [], "service": SERVICE, "photos": PHOTOS, "page": page}
 write_json("versions.json", [main])
 write_json("scores.json", {"commit": version, "scores": scores(texts)})

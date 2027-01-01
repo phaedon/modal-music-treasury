@@ -11,13 +11,12 @@ measures={}
 % The brackets over the endings have no numbers in the source.
 
 istedinDe = \relative c' {
-  % Source page 1
-  fb4. dfb'4 dfb8[ c] bfc4 a8 |
+  \sourceStaff "69.9" fb4. dfb'4 dfb8[ c] bfc4 a8 |
   g4 a8 bfc4 c e8[ dfb c] |
   dfb8[ c bfc] bfc[ a] a4 g fb8 |
   fb4 fb8 fb4 fb8[ eb] fb4. |
   fb4 g8 a4 bfc c bfc8 |
-  c8[ dfb e f g] a[ g f e dfb] |
+  \sourceStaff "69.10" c8[ dfb e f g] a[ g f e dfb] |
   c4 bfc8 a[ bfc] c[ bfc] c4. |
   \MyVolta ""
   c8[ e dfb c bfc] a[ bfc] c4. |
@@ -29,10 +28,10 @@ istedinDe = \relative c' {
 % ending
 sectionTwo = \relative c'' {
   \CustomSegno "" ""
-  e4. dfb4 c bfc a8 |
+  \sourceStaff "69.10" e4. dfb4 c bfc a8 |
   g4 a8 bfc4 c e8[ dfb c] |
   f8[ e dfb] dfb[ c] c4 bfc a8 |
-  a8[ bfc] dfb[ c bfc] a[ g] a[ bfc c] |
+  \sourceStaff "69.11" a8[ bfc] dfb[ c bfc] a[ g] a[ bfc c] |
   dfb4 c8 bfc4 c bfc8 a4 |
   g4 a8 bfc4 c bfc a8 |
   a4 g8 g[ fb] fb[ eb] fb4. |
@@ -48,7 +47,7 @@ sectionTwo = \relative c'' {
 }
 
 sectionThree = \relative c'' {
-  g'4. a4 a8[ g] fb[ g a] |
+  \sourceStaff "69.12" g'4. a4 a8[ g] fb[ g a] |
   % The dot on the first note is missing in the source
   g4. a8[ a] a4 bfc4. |
   g4. bfc4 a g fb8 |
@@ -57,7 +56,7 @@ sectionThree = \relative c'' {
   c8[ dfb e f g] a[ g f e dfb] |
   \MyVolta ""
   % The source has a thick barline after this ending, without repeat dots
-  dfb8[ c bfc a bfc] c[ bfc] c4. \bar "." |
+  \sourceStaff "69.13" dfb8[ c bfc a bfc] c[ bfc] c4. \bar "." |
   \MyVoltaNext ""
   c8[ e dfb c bfc] a[ bfc] c4 bfc8 |
   \MyVoltaOff
@@ -67,10 +66,10 @@ sectionThree = \relative c'' {
 % The source has only the closing repeat sign
 sectionFour = \relative c' {
   \CustomSegno "" ""
-  fb4 g8 a4 bfc c bfc8 |
+  \sourceStaff "69.13" fb4 g8 a4 bfc c bfc8 |
   c8[ dfb e f g] e[ dfb c dfb c] |
   c8[ dfb e f g] a[ g f e dfb] |
-  c8[ e dfb c bfc] a[ bfc] c4 bfc8 |
+  \sourceStaff "69.14" c8[ e dfb c bfc] a[ bfc] c4 bfc8 |
   dfb4 ~ dfb4. ~ dfb4 c \tuplet 3/2 { bfc16[( a bfc)] } |
   c4( c4. c8)[ bfc] a4 g8 |
   % The flag on the second note is missing in the source
