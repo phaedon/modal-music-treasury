@@ -15,5 +15,6 @@ the build.
 - The key signature doesn't change note names. Each note carries its own accidental, and
   `fb` is F *sharp* bakiye.
 - Every score uses `lib/`, so a change there can alter all of them.
-- This repository is public. Don't commit source scans.
+- This repository is public. Don't commit source scans, except to a collection in `manuscripts/`
+  that we have permission to publish. Never change the ones there.
 - Don't add playback of the scores' melodies. The sound on the usul page is fine.

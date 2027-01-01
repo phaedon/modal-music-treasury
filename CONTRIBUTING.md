@@ -82,7 +82,8 @@ score is written.
 
 Before you open it, run `tools/format_scores.py` on the scores you changed, and
 `bazel build //...`. If you can't, open it anyway: the same build runs on GitHub. Keep to
-one piece per pull request, and say what your source was. Please don't commit scans.
+one piece per pull request, and say what your source was. Please don't commit scans:
+the ones in [`manuscripts/`](manuscripts/README.md) are there with permission.
 
 You're welcome to use any AI tool. For a transcription, have it follow
 [`transcribe-score.agent.md`](.github/agents/transcribe-score.agent.md), and check the
