@@ -124,6 +124,7 @@ SazEseri = "Saz Eseri"
 SazSemaisi = "Saz Semâîsi"
 Seyir = "Seyir"
 Sirto = "Sirto"
+Stemma = "Stemma"
 Tekbir = "Tekbir"
 Tevsih = "Tevşîh"
 Turku = "Türkü"
@@ -1047,6 +1048,7 @@ OzcanKorkut = { name = "Özcan Korkut" }
 OzdemirErdogan = { name = "Özdemir Erdoğan" }
 OzgenBilgisel = { name = "Özgen Bilgisel" }
 OzgenGurbuz = { name = "Özgen Gürbüz" }
+PalmiErlendsson = { name = "Pálmi Erlendsson" }
 PapazKapriyel = { name = "Papaz (Kapriyel)" }
 PelinKuruoglu = { name = "Pelin Kuruoğlu" }
 Pesendi = { name = "Pesendî" }
@@ -1213,6 +1215,7 @@ SeyitAtmaca = { name = "Seyit Atmaca" }
 SeyyidAhmetAga = { name = "Müsahip “Vardakosta” Seyyid Ahmet Ağa", born = 1728, died = 1794 }
 SeyyidNUh = { name = "Seyyid Nûh", died = 1714 }
 SezenAksu = { name = "Sezen Aksu" }
+SigurdurBjarnason = { name = "Sigurður Bjarnason" }
 SilleliIbrahim = { name = "Silleli İbrahim" }
 SinanBey = { name = "Sinan Bey" }
 SinanOzan = { name = "Sinan Ozan" }
