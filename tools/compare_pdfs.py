@@ -103,6 +103,28 @@ def img(array, name):
     return f'<img class="{name}" alt="{name}" src="data:image/png;base64,{data}">'
 
 
+def contents(names):
+    """List the scores by folder, with a link to each one's section."""
+    if len(names) < 2:
+        return ""
+    folders = {}
+    for name in names:
+        folder, _, file = name.rpartition("/")
+        score = file.removesuffix(".pdf").removesuffix("_a4")
+        folders.setdefault(folder, {}).setdefault(score, []).append(name)
+    lists = []
+    for folder, scores in folders.items():
+        items = []
+        for score, files in scores.items():
+            # Long names can break after an underscore.
+            label = html.escape(score).replace("_", "_<wbr>")
+            links = [f'<a href="#{html.escape(files[0])}">{label}</a>']
+            links += [f'<a href="#{html.escape(name)}">A4</a>' for name in files[1:]]
+            items.append(f"<li>{' '.join(links)}</li>")
+        lists.append(f"<h3>{html.escape(folder)}</h3><ul>{''.join(items)}</ul>")
+    return f'<aside aria-label="Contents">{"".join(lists)}</aside>'
+
+
 def main():
     old_dir, new_dir, report = map(Path, sys.argv[1:])
     for folder in (old_dir, new_dir):
@@ -113,7 +135,7 @@ def main():
         {p.relative_to(d).as_posix() for p in d.rglob("*.pdf")} for d in (old_dir, new_dir)
     )
     names = sorted(old_names & new_names)
-    summary, sections, nudged = [], [], []
+    summary, sections, shown, nudged = [], [], [], []
     for name in names:
         old_pages, new_pages = pages(old_dir / name), pages(new_dir / name)
         changed, figures, slightly = [], [], False
@@ -138,7 +160,9 @@ def main():
         if len(old_pages) != len(new_pages):
             what += f" (was {len(old_pages)} long, now {len(new_pages)})"
         summary.append(f"- `{name}`: {what}")
-        sections.append(f"<h2>{html.escape(name)}: {what}</h2>" + "".join(figures))
+        shown.append(name)
+        title = html.escape(name)
+        sections.append(f'<h2 id="{title}">{title}: {what}</h2>' + "".join(figures))
 
     if summary:
         print(f"**{len(summary)} of {len(names)} existing PDFs look different:**\n")
@@ -154,7 +178,9 @@ def main():
             print(f"\n{label}: " + ", ".join(f"`{name}`" for name in sorted(only)))
 
     report.write_text(
-        PAGE + ("".join(sections) or "<p>No visible changes.</p>") + "</main></body></html>\n",
+        PAGE.replace("CONTENTS", contents(shown))
+        + ("".join(sections) or "<p>No visible changes.</p>")
+        + PAGE_END,
         encoding="utf-8",
     )
 
@@ -172,6 +198,20 @@ nav label { margin-right: 1rem; }
 h2 { font-size: 1.1rem; margin: 2rem 0 0; }
 figure { margin: 1rem 0; }
 img { display: none; width: 100%; border: 1px solid #ccc; }
+h2 { scroll-margin-top: 4rem; overflow-wrap: anywhere; }
+aside { font-size: .8rem; line-height: 1.35; overflow-wrap: anywhere; }
+aside h3 { font-size: 1em; margin: 1rem 0 .25rem; }
+aside ul { list-style: none; margin: 0; padding: 0; }
+aside li { padding: .2rem 0; }
+aside a { color: inherit; text-decoration: none; }
+aside a + a { color: #666; margin-left: .25rem; }
+aside a:hover { text-decoration: underline; }
+aside a[aria-current] { color: #00c; font-weight: bold; }
+@media (min-width: 60rem) {
+  body:has(aside) { max-width: 78rem; display: grid; grid-template-columns: 18rem minmax(0, 1fr); column-gap: 2rem; }
+  body:has(aside) > * { grid-column: 2; }
+  body > aside { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 0; align-self: start; box-sizing: border-box; max-height: 100vh; overflow-y: auto; padding-bottom: 1rem; }
+}
 .old { color: #c00; }
 .new { color: #00c; }
 body:has(#changes:checked) img.changes,
@@ -180,6 +220,7 @@ body:has(#after:checked) img.after { display: block; }
 </style>
 </head>
 <body>
+CONTENTS
 <nav>
 <label><input type="radio" name="view" id="changes" checked> Changes
 (<span class="old">removed</span>, <span class="new">added</span>)</label>
@@ -187,6 +228,33 @@ body:has(#after:checked) img.after { display: block; }
 <label><input type="radio" name="view" id="after"> After</label>
 </nav>
 <main>
+"""
+
+PAGE_END = """</main>
+<script>
+// Mark the score being read in the contents, and keep it in view there.
+const aside = document.querySelector("aside");
+const links = aside ? [...aside.querySelectorAll("a")] : [];
+const titles = links.map(link => document.getElementById(link.getAttribute("href").slice(1)));
+let current;
+function mark() {
+  const next = links[Math.max(0, titles.findLastIndex(t => t.getBoundingClientRect().top < 100))];
+  if (next === current) return;
+  current?.removeAttribute("aria-current");
+  current = next;
+  current.setAttribute("aria-current", "true");
+  const list = aside.getBoundingClientRect(), item = current.getBoundingClientRect();
+  if (item.top < list.top || item.bottom > list.bottom) {
+    aside.scrollTop += item.top - list.top - list.height / 2;
+  }
+}
+if (aside) {
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+}
+</script>
+</body>
+</html>
 """
 
 if __name__ == "__main__":

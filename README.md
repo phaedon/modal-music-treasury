@@ -350,7 +350,8 @@ link to a report that lays the old and new pages on top of each other:
 - **Yellow** marks the areas to look at.
 
 Buttons at the top of the report switch between this view and the plain pages from
-before and after.
+before and after. If more than one PDF changed, a list at the side links to each score,
+with its A4 version next to it.
 
 Notes that moved by less than about half a millimetre stay grey. If a PDF has only
 shifts that small, the comment lists it under "Differences too small to show" and the
