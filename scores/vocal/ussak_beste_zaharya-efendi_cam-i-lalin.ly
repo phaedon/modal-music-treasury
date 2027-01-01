@@ -46,7 +46,7 @@ aranagme = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 6 \AgirCenberBars
+  \repeat unfold 6 { s2*24 }
   % The aranağme is outside the usul, in short bars.
   \omit Staff.TimeSignature
   \time 4/4 \quarterBeams
@@ -61,7 +61,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \AgirCenber
+  \usul \Cenber 24/2
   \key a \ussak
   \camiLalin \bar "||"
   \eylesunVaslin \bar ".|:-|."

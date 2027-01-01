@@ -20,7 +20,7 @@ eyGaziler = \relative c'' {
     \bar ".|:"
     g4 d' c d4. \tut e8 d e d c |
     \son g'8 \tut f \son e \tut d \son c \tut bfc \son c4. \tut d8 c d c bfc |
-    \NimSofyan \quarterBeams
+    \usul \NimSofyan 2/4
     bfc4 \son bfc8 c |
     d4~ d |
     e8 \tut f e d |
@@ -34,10 +34,10 @@ eyGaziler = \relative c'' {
 
 daglarTaslar = \relative c'' {
   \repeat volta 2 {
-    \DevriHindiFour
+    \usul \DevriHindi 7/4
     f4 f f8 \tut e \son f \tut e f g g f e d |
     \son g8 \tut f \son e \tut d \son c \tut bfc \son c \tut bfc c d c d c bfc |
-    \NimSofyan \quarterBeams
+    \usul \NimSofyan 2/4
     bfc4 \son bfc8 c |
     d4~ d |
     e8 \tut f e d |
@@ -60,10 +60,10 @@ benimAhuzarima = \relative c'' {
 }
 
 dunGece = \relative c'' {
-  \DevriHindiFour
+  \usul \DevriHindi 7/4
   g4 d' c d4. \tut e8 d e d c |
   \son g'8 \tut f \son e \tut d \son c \tut bfc \son c4. \tut d8 c d c bfc |
-  \NimSofyan \quarterBeams
+  \usul \NimSofyan 2/4
   bfc4 \son bfc8 c |
   d4~ d |
   e8 \tut f e d |
@@ -75,10 +75,10 @@ dunGece = \relative c'' {
 
 altimToprak = \relative c'' {
   \repeat volta 2 {
-    \DevriHindiFour
+    \usul \DevriHindi 7/4
     f4 f f8 \tut e \son f \tut e f g g f e d |
     \son g8 \tut f \son e \tut d \son c \tut bfc \son c \tut bfc c d c d c bfc |
-    \NimSofyan \quarterBeams
+    \usul \NimSofyan 2/4
     bfc4 \son bfc8 c |
     d4~ d |
     e8 \tut f e d |
@@ -102,10 +102,10 @@ birYanaSen = \relative c'' {
 barlinesForm = {
   \repeat unfold 2 {
     % eyGaziler, dunGece
-    \repeat unfold 2 { \DevriHindiFourBars }
+    \repeat unfold 2 { s4*7 }
     s2*7
     % daglarTaslar, altimToprak
-    \repeat unfold 2 { \DevriHindiFourBars }
+    \repeat unfold 2 { s4*7 }
     s2*7
     % benimAhuzarima, birYanaSen
     s2*7
@@ -132,7 +132,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \DevriHindiFour
+  \usul \DevriHindi 7/4
   \key a \isfahan
   \eyGaziler \sectionBreak
   \daglarTaslar \sectionBreak

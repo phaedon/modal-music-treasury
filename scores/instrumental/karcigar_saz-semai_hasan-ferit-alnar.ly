@@ -91,13 +91,13 @@ breaksForm = {
 }
 
 melodyForm = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key a \karcigar
   \haneOne \bar "||"
   \teslim \bar "|."
   \haneTwo \bar "||"
   \haneThree \bar "||"
-  \CurcunaSixteen
+  \usul \Curcuna 10/16
   \haneFour \bar "|."
 }
 

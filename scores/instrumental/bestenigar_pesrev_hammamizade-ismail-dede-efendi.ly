@@ -100,10 +100,7 @@ mulazimeMark = \HaneNoText \MulazimeText ""
 
 % One cycle, divided as the usul is: 3+2+2+3+2+2 half notes. The source has a dotted
 % barline after every two.
-cycleBars = {
-  s1. \dottedLine s1 \dottedLine s1 \dottedLine
-  s1. \dottedLine s1 \dottedLine s1
-}
+cycleBars = { s2*14 }
 
 barlinesForm = {
   % I. Hâne, Mülâzime
@@ -135,7 +132,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \DevriKebirFourteenTwo
+  \usul \DevriKebir 14/2
   \key fb \bestenigar
   \haneOne \bar "||" \sectionBreak
   \mulazimeMark

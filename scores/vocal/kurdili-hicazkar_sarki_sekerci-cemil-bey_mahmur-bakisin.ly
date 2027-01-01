@@ -140,7 +140,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Sofyan
+  \usul \Sofyan 4/4
   \key g \kurdilihicazkar
   \mahmurBakisin \sectionBreak
   \vallahiGuzel \sectionBreak

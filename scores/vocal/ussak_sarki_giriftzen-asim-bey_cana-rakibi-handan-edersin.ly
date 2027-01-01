@@ -78,7 +78,7 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \Curcuna
+  \usul \Curcuna 10/8
   \key a \ussak
   \canaRakibi
   \benBiNevayi \bar "||"

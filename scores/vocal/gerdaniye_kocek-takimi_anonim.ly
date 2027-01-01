@@ -22,8 +22,8 @@ sazlar = _\markup \italic \small "(sazlar)"
 ufakFa = { \saz \teeny fb16] \normalsize \soz }
 
 % The last three eighths of a bar beamed together, as in the source
-aksakUc = { \Aksak \set Timing.beatStructure = 2,2,2,3 }
-devriTuranUc = { \DevriTuran \set Timing.beatStructure = 2,2,3 }
+aksakUc = { \usul \Aksak 9/8 \set Timing.beatStructure = 2,2,2,3 }
+devriTuranUc = { \usul \DevriTuran 7/8 \set Timing.beatStructure = 2,2,3 }
 
 tavladaBesler = \relative c'' {
   % Source page 1
@@ -423,37 +423,37 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \Sofyan
+  \usul \Sofyan 4/4
   \key a \gerdaniye
   \tavladaBesler \sectionBreak
   \aranagmeA \sectionBreak
   \adanaIcinde \sectionBreak
   \aksakUc
   \aranagmeD \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \beyogluBir \sectionBreak
   \aranagmeF \sectionBreak
   \yalcinKayalar \sectionBreak
   \devriTuranUc
   \aranagmeG \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \isteGeldi \sectionBreak
   \kasabHavasi \sectionBreak
   \aranagmeH \sectionBreak
   \beyogluIki \sectionBreak
   \aranagmeI \sectionBreak
-  \Curcuna
+  \usul \Curcuna 10/8
   \aranagmeK \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \cifteTabanca \sectionBreak
   \aksakUc
   \cirpanHavasi \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \nazliYarden \sectionBreak
   \aksakUc
   \tekfurdagiHavasi \sectionBreak
   \kinaHavasi \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \beyogluSon
 }
 

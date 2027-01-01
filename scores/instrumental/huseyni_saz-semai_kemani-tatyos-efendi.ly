@@ -147,7 +147,7 @@ melodyForm = {
   \partTwo \bar "||"
   \partThree \bar "||"
   \partFour \bar "||"
-  \SenginSemai
+  \usul \SenginSemai 6/4
   % The source has no sign where this repeat opens
   \once \set Score.startRepeatBarType = "||"
   \partFive \bar "||"

@@ -82,7 +82,7 @@ haneFour = \relative c' {
 
 barlinesForm = {
   % The second ending repeats the last part of the usul.
-  \repeat unfold 4 { \AgirSakilBars s2*4 }
+  \repeat unfold 4 { s2*48 s2*4 }
 }
 
 breaksForm = {
@@ -91,7 +91,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \AgirSakil
+  \usul \Sakil 48/2
   \key f \sevkefza
   \bar ".|:"
   \haneOne \bar ".|:-||"
@@ -141,7 +141,7 @@ usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \usulKantemir }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulKantemir }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

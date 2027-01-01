@@ -49,13 +49,13 @@ taliimdirSeni = \relative c'' {
 }
 
 barlinesForm = {
-  \repeat unfold 6 { \MuhammesBars }
+  \repeat unfold 6 { s4*32 }
 }
 
 breaksForm = { }
 
 melodyForm = {
-  \Muhammes
+  \usul \Muhammes 32/4
   \key f \acemasiran
   \binCefa \bar "||" \sectionBreak
   \teNeNenNi \bar "||" \break

@@ -602,35 +602,35 @@ agirlamaSon = \relative c' {
 
 barlinesForm = {
   % agirlama
-  \repeat unfold 9 { \AksakBars }
+  \repeat unfold 9 { s8*9 }
   % bulbulKondu
-  \repeat unfold 29 { \AksakBars }
+  \repeat unfold 29 { s8*9 }
   % ikimiziDa
-  \repeat unfold 29 { \AksakBars }
+  \repeat unfold 29 { s8*9 }
   % gelDerim
-  \repeat unfold 27 { \AksakBars }
+  \repeat unfold 27 { s8*9 }
   s2.
-  \repeat unfold 5 { \AksakBars }
+  \repeat unfold 5 { s8*9 }
   % uzakdanGecer
-  \repeat unfold 14 { \AksakBars }
+  \repeat unfold 14 { s8*9 }
   s2 \bar "!" \noBreak \grace s8 s8*5
-  \repeat unfold 10 { \AksakBars }
+  \repeat unfold 10 { s8*9 }
   % yuruDilber
   \repeat unfold 68 { s2 }
   % aranagme
   s8*5
-  \repeat unfold 21 { \AksakBars }
+  \repeat unfold 21 { s8*9 }
   % benliyiAldim
-  \repeat unfold 30 { \AksakBars }
+  \repeat unfold 30 { s8*9 }
   % birinciCik
-  \repeat unfold 26 { \AksakBars }
+  \repeat unfold 26 { s8*9 }
   % elemCekme
-  \repeat unfold 26 { \AksakBars }
+  \repeat unfold 26 { s8*9 }
   s2.
   % yabandanGeldim
   \repeat unfold 17 { s1 }
   % aleylim
-  \repeat unfold 4 { \AksakBars }
+  \repeat unfold 4 { s8*9 }
   % cobanoglu
   \repeat unfold 4 { s1 }
   % sazBir
@@ -638,7 +638,7 @@ barlinesForm = {
   % yabaninYolari
   \repeat unfold 9 { s1 }
   % sevdaCeken
-  \repeat unfold 10 { \AksakBars }
+  \repeat unfold 10 { s8*9 }
   % gelGidelim
   \repeat unfold 4 { s1 }
   % sazIki
@@ -648,15 +648,15 @@ barlinesForm = {
   % gelAyvazim
   \repeat unfold 81 { s8*5 }
   % yineDeKaynadi
-  \repeat unfold 2 { \DevriHindiBars }
+  \repeat unfold 2 { s8*7 }
   s8*4
-  \repeat unfold 9 { \DevriHindiBars }
+  \repeat unfold 9 { s8*7 }
   s8*4
-  \repeat unfold 17 { \DevriHindiBars }
+  \repeat unfold 17 { s8*7 }
   s8*4
-  \repeat unfold 20 { \DevriHindiBars }
+  \repeat unfold 20 { s8*7 }
   % agirlamaSon
-  \repeat unfold 10 { \AksakBars }
+  \repeat unfold 10 { s8*9 }
 }
 
 % Where each line ends, chosen to follow the verses and repeats
@@ -771,42 +771,42 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Aksak
+  \usul \Aksak 9/8
   \key a \karcigar
   \agirlama \sectionBreak
   \bulbulKondu \sectionBreak
   \ikimiziDa \sectionBreak
   \gelDerim \sectionBreak
   \uzakdanGecer \bar "||" \sectionBreak
-  \NimSofyan
+  \usul \NimSofyan 2/4
   \yuruDilber \bar "||" \sectionBreak
-  \Aksak
+  \usul \Aksak 9/8
   \aranagme \sectionBreak
   \benliyiAldim \bar "||" \sectionBreak
   \birinciCik \sectionBreak
   \elemCekme \bar "||" \sectionBreak
-  \Sofyan
+  \usul \Sofyan 4/4
   \yabandanGeldim \bar "||" \sectionBreak
-  \Aksak
+  \usul \Aksak 9/8
   \aleylim \bar "||"
-  \Sofyan
+  \usul \Sofyan 4/4
   \cobanoglu \bar "||"
-  \NimSofyan
+  \usul \NimSofyan 2/4
   \sazBir \bar "||"
-  \Sofyan
+  \usul \Sofyan 4/4
   \yabaninYolari \bar "||"
-  \Aksak
+  \usul \Aksak 9/8
   \sevdaCeken \bar "||"
-  \Sofyan
+  \usul \Sofyan 4/4
   \gelGidelim \bar "||"
-  \NimSofyan
+  \usul \NimSofyan 2/4
   \sazIki \bar "||" \sectionBreak
-  \TurkAksagi
+  \usul \TurkAksagi 5/8
   \yineYol \sectionBreak
   \gelAyvazim \bar ".|:-||" \sectionBreak
-  \DevriHindi
+  \usul \DevriHindi 7/8
   \yineDeKaynadi \bar "||" \sectionBreak
-  \Aksak
+  \usul \Aksak 9/8
   \agirlamaSon \bar "|."
 }
 

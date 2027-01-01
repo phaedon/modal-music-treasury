@@ -49,12 +49,12 @@ aranagme = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 16 \AgirAksakBars
+  \repeat unfold 16 { s4*9 }
   % One short bar leads into the aranağme.
   \omit Staff.TimeSignature
   \time 3/4 s4*3
-  \AgirAksak
-  \repeat unfold 4 \AgirAksakBars
+  \usul \AgirAksak 9/4
+  \repeat unfold 4 { s4*9 }
 }
 
 breaksForm = {
@@ -67,7 +67,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \AgirAksak
+  \usul \AgirAksak 9/4
   \key a \ussak
   \kimselerGelmez \bar "||" \break
   \yandinEy \bar "||" \break

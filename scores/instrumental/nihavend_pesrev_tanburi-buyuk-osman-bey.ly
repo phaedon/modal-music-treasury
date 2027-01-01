@@ -124,7 +124,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Sofyan
+  \usul \Sofyan 4/4
   \defaultTimeSignature
   \tupletUp
   \key g \nihavend

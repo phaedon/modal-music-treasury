@@ -240,7 +240,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Aksak
+  \usul \Aksak 9/8
   \key g \nihavend
   \giris
   \melodyA

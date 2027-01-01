@@ -137,7 +137,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Aksak
+  \usul \Aksak 9/8
   % The last three eighths are beamed together, as in the source.
   \set Timing.beatStructure = 2,2,2,3
   \key a \karcigar

@@ -70,12 +70,12 @@ denize = \relative c'' {
 
 barlinesForm = {
   % buGece
-  \repeat unfold 5 { \AksakBars }
+  \repeat unfold 5 { s8*9 }
   s8*3
   % felekden
-  \repeat unfold 6 { \AksakBars }
+  \repeat unfold 6 { s8*9 }
   % denize
-  \repeat unfold 5 { \AksakBars }
+  \repeat unfold 5 { s8*9 }
 }
 
 breaksForm = {
@@ -90,7 +90,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Aksak
+  \usul \Aksak 9/8
   \key a \karcigar
   \buGece \sectionBreak
   \felekden \sectionBreak

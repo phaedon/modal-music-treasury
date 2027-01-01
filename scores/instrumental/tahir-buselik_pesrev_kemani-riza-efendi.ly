@@ -63,16 +63,16 @@ haneFourBSecondEnding = \relative c' {
 }
 
 barlinesForm = {
-  \MuhammesBars
-  \MuhammesBars
-  \MuhammesBars \partial 1 s1
-  \MuhammesBars
-  \MuhammesBars
-  \MuhammesBars
-  \MuhammesBars
-  \MuhammesBars
+  s4*32
+  s4*32
+  s4*32 \partial 1 s1
+  s4*32
+  s4*32
+  s4*32
+  s4*32
+  s4*32
   \partial 1 s1
-  \MuhammesBars
+  s4*32
   s1 \bar "!"
   %\repeat unfold 4 { \MuhammesBars }
   %\MuhammesBars s1
@@ -82,7 +82,7 @@ barlinesForm = {
 breaksForm = { }
 
 melodyForm = {
-  \Muhammes
+  \usul \Muhammes 32/4
   \key a \tahirbuselik
   \haneOne \sectionBreak
   \repeat volta 2 { \teslim }
@@ -112,7 +112,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \Muhammes
+  \usul \Muhammes 32/4
   \key a \tahirbuselik
   \tempo 4=70
   \haneOne

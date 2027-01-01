@@ -106,7 +106,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \TurkAksagi
+  \usul \TurkAksagi 5/8
   \key a \karcigar
   \bilmemKi \sectionBreak
   \sadOlsa \sectionBreak
