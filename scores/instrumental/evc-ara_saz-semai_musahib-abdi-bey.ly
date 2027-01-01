@@ -7,7 +7,7 @@
 haneOne = \relative c'' {
   \Hane "I." ""
   \sourceStaff "1.1" fb4 fb16 eb fb4
-  \question "Source 1.1: no sign on this high A, nor on those of bars 3, 5 and 19, though the makam has A sharp; could be A sharp" { g16 a g fb }
+  g16 a g fb
   eb4 r8 |
   g16 fb8 g16 eb d cb8. eb16 d cb bfc ab bfc4 cb8 |
   d8 eb fb g eb \sourceStaff "1.2" fb g a4 g8 |
@@ -22,7 +22,7 @@ teslim = \relative c'' {
   cb8 d bfc cb ab bfc g ab4 g8 |
   fb4 cb'16 bfc ab4 bfc16 ab g ab fb4 g8 |
   ab8 bfc
-  \question "Source 1.4: no sign on this C; could be C natural" cb
+  cb
   ab fb g ab fb4 r8 |
 }
 
@@ -40,7 +40,7 @@ haneThree = \relative c''' {
   \Hane "III." ""
   \sourceStaff "1.7" bfc4 bfc16 cb bfc4 d16 cb bfc ab bfc4 r8 |
   ab16 bfc8 ab16 bfc ab bfc8.
-  \question "Source 1.7: no sign on this C; could be C natural" cb16
+  cb16
   d8 cb16 bfc ab4 r8 |
   ab4 fb8 g ab bfc cb16 d cb bfc ab8 r |
   \sourceStaff "1.8" ab4 ab16 g fb8 eb d eb fb4 r8 |
