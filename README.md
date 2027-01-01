@@ -78,6 +78,7 @@ the shared library as `lib/makam-includes.ily`.
 | `site/` | Bazel rules for the scores and website, and what makes its pages |
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
+| `manuscripts/` | [Photos of the manuscripts](manuscripts/README.md) that some scores were transcribed from |
 | `docs/` | Images for this README |
 
 The library:
@@ -388,6 +389,8 @@ alter the output without any warning.
 - **The fonts** in `fonts/` are under the SIL Open Font License 1.1, which is in the folder of
   each. Those of the Greek Font Society are copies of the originals. Don't change them: the
   license reserves their names.
+- **The photos** in `manuscripts/` are published with permission, and aren't under any of these
+  licenses. See [`manuscripts/README.md`](manuscripts/README.md).
 - **Everything else:** the shared library in `lib/`, the website and the build are under
   the [MIT license](LICENSE-CODE).
 

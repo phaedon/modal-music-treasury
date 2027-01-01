@@ -68,5 +68,9 @@ keep his wording where it differs.
 
 ## Pages
 
+Photos of some of the pages are in `manuscripts/kereakoglow/`, named by book and page: Book I,
+p. 23 is `manuscripts/kereakoglow/book1/23.jpg`. [`manuscripts/README.md`](../manuscripts/README.md) lists
+the pages that are there. For a piece on one of them, use that photo as the source.
+
 Many pages hold more than one piece, and many pieces run over to the next page. Transcribe
 only the piece in the request, and check that you have all of it.
