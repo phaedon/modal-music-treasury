@@ -9,7 +9,7 @@ Usage: read_source.py SOURCE.pdf SCORE.ly
 
 Writes editor/sources/SCORE/, which isn't committed: 1.webp and so on, and staves.json, with
 [left, top, right, bottom] of the lines of each staff as fractions of the page. Left and right are where
-its notes begin and end. Check check.webp, which shows what was found, and correct
+its notes begin and end. Check check-1.webp and so on, which show what was found, and correct
 staves.json by hand where it is wrong. Staves are counted from the top, with the empty ones.
 """
 import json
@@ -24,49 +24,89 @@ WIDTH = 1600
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def runs(values):
-    """The [start, end) of every run of true values."""
-    edges = np.flatnonzero(np.diff(np.r_[False, values, False].astype(int)))
-    return list(zip(edges[::2].tolist(), edges[1::2].tolist()))
+SLICES = 40  # the page is cut into this many upright slices, in which even a bent line is level
 
 
-def find_lines(ink):
-    """The height of every long, nearly level line, in the middle of the page."""
-    height, width = ink.shape
-    # Scans are seldom straight. Shift the columns for each small slope, and keep the one where the
-    # rows are most unequal: there the lines are level.
-    columns = np.arange(0, width, 2)
-    rows, across = np.nonzero(ink[:, columns])
-    best = None
-    for slope in np.arange(-0.03, 0.0301, 0.0005):
-        level = np.round(rows - slope * (columns[across] - width / 2)).astype(int)
-        strength = np.bincount(level.clip(0, height - 1), minlength=height) / len(columns)
-        if best is None or (strength**2).sum() > (best**2).sum():
-            best = strength
-    thick = best + np.roll(best, 1) + np.roll(best, -1)  # lines are thicker than a pixel, or bend
-    return [top + int(np.argmax(best[top:bottom])) for top, bottom in runs(thick > 0.5)]
+def thin(ink, most):
+    """The ink of lines: what is at most `most` pixels high. That leaves out beams and note heads."""
+    runs = np.zeros(ink.shape, int)
+    for row in range(len(ink)):
+        runs[row] = np.where(ink[row], (runs[row - 1] if row else 0) + 1, 0)
+    for row in range(len(ink) - 2, -1, -1):
+        runs[row] = np.where(ink[row] & ink[row + 1], runs[row + 1], runs[row])
+    return ink & (runs <= most)
+
+
+def at(profile, offset):
+    """Each row's value `offset` pixels lower, or 0 outside the page."""
+    offset = round(offset)
+    moved = np.zeros_like(profile)
+    if offset >= 0:
+        moved[: len(profile) - offset] = profile[offset:]
+    else:
+        moved[-offset:] = profile[:offset]
+    return moved
+
+
+def five_lines(profile, space):
+    """How much every row of every slice looks like the top line of a staff with this space."""
+    lines = np.sort([at(profile, i * space) for i in range(5)], axis=0)
+    gaps = np.mean([at(profile, (i + 0.5) * space) for i in range(4)], axis=0)
+    outside = np.maximum(at(profile, -space), at(profile, 5 * space))  # or it is a line too high or low
+    return lines[1:].mean(0) * 0.5 + lines[1] * 0.5 - gaps - 0.5 * outside  # one line may be faint
 
 
 def find_staves(ink):
-    """Groups of five lines at equal distances."""
-    lines, staves = find_lines(ink), []
-    while len(lines) >= 5:
-        five = lines[:5]
-        gaps = np.diff(five)
-        if gaps.max() <= 1.5 * gaps.min() + 2 and gaps.max() < ink.shape[0] / 25:
-            staves.append((five[0], five[4]))
-            lines = lines[5:]
-        else:
-            lines = lines[1:]
-    return staves
+    """The top, bottom, left and right of the lines of each staff."""
+    height, width = ink.shape
+    step = width // SLICES
+    lines = thin(ink, 6)
+    lines = lines | np.roll(lines, 1, 0) | np.roll(lines, -1, 0)
+    profile = lines[:, : step * SLICES].reshape(height, SLICES, step).mean(2)
+    # The staves of a page are about the same size: the one that fits best in the most slices.
+    fits = {space: np.sort(five_lines(profile, space), axis=0)[-15:].sum() for space in np.arange(6, 26, 0.5)}
+    like = five_lines(profile, space := max(fits, key=fits.get))
+    near = np.max([at(like, offset) for offset in range(-2, 3)], axis=0)
+
+    # Follow a staff from slice to slice, from wherever it is clearest.
+    good, staves = 0.35, []
+    free = near.copy()
+    while True:
+        start = np.unravel_index(free.argmax(), free.shape)
+        if free[start] < good:
+            break
+        path = {start[1]: int(start[0])}
+        for way in (1, -1):
+            row, missed, column = start[0], 0, start[1] + way
+            while 0 <= column < SLICES and missed < 4:
+                reach = 2 + missed
+                rows = slice(max(0, row - reach), row + reach + 1)
+                best = int(like[rows, column].argmax()) + rows.start
+                if like[best, column] > good / 2:
+                    row, missed = best, 0
+                    path[column] = best
+                else:
+                    missed += 1
+                column += way
+        for column in range(SLICES):  # no other staff is as close as this
+            row = path.get(column, int(np.median(list(path.values()))))
+            free[max(0, int(row - 7 * space)) : int(row + 7 * space), column] = 0
+        if len(path) >= SLICES / 8:
+            top = float(np.median(list(path.values())))
+            clear = np.mean([near[row, column] for column, row in path.items()])
+            staves.append((clear, top, top + 4 * space, min(path) * step, (max(path) + 1) * step))
+    # Words or the lines of an usul can look a little like a staff.
+    usual = np.median([clear for clear, *_ in staves]) if staves else 0
+    return sorted(tuple(staff) for clear, *staff in staves if clear > usual / 2)
 
 
-def note_span(dark, top, bottom):
+def note_span(dark, top, bottom, left, right):
     """Where the writing on a staff begins and ends. The printed lines are only thin."""
     space = (bottom - top) / 4
-    height = dark[int(top - 2 * space) : int(bottom + 2 * space)].sum(0)
+    rows = slice(max(0, int(top - 2 * space)), int(bottom + 2 * space))
+    height = dark[rows, left:right].sum(0)
     columns = np.flatnonzero(np.convolve(height > 5 + space * 0.8, np.ones(5), "same") >= 2)
-    return (int(columns[0]), int(columns[-1])) if len(columns) else None
+    return (left + int(columns[0]), left + int(columns[-1])) if len(columns) else None
 
 
 source, score = Path(sys.argv[1]), Path(sys.argv[2])
@@ -85,24 +125,20 @@ with pymupdf.open(source) as doc:
         paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
         found = find_staves(gray < paper - 18)
         draw = ImageDraw.Draw(image)
-        spans = [note_span(gray < paper * 0.55, *lines) for lines in found]
+        spans = [note_span(gray < paper * 0.68, *lines) for lines in found]
         # An empty staff is as wide as the others.
         written = [span for span in spans if span] or [(0, WIDTH - 1)]
         margins = tuple(int(x) for x in np.median(written, axis=0))
-        for staff, ((top, bottom), span) in enumerate(zip(found, spans), 1):
+        for staff, ((top, bottom, *_), span) in enumerate(zip(found, spans), 1):
             left, right = span or margins
             box = [left / image.width, top / image.height, right / image.width, bottom / image.height]
             staves[f"{number}.{staff}"] = [round(x, 4) for x in box]
             draw.rectangle((left, top, right, bottom), outline="red" if span else "gray", width=3)
             draw.text((left + 6, top - 16), f"{number}.{staff}", fill="red", font_size=20)
         checks.append(image)
-check = Image.new("RGB", (WIDTH, sum(i.height for i in checks)))
-at = 0
-for image in checks:
-    check.paste(image, (0, at))
-    at += image.height
-check.save(folder / "check.webp", quality=50)
+for number, image in enumerate(checks, 1):
+    image.reduce(2).save(folder / f"check-{number}.webp", quality=60)
 pages = {str(n): [i.width, i.height] for n, i in enumerate(checks, 1)}
 text = json.dumps({"pages": pages, "staves": staves}).replace('], "', '],\n"')
 (folder / "staves.json").write_text(text + "\n")
-print(f"{len(staves)} staves on {len(checks)} pages: see {folder.relative_to(ROOT)}/check.webp")
+print(f"{len(staves)} staves on {len(checks)} pages: see {folder.relative_to(ROOT)}/check-*.webp")
