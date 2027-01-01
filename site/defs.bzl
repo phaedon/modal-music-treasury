@@ -138,6 +138,15 @@ def score_folder():
     sources = native.glob(["*.ly"])
     names = [source.removesuffix(".ly") for source in sources]
     _check_names(names)
+
+    # Stops the build if a variable in a score has the wrong kind of name.
+    native.genrule(
+        name = "variable_names",
+        srcs = sources,
+        outs = ["variable_names.txt"],
+        cmd = "python3 $(execpath //tools:check_names.py) $(SRCS) && touch $@",
+        tools = ["//tools:check_names.py"],
+    )
     for name in names:
         lilypond_pdf(
             name = name,

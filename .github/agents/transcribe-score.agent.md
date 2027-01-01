@@ -186,7 +186,7 @@ needs it, for example to fit a page.
 
 - One variable per section, named after its first words or its role, with a
   `% Source page N` comment wherever a source page starts. Name variables as the README
-  describes under "Naming variables", such as `haneThree`.
+  describes under "Naming variables", such as `haneThree`: the build checks this.
 - End **every** bar with `|`. The build turns a failed bar check into an error, so this
   is what proves that the bars add up. Never remove a `|` to make the build pass.
 - **Bar checks don't prove the rhythm.** A dotted eighth and a sixteenth last as long as
