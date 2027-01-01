@@ -1,0 +1,1679 @@
+# The pieces in the Kereakoglow Collection.
+#
+# From the appendix to Panayotis League's dissertation, "Echoes of the Great Catastrophe:
+# Re-Sounding Anatolian Greekness in Diaspora" (Harvard University, 2017),
+# https://nrs.harvard.edu/urn-3:HUL.InstRepos:40046453
+#
+# From League, as in the appendix. Don't correct these; say what is wrong in `notes`:
+#
+# ids       One for each page that a piece is on. A piece that goes on has a second ID there.
+# pages     The pages of the book, or the numbers of the loose sheets or wall pieces.
+# title     As League read it in the manuscript.
+# english   League's translation, transliteration or description.
+#
+# Ours. Leave out what isn't known:
+#
+# makam, form, usul, composer
+#           Names from lib/names.toml, without "Text": Suznak is \SuznakText. Those we have
+#           so far are League's, except for pieces with a score. Check them against the music.
+# score     Our transcription. It has the full details, such as the composer.
+# notes     Anything else, such as mistakes in the appendix.
+#
+# tools/check_catalogue.py checks this file.
+
+
+######## Book I ########
+
+[[book1]]
+ids = ["KNK I.1"]
+pages = [1]
+title = "Σωτής"
+english = "Schottische"
+
+[[book1]]
+ids = ["KNK I.2.a"]
+pages = [2]
+title = "Βαριασζόνε..."
+english = "Variations"
+
+[[book1]]
+ids = ["KNK I.2.b"]
+pages = [2]
+title = "Βαριασζόνε 1"
+english = "Variation 1"
+
+[[book1]]
+ids = ["KNK I.3.a"]
+pages = [3]
+title = "Βαριασζόνε 2"
+english = "Variation 2"
+
+[[book1]]
+ids = ["KNK I.3.b", "KNK I.4.a"]
+pages = [3, 4]
+title = "Βαριασζόνε 3 αλέγρο"
+english = "Variation 3, alegro"
+
+[[book1]]
+ids = ["KNK I.4.b"]
+pages = [4]
+english = "unidentified piece in C major"
+
+[[book1]]
+ids = ["KNK I.5"]
+pages = [5]
+title = "Σαρκή Πόλεος"
+english = "Şarkı from Istanbul"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.6"]
+pages = [6]
+title = "Σαρκί σαπάχ"
+english = "Şarkı in makam saba"
+makam = "Saba"
+form = "Sarki"
+score = "scores/vocal/saba_sarki_anonim.ly"
+
+[[book1]]
+ids = ["KNK I.7"]
+pages = [7]
+title = "Σαρκή"
+english = "Şarkı"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.8"]
+pages = [8]
+title = "Σαρκή σουζινάκι"
+english = "Şarkı in makam sûzinâk"
+makam = "Suznak"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.9"]
+pages = [9]
+title = "Σαρκή χιτζάζ"
+english = "Şarkı in makam hicaz"
+makam = "Hicaz"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.10", "KNK I.11.a"]
+pages = [10, 11]
+title = "Μιχανέ.σαρκή. ουσιάκ οσούλι ακσάκ"
+english = "Meyhane şarkı in makam uşşak and usûl aksak"
+makam = "Ussak"
+usul = "Aksak"
+
+[[book1]]
+ids = ["KNK I.11.b"]
+pages = [11]
+title = "Σαρκή"
+english = "Şarkı"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.12", "KNK I.13.a"]
+pages = [12, 13]
+title = "Σαρκή Χιτζιαζκάρ κουρτί ουσουλή"
+english = "Şarkı in makam hicazkâr and usûl kurdi"
+form = "Sarki"
+notes = "League reads “kurdi” as an usul, but no usul has that name. The piece is in 9/8. Probably the makam Kürdîli Hicâzkâr; not checked against the music."
+
+[[book1]]
+ids = ["KNK I.13.b", "KNK I.14"]
+pages = [13, 14]
+title = "Σαρκή Χιτζιαζκάρ Αγίρ ακσάκ"
+english = "Şarkı in makam hicazkâr and usûl ağır aksak"
+makam = "Hicazkar"
+form = "Sarki"
+usul = "AgirAksak"
+
+[[book1]]
+ids = ["KNK I.15", "KNK I.16.a"]
+pages = [15, 16]
+title = "Σαρκή χιτζιάζ"
+english = "Şarkı in makam hicaz"
+makam = "Hicaz"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.16.b"]
+pages = [16]
+title = "Πιστρέφ. Νεαβέν."
+english = "Peşrev in makam nihavent"
+makam = "Nihavend"
+form = "Pesrev"
+score = "scores/instrumental/nihavend_pesrev_tanburi-buyuk-osman-bey.ly"
+
+[[book1]]
+ids = ["KNK I.17", "KNK I.18.a"]
+pages = [17, 18]
+title = "Σαρκή Ουσάκη"
+english = "Şarkı in makam uşşak"
+makam = "Ussak"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.18.b"]
+pages = [18]
+title = "Τέρζι Χιτζιαζκάρ"
+english = "Karsilamas in makam hicazkâr"
+makam = "Hicazkar"
+
+[[book1]]
+ids = ["KNK I.19"]
+pages = [19]
+title = "Σαρκή Ουσάκη"
+english = "Şarkı in makam uşşak"
+makam = "Ussak"
+form = "Sarki"
+
+[[book1]]
+ids = ["KNK I.20", "KNK I.21.a"]
+pages = [20, 21]
+title = "Πιστρέφη"
+english = "Peşrev"
+form = "Pesrev"
+
+[[book1]]
+ids = ["KNK I.21.b", "KNK I.22"]
+pages = [21, 22]
+english = "unidentified piece in 2/4"
+
+[[book1]]
+ids = ["KNK I.23"]
+pages = [23]
+title = "Πιστρέφη. ουσάκη."
+english = "Peşrev in makam uşşak"
+makam = "Ussak"
+form = "Pesrev"
+score = "scores/instrumental/ussak_pesrev_tanburi-buyuk-osman-bey.ly"
+
+[[book1]]
+ids = ["KNK I.24", "KNK I.25"]
+pages = [24, 25]
+title = "Πιστρέφη Σουζινάκη"
+english = "Peşrev in makam sûzinâk"
+makam = "Suznak"
+form = "Pesrev"
+score = "scores/instrumental/suznak_pesrev_tanburi-emin-aga.ly"
+
+[[book1]]
+ids = ["KNK I.26"]
+pages = [26]
+title = "Αραβικόν"
+english = "Arabic style dance"
+
+[[book1]]
+ids = ["KNK I.27", "KNK I.28"]
+pages = [27, 28]
+title = "Πιστρέφη Φεραχνάκη"
+english = "Peşrev in makam farahnâk"
+makam = "Ferahnak"
+form = "Pesrev"
+
+[[book1]]
+ids = ["KNK I.29", "KNK I.30"]
+pages = [29, 30]
+title = "Πιστρέφη. ουσιάκη."
+english = "Peşrev in makam uşşak"
+makam = "Ussak"
+form = "Pesrev"
+
+[[book1]]
+ids = ["KNK I.31", "KNK I.32.a"]
+pages = [31, 32]
+title = "Σουζτιλαράκη. Πιστρέφη."
+english = "Peşrev in makam suzidilara"
+makam = "Suzidilara"
+form = "Pesrev"
+score = "scores/instrumental/suz-i-dilara_pesrev_sultan-selim-iii.ly"
+
+[[book1]]
+ids = ["KNK I.32.b"]
+pages = [32]
+title = "Χόρα Βλάχικη"
+english = "Vlach/Romanian style hora dance"
+
+[[book1]]
+ids = ["KNK I.33", "KNK I.34.a"]
+pages = [33, 34]
+title = "Πιστρέφη. Χιτζιάζ."
+english = "Peşrev in makam hicaz"
+makam = "Hicaz"
+form = "Pesrev"
+
+[[book1]]
+ids = ["KNK I.34.b"]
+pages = [34]
+title = "ο Καρσιλαμάς"
+english = "Karsilamas dance"
+
+[[book1]]
+ids = ["KNK I.35", "KNK I.36.a"]
+pages = [35, 36]
+title = "Πιστρέφη"
+english = "Peşrev"
+form = "Pesrev"
+notes = "League doesn’t mark KNK I.36.a as a continuation, but the signs for one are on both pages."
+
+[[book1]]
+ids = ["KNK I.36.b"]
+pages = [36]
+title = "Πολονίζα"
+english = "Polonica"
+
+[[book1]]
+ids = ["KNK I.37", "KNK I.38"]
+pages = [37, 38]
+title = "Πόλκα Ελένη"
+english = "Polka Eleni"
+
+[[book1]]
+ids = ["KNK I.39"]
+pages = [39]
+title = "Πόλκα"
+
+[[book1]]
+ids = ["KNK I.40.a"]
+pages = [40]
+title = "Πόλκα Μπερλήνα"
+english = "Polka Berlina"
+
+[[book1]]
+ids = ["KNK I.40.b"]
+pages = [40]
+title = "Πίρτε Πιρπιγνούμ"
+english = "Pirte Pirpignoum"
+
+[[book1]]
+ids = ["KNK I.41", "KNK I.42"]
+pages = [41, 42]
+title = "Πόλκα"
+
+[[book1]]
+ids = ["KNK I.43"]
+pages = [43]
+title = "Crema Vaniglia Mazurka"
+
+[[book1]]
+ids = ["KNK I.44"]
+pages = [44]
+title = "Amelia Polka"
+
+[[book1]]
+ids = ["KNK I.45"]
+pages = [45]
+title = "Πόλκα Κλαρίνο και Βιολή"
+english = "Polka, clarinet and violin parts"
+
+[[book1]]
+ids = ["KNK I.46"]
+pages = [46]
+title = "Vegherka"
+
+[[book1]]
+ids = ["KNK I.47"]
+pages = [47]
+title = "Βάλς 1, 2, 3"
+english = "Waltz 1, 2, and 3"
+
+[[book1]]
+ids = ["KNK I.48"]
+pages = [48]
+title = "Βάλς 3, 4, 5"
+english = "Waltz 3, 4, 5"
+
+[[book1]]
+ids = ["KNK I.49"]
+pages = [49]
+title = "Βάλς 1, 2, 3, 4"
+english = "Waltz 1, 2, 3, 4"
+
+[[book1]]
+ids = ["KNK I.50"]
+pages = [50]
+title = "Βαλς 4, 5"
+english = "Waltz 4, 5"
+
+[[book1]]
+ids = ["KNK I.51"]
+pages = [51]
+title = "Γιαλιάνδρα Βάλς. 1, 2, 3"
+english = "Gialandra Waltz 1, 2, 3"
+
+[[book1]]
+ids = ["KNK I.52"]
+pages = [52]
+title = "Γιαλιάνδρα Βάλς. 4, 5"
+english = "Gialandra Waltz 4, 5"
+
+[[book1]]
+ids = ["KNK I.53"]
+pages = [53]
+title = "Βάλς 1, 2, 3"
+english = "Waltz 1, 2, 3"
+
+[[book1]]
+ids = ["KNK I.54"]
+pages = [54]
+title = "Βάλς 4, 5"
+english = "Waltz 4, 5"
+
+[[book1]]
+ids = ["KNK I.55", "KNK I.56.a"]
+pages = [55, 56]
+title = "Βάλς Κάντο."
+english = "Waltz vocal part"
+
+[[book1]]
+ids = ["KNK I.56.b"]
+pages = [56]
+english = "unidentified waltz I"
+
+[[book1]]
+ids = ["KNK I.56.c", "KNK I.57", "KNK I.58.a"]
+pages = [56, 57, 58]
+english = "unidentified waltz II"
+
+[[book1]]
+ids = ["KNK I.58.b"]
+pages = [58]
+title = "Πάτικάπ"
+english = "Patikap"
+
+[[book1]]
+ids = ["KNK I.59", "KNK I.60"]
+pages = [59, 60]
+title = "Η ΜΑΓΕΜΕΝΗ ΤΗΣ ΝΙΚΤΟΣ"
+english = "I Magemeni tis Niktos"
+
+[[book1]]
+ids = ["KNK I.61", "KNK I.62", "KNK I.63"]
+pages = [61, 62, 63]
+title = "ΜΕ ΞΕΧΑΣΕΣ"
+english = "Me Ksechases"
+
+[[book1]]
+ids = ["KNK I.64"]
+pages = [64]
+english = "unidentified piece in 7/8"
+
+[[book1]]
+ids = ["KNK I.65", "KNK I.66"]
+pages = [65, 66]
+title = "ΛΟΓΙΑ ΓΛΥΚΑ"
+english = "Logia Glyka"
+
+[[book1]]
+ids = ["KNK I.67", "KNK I.68"]
+pages = [67, 68]
+title = "ΓΥΡΙΣΕ ΝΑ ΔΗΣ"
+english = "Gyrise na Deis"
+
+[[book1]]
+ids = ["KNK I.69", "KNK I.70.a"]
+pages = [69, 70]
+title = "ΠΕΣ ΜΟΥ ΝΑ ΚΛΑΙΩ."
+english = "Pes mou na Klaio"
+
+[[book1]]
+ids = ["KNK I.70.b"]
+pages = [70]
+title = "Duo Espagnol"
+
+[[book1]]
+ids = ["KNK I.71", "KNK I.72"]
+pages = [71, 72]
+title = "ΕΛΑ ΠΑΜΕ"
+english = "Ela Pame"
+
+[[book1]]
+ids = ["KNK I.73.a"]
+pages = [73]
+title = "Σ' Την Ευμορφιά σου"
+english = "Stin Evmorfia sou"
+
+[[book1]]
+ids = ["KNK I.73.b", "KNK I.74.a"]
+pages = [73, 74]
+title = "Τρελή. Αγάπη"
+english = "Treli Agapi"
+
+[[book1]]
+ids = ["KNK I.74.b"]
+pages = [74]
+title = "Σμυρνιοπούλα"
+english = "Smyrniopoula"
+
+[[book1]]
+ids = ["KNK I.75"]
+pages = [75]
+title = "Ενθιμού ποτε, Τρόμπα, Κλαρίνο, Βιολινό"
+english = "Enthimoupote, trumpet, clarinet, and violin parts"
+
+[[book1]]
+ids = ["KNK I.76.a"]
+pages = [76]
+title = "Αραβικό."
+english = "Arabic style dance, incomplete"
+
+[[book1]]
+ids = ["KNK I.76.b"]
+pages = [76]
+title = "Βλάχικο"
+english = "Vlach/Romanian style dance"
+
+[[book1]]
+ids = ["KNK I.77.a"]
+pages = [77]
+english = "unidentified mixed-meter piece"
+
+[[book1]]
+ids = ["KNK I.77.b"]
+pages = [77]
+title = "Πίρται Πίρ"
+english = "Pirte Pir"
+
+[[book1]]
+ids = ["KNK I.78"]
+pages = [78]
+title = "Σε μία τρελή ξανθούλα, Τρόμπα, Κλαρίνο, Βγολή"
+english = "Se mia treli ksanthoula, trumpet, clarinet, and violin parts"
+
+[[book1]]
+ids = ["KNK I.79.a"]
+pages = [79]
+title = "Χόρα"
+english = "Hora"
+
+[[book1]]
+ids = ["KNK I.79.b"]
+pages = [79]
+title = "Χασάπηκο"
+english = "Hasapiko dance"
+
+[[book1]]
+ids = ["KNK I.79.c"]
+pages = [79]
+title = "Μινόραι"
+english = "Minore fragment"
+
+[[book1]]
+ids = ["KNK I.80.a"]
+pages = [80]
+title = "Χιτζάζ"
+english = "piece in makam hicaz"
+makam = "Hicaz"
+
+[[book1]]
+ids = ["KNK I.80.b"]
+pages = [80]
+english = "unidentified Ottoman piece in 9/8"
+
+[[book1]]
+ids = ["KNK I.81.a"]
+pages = [81]
+english = "unidentified Ottoman piece in 9/8 (2 measures only)"
+
+[[book1]]
+ids = ["KNK I.81.b"]
+pages = [81]
+english = "unidentified violin and Bb cornet parts (3 measures only)"
+
+[[book1]]
+ids = ["KNK I.82"]
+pages = [82]
+title = "Mon. Couer: Valse, Βιολί"
+english = "Violin part"
+
+
+######## Book II ########
+
+[[book2]]
+ids = ["KNK II.1"]
+pages = [1]
+english = "script"
+
+[[book2]]
+ids = ["KNK II.2"]
+pages = [2]
+title = "Mars Violino"
+english = "March, violin part"
+
+[[book2]]
+ids = ["KNK II.3"]
+pages = [3]
+title = "Mars Clarino"
+english = "March, clarinet part"
+
+[[book2]]
+ids = ["KNK II.4"]
+pages = [4]
+title = "Μάρς Άνοξης Τρόμβα"
+english = "March Anoiksis, trumpet part"
+
+[[book2]]
+ids = ["KNK II.5"]
+pages = [5]
+title = "Μάρς Άνοξης Κλαρίνο"
+english = "March Anoiksis, clarinet part"
+
+[[book2]]
+ids = ["KNK II.6"]
+pages = [6]
+title = "Μάρς Άνοξης Βιολί"
+english = "March Anoiksis, violin part"
+
+[[book2]]
+ids = ["KNK II.7"]
+pages = [7]
+title = "Μάρς Κλαρίνο και Βιολή"
+english = "March, clarinet and violin parts"
+
+[[book2]]
+ids = ["KNK II.8"]
+pages = [8]
+title = "Μάρς Ofa. Tromba"
+english = "March, euphonium and trumpet parts"
+
+[[book2]]
+ids = ["KNK II.9"]
+pages = [9]
+title = "Μάρς Βάσο. Ofa."
+english = "March, bass horn and euphonium parts"
+
+[[book2]]
+ids = ["KNK II.10"]
+pages = [10]
+title = "Μάρς"
+english = "March"
+
+[[book2]]
+ids = ["KNK II.11"]
+pages = [11]
+title = "Μάρς Φόνιο"
+english = "March, euphonium part"
+
+[[book2]]
+ids = ["KNK II.12"]
+pages = [12]
+title = "Μάρς Τρόμπα"
+english = "March, trumpet part"
+
+[[book2]]
+ids = ["KNK II.13"]
+pages = [13]
+title = "Μάρς Κλαρίνο"
+english = "March, clarinet part"
+
+[[book2]]
+ids = ["KNK II.14"]
+pages = [14]
+title = "Μάρς Βιολή"
+english = "March, violin part"
+
+[[book2]]
+ids = ["KNK II.15"]
+pages = [15]
+title = "Μαρς Το Σίντγμα τρόμπα ντο"
+english = "March To Sintagma, C trumpet part"
+
+[[book2]]
+ids = ["KNK II.16"]
+pages = [16]
+title = "Μαρς Το Σίνατγμα κλαρίνο ντο"
+english = "March To Sintagma, C clarinet part"
+
+[[book2]]
+ids = ["KNK II.17.a"]
+pages = [17]
+title = "Μαρς Το Σίνταγμα Σαντούρη"
+english = "March To Sintagma, santouri part"
+
+[[book2]]
+ids = ["KNK II.17.b"]
+pages = [17]
+title = "Μαρς Άνοιξης"
+english = "March Anoiksis"
+
+[[book2]]
+ids = ["KNK II.18.a"]
+pages = [18]
+title = "Μαρς Κλαρίνο"
+english = "March, clarinet part"
+
+[[book2]]
+ids = ["KNK II.18.b"]
+pages = [18]
+title = "Πόλκα Αμερικάνισσα Σαντούρη"
+english = "Polka Amerikanissa, santouri part"
+notes = "The ID is printed as “KNK II..18.b”."
+
+[[book2]]
+ids = ["KNK II.19"]
+pages = [19]
+title = "Μαρς Τρόμπα"
+english = "March, trumpet part"
+
+[[book2]]
+ids = ["KNK II.20"]
+pages = [20]
+title = "Μάρς Βάσσο"
+english = "March, bass horn part"
+
+[[book2]]
+ids = ["KNK II.21.a"]
+pages = [21]
+title = "Πόλκα Αμερικάνισσα Βάσσο"
+english = "Polka Amerikanissa, bass horn part"
+
+[[book2]]
+ids = ["KNK II.21.b"]
+pages = [21]
+title = "Μάρς Το Σίνταγμα Βάσσο"
+english = "March To Sintagma, bass part"
+
+[[book2]]
+ids = ["KNK II.22.a"]
+pages = [22]
+title = "Έργον 1 Κωνσταντίνου Ν. Κυριάκογλου Μάρς Τρόμπα"
+english = "Opus 1 KNK, March, trumpet part"
+
+[[book2]]
+ids = ["KNK II.22.b"]
+pages = [22]
+title = "Έργον 1 Κωνσταντίνου Ν. Κυριάκογλου Μάρς Κλαρίνο ντό"
+english = "Opus 1 KNK, March, C trumpet part"
+notes = "League has “C trumpet part”, but κλαρίνο is a clarinet."
+
+[[book2]]
+ids = ["KNK II.23"]
+pages = [23]
+title = "Έργον (1) Κωνσταντίνου Ν. Κυριάκογλου Μάρς Βιολή"
+english = "Opus 1 KNK, March, violin part"
+
+[[book2]]
+ids = ["KNK II.24"]
+pages = [24]
+title = "ο βανέλης 1, 2"
+english = "O Vanelis 1, 2"
+
+[[book2]]
+ids = ["KNK II.25"]
+pages = [25]
+title = "ο βανέλης 3, 4"
+english = "O Vanelis 3, 4"
+
+[[book2]]
+ids = ["KNK II.26.a"]
+pages = [26]
+title = "Γεώργιος και Μαρία Καίσαρη Τρόμπα ντο"
+english = "Georgios kai Maria Kaisari, C trumpet part"
+
+[[book2]]
+ids = ["KNK II.26.b"]
+pages = [26]
+title = "Γεώργιος και Μαρία Καίσαρη Σαντούρη"
+english = "Georgios kai Maria Kaisari, santouri part"
+
+[[book2]]
+ids = ["KNK II.27"]
+pages = [27]
+title = "Γεώργιος και Μαρία Καίσαρη Clarino do"
+english = "Georgios kai Maria Kaisari, C clarinet part"
+
+[[book2]]
+ids = ["KNK II.28.a"]
+pages = [28]
+title = "Γεώργιος και Μαρία Καίσαρη Violino I"
+english = "Georgios kai Maria Kaisari, violin part"
+
+[[book2]]
+ids = ["KNK II.28.b"]
+pages = [28]
+title = "Γεώργιος και Μαρία Καίσαρη Basso"
+english = "Georgios kai Maria Kaisari, bass horn part"
+
+[[book2]]
+ids = ["KNK II.29"]
+pages = [29]
+title = "Mars. Violino"
+english = "March, violin part"
+
+[[book2]]
+ids = ["KNK II.30"]
+pages = [30]
+title = "Mars. Clarino Do"
+english = "March, clarinet part"
+
+[[book2]]
+ids = ["KNK II.31"]
+pages = [31]
+title = "Marss. Basso"
+english = "March, bass horn part"
+
+[[book2]]
+ids = ["KNK II.32.a"]
+pages = [32]
+title = "Χόρα"
+english = "Hora"
+
+[[book2]]
+ids = ["KNK II.32.b"]
+pages = [32]
+title = "Χώρα"
+english = "Hora"
+
+[[book2]]
+ids = ["KNK II.33.a"]
+pages = [33]
+title = "Χώρα"
+english = "Hora"
+
+[[book2]]
+ids = ["KNK II.33.b"]
+pages = [33]
+title = "Χώρα"
+english = "Hora"
+
+[[book2]]
+ids = ["KNK II.34.a"]
+pages = [34]
+title = "Η Ναία Παραμάνα Η Ναία Δασκάλισσα"
+english = "I Nea Paramana i I Nea Daskalissa"
+
+[[book2]]
+ids = ["KNK II.34.b"]
+pages = [34]
+title = "Τα διό Τρελά"
+english = "Ta dio Trela"
+
+[[book2]]
+ids = ["KNK II.34.c"]
+pages = [34]
+title = "Ερινάκι"
+english = "Erinaki"
+
+[[book2]]
+ids = ["KNK II.35.a"]
+pages = [35]
+title = "Χορός του Ζαλόγγου"
+english = "Horos tou Zalongou"
+
+[[book2]]
+ids = ["KNK II.35.b"]
+pages = [35]
+title = "Μελαχρινό"
+english = "Melachrino"
+
+[[book2]]
+ids = ["KNK II.36.a"]
+pages = [36]
+title = "Παιχνιδγιάρα"
+english = "Paichnidiara"
+
+[[book2]]
+ids = ["KNK II.36.b"]
+pages = [36]
+title = "Η Σμίρνη"
+english = "I Smyrni"
+
+[[book2]]
+ids = ["KNK II.37.a"]
+pages = [37]
+title = "Η Σμιρνιά"
+english = "I Smyrnia"
+
+[[book2]]
+ids = ["KNK II.37.b"]
+pages = [37]
+title = "Γιατή να Σαί Γνορίσω"
+english = "Giati na Se Gnoriso"
+
+[[book2]]
+ids = ["KNK II.38.a"]
+pages = [38]
+title = "Το παραμύθη της Νεράϊδας"
+english = "To paramythi tis Neraidas"
+
+[[book2]]
+ids = ["KNK II.38.b"]
+pages = [38]
+title = "Θα Κόψω Ρώδα"
+english = "Tha Kopso Roda"
+
+[[book2]]
+ids = ["KNK II.39.a"]
+pages = [39]
+title = "Τανγγό Violino"
+english = "Tango, violin part"
+
+[[book2]]
+ids = ["KNK II.39.b"]
+pages = [39]
+title = "Το Τραγόυδη της Βίλγας"
+english = "To Tragoudi tis Viglas"
+
+[[book2]]
+ids = ["KNK II.40"]
+pages = [40]
+english = "Unidentified waltz"
+
+[[book2]]
+ids = ["KNK II.41.a"]
+pages = [41]
+title = "Στα παραπίγματα Violino I"
+english = "Sta Parapigmata, violin part"
+
+[[book2]]
+ids = ["KNK II.41.b"]
+pages = [41]
+title = "Η Ορφάνια"
+english = "I Orfania"
+
+[[book2]]
+ids = ["KNK II.42.a"]
+pages = [42]
+title = "Στα παραπίγματα Βαλς Violino I"
+english = "Sta parapigmata, Waltz, violin part"
+
+[[book2]]
+ids = ["KNK II.42.b"]
+pages = [42]
+title = "Στα παραπίγματα Στόμα με στόμα Vals Violino"
+english = "Sta parapigmata, Waltz Stoma me stoma, violin part"
+
+[[book2]]
+ids = ["KNK II.43.a"]
+pages = [43]
+title = "Οϊ Μεθυσμένη, Πισω το Πανόραμα το 1918"
+english = "Oi Methimeni, Piso to Panorama to 1918"
+
+[[book2]]
+ids = ["KNK II.43.b"]
+pages = [43]
+title = "Πάντα Πωνο"
+english = "Panta Pono"
+
+[[book2]]
+ids = ["KNK II.44"]
+pages = [44]
+title = "Η Κόρη τον Κυμάτων Violino I"
+english = "I Kori ton Kymaton, violin part"
+
+[[book2]]
+ids = ["KNK II.45"]
+pages = [45]
+title = "Στα ματακιά σου τί εχης"
+english = "Sta matakia sou ti echeis"
+
+[[book2]]
+ids = ["KNK II.46.a"]
+pages = [46]
+title = "Η Νέα Γυνέκα"
+english = "I Nea Ginaika"
+
+[[book2]]
+ids = ["KNK II.46.b"]
+pages = [46]
+title = "Καντάδα"
+english = "Kantada"
+
+[[book2]]
+ids = ["KNK II.46.c", "KNK II.47.c"]
+pages = [46, 47]
+title = "Τζών"
+english = "Tzon"
+
+[[book2]]
+ids = ["KNK II.47.a"]
+pages = [47]
+english = "Unidentified waltz"
+
+[[book2]]
+ids = ["KNK II.47.b"]
+pages = [47]
+title = "Έχει καϋμό η Θάλασσα"
+english = "Echei kaimo i Thalassa"
+
+[[book2]]
+ids = ["KNK II.48"]
+pages = [48]
+title = "Στή Ματιά Της treble, Κάντο, Basso"
+english = "Sti Matia Tis, treble, vocal, and bass horn parts"
+
+[[book2]]
+ids = ["KNK II.49.a"]
+pages = [49]
+title = "Το Παράπονο μου"
+english = "To Parapono mou"
+
+[[book2]]
+ids = ["KNK II.49.b"]
+pages = [49]
+title = "Πού είν' η πρότη μας τρελή αγάπη"
+english = "Pou ein' i proti mas treli agapi"
+
+[[book2]]
+ids = ["KNK II.50.a"]
+pages = [50]
+title = "Μου φαίνετε"
+english = "Mou fainete"
+
+[[book2]]
+ids = ["KNK II.50.b"]
+pages = [50]
+title = "Η φασουλιώτησα"
+english = "I fasouliotisa"
+
+[[book2]]
+ids = ["KNK II.51"]
+pages = [51]
+title = "Μη Σ' Εμάλοσ' η Μαμά σου"
+english = "Mi S' Emalos' i Mama sou"
+
+[[book2]]
+ids = ["KNK II.52"]
+pages = [52]
+title = "Μαρία – Μαρή"
+english = "Maria – Mari"
+
+[[book2]]
+ids = ["KNK II.53.a"]
+pages = [53]
+english = "Rhythm notation chart"
+
+[[book2]]
+ids = ["KNK II.53.b"]
+pages = [53]
+english = "Unidentified pieces in various time signatures"
+
+[[book2]]
+ids = ["KNK II.54.a"]
+pages = [54]
+title = "Σαρκή Ναβεντ"
+english = "Şarkı in makam nihavent"
+makam = "Nihavend"
+form = "Sarki"
+score = "scores/vocal/nihavend_sarki_haci-arif-bey_ben-buy-i-vefa.ly"
+
+[[book2]]
+ids = ["KNK II.54.b"]
+pages = [54]
+title = "Μαχμούρ πακισή"
+english = "Şarkı in makam kürdili hicazkâr"
+makam = "KurdiliHicazkar"
+form = "Sarki"
+score = "scores/vocal/kurdili-hicazkar_sarki_sekerci-cemil-bey_mahmur-bakisin.ly"
+
+[[book2]]
+ids = ["KNK II.55"]
+pages = [55]
+title = "Σαρκί Χιτζασκιάρ"
+english = "Şarkı in makam hicazkâr"
+makam = "Hicazkar"
+form = "Sarki"
+
+[[book2]]
+ids = ["KNK II.56.a"]
+pages = [56]
+title = "Χιτζάζ 6/4"
+english = "Piece in makam hicaz and 6/4 time"
+makam = "Hicaz"
+
+[[book2]]
+ids = ["KNK II.56.b"]
+pages = [56]
+title = "ράστ"
+english = "Piece in makam rast"
+makam = "Rast"
+
+[[book2]]
+ids = ["KNK II.56.c"]
+pages = [56]
+title = "κάρτζιάρ"
+english = "Piece in makam karcığar"
+makam = "Karcigar"
+
+[[book2]]
+ids = ["KNK II.57.a"]
+pages = [57]
+title = "ράστ"
+english = "Piece in makam rast"
+makam = "Rast"
+
+[[book2]]
+ids = ["KNK II.57.b"]
+pages = [57]
+title = "Σοζουνάκ"
+english = "Piece in makam sûzinâk"
+makam = "Suznak"
+
+[[book2]]
+ids = ["KNK II.58.a"]
+pages = [58]
+title = "Χιτζαζκιάρ"
+english = "Piece in makam hicazkâr"
+makam = "Hicazkar"
+notes = "The ID is printed as “KNKII.58.a”."
+
+[[book2]]
+ids = ["KNK II.58.b"]
+pages = [58]
+title = "Όπιρα"
+english = "Opera"
+notes = "The ID is printed as “KNKII.58.b”."
+
+[[book2]]
+ids = ["KNK II.59.a"]
+pages = [59]
+title = "ράστ"
+english = "Piece in makam rast"
+makam = "Rast"
+
+[[book2]]
+ids = ["KNK II.59.b"]
+pages = [59]
+title = "Σαρκί Χιτζασκάρ"
+english = "Şarkı in makam hicazkâr"
+makam = "Hicazkar"
+form = "Sarki"
+
+[[book2]]
+ids = ["KNK II.60.a"]
+pages = [60]
+english = "Unidentified piece in 7/4 time"
+
+[[book2]]
+ids = ["KNK II.60.b"]
+pages = [60]
+english = "Unidentified piece in 9/4 time"
+
+[[book2]]
+ids = ["KNK II.61"]
+pages = [61]
+title = "Σαρκί Σουζουνακ"
+english = "Şarkı in makam sûzinâk"
+makam = "Suznak"
+form = "Sarki"
+
+[[book2]]
+ids = ["KNK II.62.a"]
+pages = [62]
+title = "Σεμαϊ"
+english = "Semai"
+makam = "Huseyni"
+form = "SazSemaisi"
+score = "scores/instrumental/huseyni_saz-semai_kemani-tatyos-efendi.ly"
+
+[[book2]]
+ids = ["KNK II.62.b"]
+pages = [62]
+english = "Unidentified piece in common time"
+
+[[book2]]
+ids = ["KNK II.63.a"]
+pages = [63]
+english = "Unidentified piece in common time"
+
+[[book2]]
+ids = ["KNK II.63.b"]
+pages = [63]
+english = "Unidentified piece in common time"
+
+[[book2]]
+ids = ["KNK II.64"]
+pages = [64]
+english = "Unidentified piece in common time"
+
+[[book2]]
+ids = ["KNK II.65.a"]
+pages = [65]
+title = "Καιρτιλή"
+english = "Piece in makam kürdili hicazkâr"
+makam = "KurdiliHicazkar"
+
+[[book2]]
+ids = ["KNK II.65.b"]
+pages = [65]
+english = "Unidentified piece in common time"
+
+[[book2]]
+ids = ["KNK II.66.a"]
+pages = [66]
+title = "Σαρκί O Hogan"
+english = "Şarkı O Hogan"
+form = "Sarki"
+
+[[book2]]
+ids = ["KNK II.66.b"]
+pages = [66]
+title = "Σαρκή"
+english = "Şarkı"
+form = "Sarki"
+
+[[book2]]
+ids = ["KNK II.67"]
+pages = [67]
+title = "Τσουπάν Καντουσου"
+english = "Coban Kantosı"
+form = "Kanto"
+
+[[book2]]
+ids = ["KNK II.68.a"]
+pages = [68]
+title = "Καρτζιάρ τζουρτζήνα"
+english = "Curcuna in makam karcığar"
+makam = "Karcigar"
+
+[[book2]]
+ids = ["KNK II.68.b"]
+pages = [68]
+title = "Φαιρνάκ"
+english = "Piece in makam ferah-nâk"
+makam = "Ferahnak"
+form = "Sarki"
+score = "scores/vocal/ferahnak_sarki_nikogos-aga_hos-yaratmis.ly"
+notes = "The closing parenthesis is missing in League."
+
+[[book2]]
+ids = ["KNK II.69.a"]
+pages = [69]
+title = "Γεκιάχ"
+english = "Piece in makam yegâh"
+makam = "Yegah"
+
+[[book2]]
+ids = ["KNK II.69.b"]
+pages = [69]
+title = "Πεστενκιάρ είς τιτήμ"
+english = "Şarkı in makam bestenigâr"
+makam = "BesteNigar"
+form = "Sarki"
+score = "scores/vocal/bestenigar_sarki_sekerci-cemil-bey_istedin-de-gonlumu.ly"
+
+[[book2]]
+ids = ["KNK II.70"]
+pages = [70]
+title = "Αραβικό"
+english = "Arabic style dance"
+
+
+######## Loose sheets ########
+
+[[loose]]
+ids = ["KNK loose 1"]
+pages = [1]
+title = "Marche Souvenir de Smyrne"
+
+[[loose]]
+ids = ["KNK loose 2.a"]
+pages = [2]
+title = "Μαζούρκα"
+english = "Mazurka"
+
+[[loose]]
+ids = ["KNK loose 2.b"]
+pages = [2]
+title = "Μάρς"
+english = "March"
+
+[[loose]]
+ids = ["KNK loose 3.a"]
+pages = [3]
+title = "Πόλκα"
+english = "Polka"
+
+[[loose]]
+ids = ["KNK loose 3.b"]
+pages = [3]
+english = "Unidentified piece in 2/4 time"
+
+[[loose]]
+ids = ["KNK loose 4.a"]
+pages = [4]
+english = "Unidentified piece in 2/4 time"
+
+[[loose]]
+ids = ["KNK loose 4.b"]
+pages = [4]
+title = "Ύμνος Ελινικός Τρόμπα, Κλαρίνο και Βιολί"
+english = "Greek National Anthem, trumpet, clarinet, and violin parts"
+
+[[loose]]
+ids = ["KNK loose 5"]
+pages = [5]
+english = "Unidentified piece in 2/4 time"
+
+[[loose]]
+ids = ["KNK loose 6"]
+pages = [6]
+english = "Unidentified waltz"
+
+[[loose]]
+ids = ["KNK loose 7"]
+pages = [7]
+title = "Grave March"
+
+[[loose]]
+ids = ["KNK loose 8"]
+pages = [8]
+english = "Unidentified fragment"
+
+[[loose]]
+ids = ["KNK loose 9"]
+pages = [9]
+title = "Mazurka"
+
+[[loose]]
+ids = ["KNK loose 10"]
+pages = [10]
+title = "Mars"
+english = "March"
+
+[[loose]]
+ids = ["KNK loose 11"]
+pages = [11]
+english = "Unidentified waltz"
+
+[[loose]]
+ids = ["KNK loose 12"]
+pages = [12]
+title = "λανσιέδη"
+english = "Lansiedi"
+
+[[loose]]
+ids = ["KNK loose 13"]
+pages = [13]
+title = "Τα κουραλένια χείλη σου"
+english = "Ta kouralenia cheili sou"
+
+[[loose]]
+ids = ["KNK loose 14"]
+pages = [14]
+title = "Στα παραπίγματα"
+english = "Sta parapigmata"
+
+[[loose]]
+ids = ["KNK loose 15"]
+pages = [15]
+title = "Μπιχταπού Βιολή"
+english = "Bichtapou, violin part"
+
+[[loose]]
+ids = ["KNK loose 16.a"]
+pages = [16]
+title = "Tris Monter waltz"
+
+[[loose]]
+ids = ["KNK loose 16.b"]
+pages = [16]
+english = "Unidentified waltz"
+
+[[loose]]
+ids = ["KNK loose 17.a"]
+pages = [17]
+title = "...ρλιατσικανος"
+english = "...rliatsikanos"
+
+[[loose]]
+ids = ["KNK loose 17.b"]
+pages = [17]
+title = "Ξύπνα γλυκιά ξανθιά"
+english = "Ksypna glykia ksanthia"
+
+[[loose]]
+ids = ["KNK loose 18"]
+pages = [18]
+title = "Vals..."
+english = "Waltz..."
+
+[[loose]]
+ids = ["KNK loose 19"]
+pages = [19]
+english = "Unidentified piece in 2/4 time"
+
+[[loose]]
+ids = ["KNK loose 20"]
+pages = [20]
+english = "C major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 21"]
+pages = [21]
+english = "G, D, A, C major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 22"]
+pages = [22]
+english = "C major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 23.a"]
+pages = [23]
+english = "F major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 23.b"]
+pages = [23]
+title = "Χώρα"
+english = "Hora"
+
+[[loose]]
+ids = ["KNK loose 24"]
+pages = [24]
+title = "Vals Πειρετος trombone"
+english = "Waltz Piretos, trombone part"
+
+[[loose]]
+ids = ["KNK loose 25"]
+pages = [25]
+title = "Ο Μπεκρής trombone"
+english = "O Bekris, trombone part"
+
+[[loose]]
+ids = ["KNK loose 26"]
+pages = [26]
+english = "A major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 27"]
+pages = [27]
+english = "C# minor scale exercises"
+
+[[loose]]
+ids = ["KNK loose 28"]
+pages = [28]
+english = "C minor scale exercises"
+
+[[loose]]
+ids = ["KNK loose 29"]
+pages = [29]
+english = "F minor scale exercises"
+
+[[loose]]
+ids = ["KNK loose 30.a"]
+pages = [30]
+title = "Ύμνος Αυστρικός"
+english = "Austrian National Anthem"
+
+[[loose]]
+ids = ["KNK loose 30.b"]
+pages = [30]
+title = "Δηεζ"
+english = "diez"
+
+[[loose]]
+ids = ["KNK loose 31"]
+pages = [31]
+english = "Chromatic scale exercises"
+
+[[loose]]
+ids = ["KNK loose 32.a"]
+pages = [32]
+title = "Πάλος"
+english = "Ballos"
+
+[[loose]]
+ids = ["KNK loose 32.b"]
+pages = [32]
+english = "Unidentified piece in 2/4 time"
+
+[[loose]]
+ids = ["KNK loose 33.a", "KNK loose 33.b"]
+pages = [33]
+english = "2/4 scale exercises"
+
+[[loose]]
+ids = ["KNK loose 34"]
+pages = [34]
+english = "3/4 scale exercises"
+
+[[loose]]
+ids = ["KNK loose 35.a"]
+pages = [35]
+english = "Bb major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 35.b"]
+pages = [35]
+english = "F major scale exercises"
+
+[[loose]]
+ids = ["KNK loose 36"]
+pages = [36]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 37"]
+pages = [37]
+title = "ζογπέκικο μή σολ ματζόρε"
+english = "zeibekiko E/G major"
+
+[[loose]]
+ids = ["KNK loose 38"]
+pages = [38]
+title = "ζογπέκικο δο ματζόρε"
+english = "zeibekiko C major"
+
+[[loose]]
+ids = ["KNK loose 39"]
+pages = [39]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 40"]
+pages = [40]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 41"]
+pages = [41]
+english = "Bass clef scalar exercises"
+
+[[loose]]
+ids = ["KNK loose 42"]
+pages = [42]
+title = "Χρόνος Μαζούρκα και Βαλς"
+english = "Chronos Mazurka and Waltz"
+
+[[loose]]
+ids = ["KNK loose 43"]
+pages = [43]
+title = "Μαρς. Μαρς σολ ματζόρε"
+english = "March in G major"
+
+[[loose]]
+ids = ["KNK loose 44"]
+pages = [44]
+title = "Μαρς ντο ματζόρε"
+english = "March in C major"
+
+[[loose]]
+ids = ["KNK loose 45"]
+pages = [45]
+title = "Μαρς δο ματζόρε"
+english = "March in C major"
+
+[[loose]]
+ids = ["KNK loose 46.a"]
+pages = [46]
+english = "Unidentified continuation"
+
+[[loose]]
+ids = ["KNK loose 46.b"]
+pages = [46]
+title = "Σότης φα ματζόρε"
+english = "Schottische in F major"
+
+[[loose]]
+ids = ["KNK loose 47"]
+pages = [47]
+title = "Μαρ Χαμιδιέ φα ματζόρε"
+english = "Ottoman Imperial March in F major"
+
+[[loose]]
+ids = ["KNK loose 48"]
+pages = [48]
+title = "Μαυρομάτα"
+english = "Mavromata"
+
+[[loose]]
+ids = ["KNK loose 49.a"]
+pages = [49]
+title = "δο ματζόρε"
+english = "C major scale"
+
+[[loose]]
+ids = ["KNK loose 49.b"]
+pages = [49]
+title = "σολ ματζόρε"
+english = "G major scale"
+
+[[loose]]
+ids = ["KNK loose 50.a"]
+pages = [50]
+title = "ρε ματζόρε"
+english = "D major scale"
+
+[[loose]]
+ids = ["KNK loose 50.b"]
+pages = [50]
+title = "λά"
+english = "A major scale"
+
+[[loose]]
+ids = ["KNK loose 51.a"]
+pages = [51]
+title = "δο ματζόρε"
+english = "C major scale"
+
+[[loose]]
+ids = ["KNK loose 51.b"]
+pages = [51]
+title = "φά. μα."
+english = "F major scale"
+
+[[loose]]
+ids = ["KNK loose 52.a"]
+pages = [52]
+title = "σι b Μα."
+english = "Bb major scale"
+
+[[loose]]
+ids = ["KNK loose 52.b"]
+pages = [52]
+title = "Μι. b. Μα"
+english = "Eb major scale"
+
+[[loose]]
+ids = ["KNK loose 52.c"]
+pages = [52]
+title = "λα. b. Μα"
+english = "Ab major scale"
+
+[[loose]]
+ids = ["KNK loose 53"]
+pages = [53]
+title = "Τσοπανόπουλο"
+english = "Tsopanopoulo"
+
+[[loose]]
+ids = ["KNK loose 54"]
+pages = [54]
+english = "Scalar exercises"
+
+[[loose]]
+ids = ["KNK loose 55"]
+pages = [55]
+english = "Scalar exercises"
+
+[[loose]]
+ids = ["KNK loose 56"]
+pages = [56]
+english = "Scalar exercises"
+
+[[loose]]
+ids = ["KNK loose 57"]
+pages = [57]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 58.a"]
+pages = [58]
+title = "σολ ματζόρε"
+english = "G major scale"
+
+[[loose]]
+ids = ["KNK loose 58.b"]
+pages = [58]
+title = "φα ματζόρε"
+english = "F major scale"
+
+[[loose]]
+ids = ["KNK loose 58.c"]
+pages = [58]
+title = "ρε ματζόρε"
+english = "D major scale"
+
+[[loose]]
+ids = ["KNK loose 59"]
+pages = [59]
+title = "σολ ματζόρε"
+english = "Unidentified piece in G major"
+
+[[loose]]
+ids = ["KNK loose 60.a"]
+pages = [60]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 60.b"]
+pages = [60]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 61.a"]
+pages = [61]
+title = "Αγγλικός ύμνος"
+english = "British national anthem"
+
+[[loose]]
+ids = ["KNK loose 61.b"]
+pages = [61]
+english = "Unidentified piece in common time"
+
+[[loose]]
+ids = ["KNK loose 62.a"]
+pages = [62]
+english = "Unidentified continuation"
+
+[[loose]]
+ids = ["KNK loose 62.b"]
+pages = [62]
+english = "Scalar exercise in ¾ time"
+
+
+######## Wall pieces ########
+
+[[wall]]
+ids = ["KNK wall 1"]
+pages = [1]
+title = "Αράπης"
+english = "Arapis"
+
+[[wall]]
+ids = ["KNK wall 2"]
+pages = [2]
+title = "Ατσιγγάνα"
+english = "Atsiggana"
+notes = "The closing parenthesis is missing in League."
+
+[[wall]]
+ids = ["KNK wall 3"]
+pages = [3]
+title = "Πόλκα"
+english = "Polka"
