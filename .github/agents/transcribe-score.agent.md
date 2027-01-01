@@ -200,7 +200,8 @@ needs it, for example to fit a page.
 - Write a taksim or other free passage without a time signature or bar checks, with the
   note values as they stand.
 - Use LilyPond's own signs for ornaments, such as `\trill`, not text.
-- Use the library's usul commands (`\Aksak`, `\Sofyan`, ...), not a bare `\time`.
+- Set the usul with `\usul`, such as `\usul \Aksak 9/8` or `\usul \Sofyan 4/4`, not a bare
+  `\time`.
 - Use `\repeat volta` where repeats open and close properly. Where the source's
   signs don't pair up, use `\bar` with the sign as written, such as `".|:-|"`, and list
   the place.
@@ -260,20 +261,19 @@ is the model. The commands set the font, its size and the spacing, so don't set 
   the music allows it, and use more lines for a bar with many short notes.
 - **Dotted barlines follow the usul, even where the source doesn't.** Many sources divide
   a long usul into equal bars of 4/4 or 2/2 for convenience. Don't copy that. Take the
-  division from the usul's `...Bars` helper in `lib/usul-notation.ily`: Devr-i Kebîr is
-  6+4+4+6+4+4 quarters, or 3+2+2+3+2+2 half notes in 14/2. If the usul has several
-  divisions there, or none, choose the likeliest and ask about it under "To check".
+  division from the usul in `lib/usul-notation.ily`, where inner parentheses are the
+  sections: Devr-i Kebîr is 6+4+4+6+4+4 quarters in 28/4, or 3+2+2+3+2+2 half notes in
+  14/2. If a long usul has no sections there, choose the likeliest and ask about it under
+  "To check".
   Notes, rhythms and the time signature stay as written; notes held across the source's
   extra barlines stay tied. Work out how long each accidental lasts from the **source's**
   barlines, before you move them. Say in the pull request how the source was divided.
-- **No dotted barlines in Aksak (9/8).** The bar is short enough to read without them, so
-  leave out `\AksakBars`, even though older scores here have it. The exception is a
-  köçekçe suite (köçek takımı), which is complex enough for them to help.
-- For the barlines, use the usul's helper in `barlinesForm`. `\AksakBars` and
-  `\DevriHindiBars` prevent a break at the dotted barline.
-- If the usul has no helper, or the piece divides it differently, use `\dottedBars` with the
-  groups, such as `\dottedBars 4 4,6,4,6,6,6,4,4,4,4` for Sakîl. See
+- `\usul` draws the dotted barlines itself, so don't add any in `barlinesForm`. See
   `scores/instrumental/sevk-efza_pesrev_tanburi-numan-aga.ly`.
+- **No dotted barlines in Aksak (9/8),** also in a köçekçe suite (köçek takımı). The bar is
+  short enough to read without them, and `\usul \Aksak 9/8` has none.
+- If the piece divides its usul differently, write the groups in place of the name, with inner
+  parentheses for the sections: `\usul #'((1 1 1) (1 1)) 5/4`.
 - When a second ending replaces only the end of a cycle, put `\partial` before it, with its
   length, such as `\partial 1` for 4/4. Otherwise it's taken for the start of a new cycle.
 - The library prints a bar number at the start of each line. Leave them on, and check that
