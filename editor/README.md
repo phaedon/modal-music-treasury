@@ -17,6 +17,24 @@ function does that: see [`worker/`](worker/README.md). Each score on the website
 Under "Version" are also the open pull requests that have scores. The people in
 [`.github/score-editors.txt`](../.github/score-editors.txt) can add corrections to those.
 
+## The source beside the score
+
+For a score with `\sourceStaff` marks, a strip under the page shows the staff of the source that the
+note under the mouse, or the selected one, comes from. Where the staves are is in
+`NAME.staves.json`, next to the score, with a link to the source. The images of the source aren't in
+this repository, so make them on your computer. For this you need
+[uv](https://docs.astral.sh/uv/getting-started/installation/):
+
+1. Download the PDF that `NAME.staves.json` names, from the link there.
+2. `tools/read_source.py SOURCE.pdf scores/FOLDER/NAME.ly`
+3. `python3 editor/serve.py --here`, and choose the score.
+
+With `--here` the editor shows the last commit on your computer, and sends nothing to GitHub.
+
+To add the marks to another score, run step 2 first. It finds the staves and writes
+`NAME.staves.json`. Look at the numbered images it makes, and use those numbers in the marks, as
+described in `lib/source-staves.ily`. The strip reads the last commit, so commit both files.
+
 ## On your own computer
 
 Here the button "Create pull request" pushes the correction to a new branch and opens a pull

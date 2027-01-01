@@ -53,7 +53,8 @@ const get = async (path, cache = 'no-cache') => {
 }
 
 /** A file from the commit of a version. It never changes, so the browser may keep it. */
-const getAt = ({ files, commit }, path) => get(files ? files + path : `at/${commit}/${path}`, 'default')
+const addressAt = ({ files, commit }, path) => (files ? files + path : `at/${commit}/${path}`)
+const getAt = (version, path) => get(addressAt(version, path), 'default')
 
 /** The library files that scores include, from the same commit as the scores. */
 async function loadLibrary(from) {
@@ -206,7 +207,7 @@ function showSelection() {
 function showSource() {
   const [first, last] = pointed === undefined ? range() : [pointed, pointed]
   $('source').hidden = !scan
-  if (!scan) return
+  if (!scan?.folder) return // or we know the source, but don't have its images: see showWhereSourceIs
   for (const head of heads)
     for (const element of head.elements) element.classList.toggle('pointed', head.place === pointed)
   const found = new Map() // by staff: how far along it the first and last notes are
@@ -266,11 +267,26 @@ function sourceStaff(staff, [from, to]) {
   return [label, strip]
 }
 
-/** The source of a score, if this server has it. See tools/read_source.py. */
-async function loadSource(path) {
+/** Where the staves are in the source of a score, if we know, and its images, if this server has them. */
+async function loadSource(path, version) {
+  const places = await fetch(addressAt(version, `scores/${path.replace(/\.ly$/, '.staves.json')}`))
+  if (!places.ok) return
+  const source = await places.json()
   const folder = `sources/${path.split('/')[1].replace(/\.ly$/, '')}`
-  const response = await fetch(`${folder}/staves.json`, { cache: 'no-cache' })
-  return response.ok ? { folder, ...(await response.json()) } : undefined
+  const page = await fetch(`${folder}/1.webp`, { method: 'HEAD', cache: 'no-cache' })
+  return page.ok ? { folder, ...source } : source
+}
+
+/** The images of a source aren't in the repository, so say how to get them. */
+function showWhereSourceIs() {
+  const text = document.createElement('p')
+  text.className = 'missing'
+  const link = document.createElement('a')
+  link.textContent = scan.source
+  // Anyone can propose a link in a pull request, so don't let it run code.
+  if (/^https?:\/\//.test(scan.link)) Object.assign(link, { href: scan.link, target: '_blank', rel: 'noopener' })
+  text.append('To see the source here, download “', scan.file, '” from ', link, ' and run tools/read_source.py.')
+  $('source').replaceChildren(text)
 }
 
 /** The buttons show the selected note's accidental. The highest is at the top, as on a staff. */
@@ -782,9 +798,10 @@ async function openScore(path) {
   scan = undefined
   pointed = undefined
   delete $('source').dataset.shown
-  loadSource(path).then((found) => {
+  loadSource(path, version).then((found) => {
     if (opening !== openings) return
     scan = found
+    if (scan && !scan.folder) showWhereSourceIs()
     showSource()
   })
   engraved = undefined

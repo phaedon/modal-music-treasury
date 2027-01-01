@@ -1,5 +1,6 @@
 // node --test editor/
 import assert from 'node:assert/strict'
+import { globSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
   ACCIDENTALS,
@@ -279,4 +280,16 @@ test('knows whether there are lyrics', () => {
 test('leaves chords alone', () => {
   const text = "\\relative c' { <c e>4 d }"
   assert.equal(moveNote(text, [text.indexOf('d }')], text.indexOf('d }'), 1), undefined)
+})
+
+test('every score agrees with the file that says where its staves are', () => {
+  const root = new URL('../', import.meta.url)
+  for (const name of globSync('scores/*/*.staves.json', { cwd: root })) {
+    const { source, link, file, sha256, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
+    const score = readFileSync(new URL(name.replace('.staves.json', '.ly'), root), 'utf8')
+    for (const text of [source, link, file]) assert.ok(text && score.includes(`"${text}"`), `${name}: ${text}`)
+    assert.match(sha256, /^[0-9a-f]{64}$/)
+    for (const [, staff] of score.matchAll(/^[^%\n]*?\\sourceStaff "(.*?)"/gm))
+      assert.ok(staff === 'none' || staves[staff], `${name} has no staff ${staff}`)
+  }
 })

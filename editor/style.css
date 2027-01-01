@@ -21,6 +21,7 @@ kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #
 #source { flex: none; max-height: 45%; overflow: auto; padding: .5rem 1rem; background: #fff; border-top: 1px solid #ccc; }
 @media (min-width: 801px) { #source { min-height: 11rem; } }
 #source p { display: flex; justify-content: space-between; max-width: 1000px; margin: 0 auto .25rem; color: #666; font-size: 13px; }
+#source p.missing { display: block; }
 #source .staff { position: relative; max-width: 1000px; margin: 0 auto .5rem; overflow: hidden; }
 #source img { position: absolute; }
 #source .here { position: absolute; top: 0; bottom: 0; background: #0a66d824; border-radius: 4px; }
