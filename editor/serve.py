@@ -189,7 +189,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 branch = urllib.parse.parse_qs(address.query).get("branch", [BRANCH])[0]
                 commit = latest(branch)
                 self.send_json(200, {"commit": commit, "scores": scores(files_at(commit))})
-            elif file and re.fullmatch(r"manuscripts/[\w/-]+\.jpg", file[2], re.ASCII):
+            elif file and file[2].startswith("manuscripts/") and file[2].endswith(".jpg"):
                 self.send_body(200, "image/jpeg", photo_at(file[1], file[2]))
             elif file:
                 content = files_at(file[1]).get(urllib.parse.unquote(file[2]))
