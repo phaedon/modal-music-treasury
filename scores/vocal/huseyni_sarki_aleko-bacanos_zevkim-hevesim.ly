@@ -31,6 +31,7 @@ acSineni = \relative c''' {
     \sourceStaff "1.3" \son a4 g32 \mel fb e16 d8 \son e32 \mel fb g16 a8 \son c32 \mel bfc a16~ a16. g32 \son
     g32 \mel fb g16 e4 d16 c \son |
     f4. \mel e8 \son e16 \mel d8 e16 \son d \mel c32 bfc a16 bfc \son \sourceStaff "1.4" c8 \mel d4. \son |
+    \question "Source 1.4: the syllables of gönlüm look like گوى and نوم here. The poem on page 2 has گوڭلم instead, and that is used"
     d4 \mel g32 fb e16 fb8 g16 fb g8 \son a4 \mel c16 bfc a g f e d8 \son |
     % The last note is a quarter in the source, which leaves the bar one quarter short.
     g32 \mel fb g16 a8 d,32 c d16 e8 c32 bfc c16 d16. c32 \son d \mel c bfc16 bfc16. a32 \son a2 |
@@ -105,15 +106,27 @@ verseOne = {
   }
 }
 
+% The syllables above the notes in the source, here from left to right with the notes. The source mostly
+% writes گ and ڭ as a plain ك, and leaves out the dot of خ in "harâb".
+verseOneOttoman = {
+  \new Lyrics \with \OttomanLyrics \lyricsto "melodyForm" {
+    % zevkimHevesim
+    ذو قم ه وه سم هپ سن اى له پر ا لم اول سون
+    % acSineni
+    آچ سى نه ڭى بر كر ره د ها گوڭ لم خوش اول سون
+    % sevmezseSeni
+    سو مز سه سه نى قل بى خ راب خون اى له دول سون
+  }
+}
+
+% The source has the whole poem on page 2.
 poem = \markuplist {
   \vspace #1
-  \line {
-    \column {
-      "Zevkim hevesim hep sen ile pür-elem olsun"
-      "Aç sîneni bir kerre daha gönlüm hoş olsun"
-      "Sevmezse seni kalb-i harâb hûn ile dolsun"
-      "Billâhi senin uğruna bu can heder olsun"
-    }
+  \OttomanVerses {
+    \OttomanVerse "Zevkim hevesim hep sen ile pür-elem olsun" "ذوقم هوسم هپ سن ايله پر الم اولسون"
+    \OttomanVerse "Aç sîneni bir kerre daha gönlüm hoş olsun" "آچ سينه ڭى بر كره دها گوڭلم خوش اولسون"
+    \OttomanVerse "Sevmezse seni kalb-i harâb hûn ile dolsun" "سومزسه سنى قلب خراب خون ايله دولسون"
+    \OttomanVerse "Billâhi senin uğruna bu can heder olsun" "بالله سنڭ اوغرنه بو جان هدر اولسون"
   }
 }
 
@@ -125,6 +138,7 @@ poem = \markuplist {
   formUC = \SarkiText
   formLC = \SarkiTextLC
   subtitleText = \markup {"(Zevkim hevesim hep sen ile)"}
+  subtitleOttoman = "ذوقم هوسم هپ سن ايله"
   composername = \AlekoBacanos
   composerdate = \AlekoBacanosDATE
   composerfield = \markup {\MuzikText \composername \composerdate}
@@ -163,7 +177,7 @@ poem = \markuplist {
         \new Voice = "melodyForm" \transpose d d <<
           \StaffOverrides \melodyForm
         >>
-        \verseOne
+        \verseOne \verseOneOttoman
       >>
       %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
