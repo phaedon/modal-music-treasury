@@ -81,6 +81,13 @@ Start from `scores/vocal/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly
   it makes, and correct the `.staves.json` as the tool says. Each page must have as many lines as in
   the `.txt`. Put its `source`, `link` and `file` in the header too, as `musicsource`, `sourcelink`
   and `sourcefile`.
+- Run the same command again, so that the editor can show the sign of each note. It prints the signs
+  with Neanes, finds each one on the scan, and adds `signs` to the `.staves.json`. Look at every
+  line of every `signs-*.webp`, above all at the signs that it names. If one is under the
+  wrong sign, correct its left and right by hand: they are parts of the width of the page.
+- If `node --test editor/source.test.mjs` says that a line has another number of notes than its signs,
+  find out why. If you changed the notes on purpose, put a second mark after them that names the next
+  sign, such as `\sourceStaff "2.3:7"`.
 - **Greek letters under the notes,** as in the source, with its dots and arcs (`·που`, `κι̮α`). The
   library sets the fonts: don't set any in the score. Put ` -- ` within words. The poem's metre
   helps to find where they end. Don't correct the spelling. Greek puts a π or β between μ and ρ, so

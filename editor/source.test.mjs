@@ -280,6 +280,21 @@ test('finds notes on a staff that is read from either side', () => {
   assert.deepEqual(placeOnStaff(box, [1, 1], 'rtl'), [0.25, 0.25])
 })
 
+test('finds the sign of the source that a note is on', () => {
+  const signs = { 1.1: [[0.1, 0.2, 1], [0.2, 0.3, 2], [0.4, 0.5, 0], [0.5, 0.6, 1], [0.7, 0.8, 1]] }
+  const read = (text, signs) => {
+    const offsets = [...text.matchAll(/[a-gr]\d/g)].map(({ index }) => index)
+    const places = readSourceStaves(text, offsets, signs)
+    return offsets.map((offset) => places.get(offset).span?.[0])
+  }
+  // A tied note is still the same one, and rests in a row are one.
+  assert.deepEqual(read('\\sourceStaff "1.1" c4( d8 e8~ | e4) r4 | r2 f4', signs), [0.1, 0.2, 0.2, 0.2, 0.5, 0.5, 0.7])
+  // With a note too many, they are spread over the signs, but a mark can say where to go on.
+  assert.deepEqual(read('\\sourceStaff "1.1" c4 g4 d8 e8 r4 f4', signs), [0.1, 0.2, 0.2, 0.2, 0.5, 0.7])
+  assert.deepEqual(read('\\sourceStaff "1.1" c4 g4 \\sourceStaff "1.1:2" d8 e8 r4 f4', signs), [0.1, 0.1, 0.2, 0.2, 0.5, 0.7])
+  assert.deepEqual(read('\\sourceStaff "1.1" c4 d8', {}), [undefined, undefined])
+})
+
 test('knows whether there are lyrics', () => {
   assert.equal(hasLyrics('\\new Lyrics \\lyricsto "Melody" { _ }'), false)
   assert.equal(hasLyrics('\\new Lyrics \\lyricsto "Melody" { Bin ce -- fâ }'), true)
@@ -293,7 +308,7 @@ test('leaves chords alone', () => {
 test('every score agrees with the file that says where its staves are', () => {
   const root = new URL('../', import.meta.url)
   for (const name of globSync('scores/*/*.staves.json', { cwd: root })) {
-    const { source, photos, pages, link, file, sha256, direction, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
+    const { source, photos, pages, link, file, sha256, direction, staves, signs = {} } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
     const score = readFileSync(new URL(name.replace('.staves.json', '.ly'), root), 'utf8')
     for (const text of photos ? [source] : [source, link, file])
       assert.ok(text && score.includes(`"${text}"`), `${name}: ${text}`)
@@ -305,7 +320,17 @@ test('every score agrees with the file that says where its staves are', () => {
       }
     } else assert.match(sha256, /^[0-9a-f]{64}$/)
     assert.ok(direction === undefined || direction === 'rtl', `${name}: ${direction}`)
-    for (const [, staff] of score.matchAll(/^[^%\n]*?\\sourceStaff "(.*?)"/gm))
+    for (const [, staff] of score.matchAll(/^[^%\n]*?\\sourceStaff "(.*?)(?::\d+)?"/gm))
       assert.ok(staff === 'none' || staves[staff], `${name} has no staff ${staff}`)
+    assert.deepEqual(Object.keys(signs).filter((staff) => !staves[staff]), [])
+    // Notes as LilyPond would report them: not those in words, comments, commands or other variables.
+    const plain = score.replace(/%[^\n]*|"(?:\\.|[^"\\])*"|\\[a-zA-Z]+/g, (found) => ' '.repeat(found.length))
+    const offsets = [...score.matchAll(/\\relative[^{]*\{[^]*?^\}/gm)].flatMap(({ index, 0: block }) => {
+      const start = index + block.indexOf('{')
+      return [...plain.slice(start, index + block.length).matchAll(/(?<![a-zA-Z])(?:[a-g][a-z]*|[rR])(?![a-zA-Z])/g)]
+        .map((note) => start + note.index)
+    })
+    for (const [offset, { staff, expected, counted }] of readSourceStaves(score, offsets, signs))
+      assert.equal(counted, expected, `${name}, line ${score.slice(0, offset).split('\n').length}: the signs of ${staff} have ${expected} notes, and the score has ${counted}. Name a sign in the mark, such as "${staff}:7", or correct the .staves.json`)
   }
 })

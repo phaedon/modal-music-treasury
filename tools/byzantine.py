@@ -334,8 +334,23 @@ def fonts(folder):
             text.CTFontManagerUnregisterFontsForURL(url, session, None)
 
 
+def downloaded_neanes():
+    """The Neanes that Bazel downloads to print the scores for the website."""
+    def bazel(*args):
+        made = subprocess.run(["bazel", *args], cwd=FONTS.parent, capture_output=True, text=True)
+        if made.returncode:
+            raise Problem("There is no Neanes: install it, or set $NEANES. Bazel says:\n" + made.stderr)
+        return made.stdout.strip()
+
+    bazel("build", "//neumes")
+    listed = next(Path(bazel("info", "output_base"), "external").glob("*neanes+neanes/neanes.txt"))
+    return str(listed.parent / listed.read_text(encoding="utf-8").splitlines()[0])
+
+
 def pdf(source, target):
     neanes = os.environ.get("NEANES") or "/Applications/Neanes.app/Contents/MacOS/Neanes"
+    if not Path(neanes).exists():
+        neanes = downloaded_neanes()
     # Neanes writes the PDF next to the score, may keep running, and hides failures.
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder).resolve() / "score.byzx"

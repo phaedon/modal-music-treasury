@@ -30,6 +30,10 @@ numbers of the book, and only the images with the staves, such as check-23.webp,
 
 With --neumes, for Byzantine notation, a staff is a line of neumes with its words. Ornaments and big
 letters can look like one: delete those, and other pieces on the page, and number the rest again.
+Then run it once more. With the reading in neumes/SCORE.txt and Neanes, it finds each sign and adds
+"signs": for each line, the left and right of its signs, and how many notes each has in the score.
+Look at signs-1.webp and so on, which draw a line under each sign, and correct "signs" by hand where
+it is wrong. What is there stays. To find the signs of a line again, delete that line from "signs".
 """
 import hashlib
 import json
@@ -41,6 +45,9 @@ from pathlib import Path
 import numpy as np
 import pymupdf
 from PIL import Image, ImageDraw
+
+sys.dont_write_bytecode = True
+import place_neumes  # noqa: E402
 
 WIDTH = 1600
 ROOT = Path(__file__).resolve().parent.parent
@@ -148,7 +155,7 @@ def notes_of_staves(text):
     for found in re.finditer(rf"^\w+\s*=|\\sourceStaff(?![a-zA-Z])|{NOTE.pattern}", code, re.M):
         if found[0].startswith("\\"):
             name = re.match(r'\s*"([^"]*)"', text[found.end() :])
-            staff = name and name[1]
+            staff = name and name[1].split(":")[0]  # 2.3:7 goes on with sign 7 of 2.3
         elif found[0].endswith("="):
             staff = None  # a new variable has no staff until its first mark
         elif staff:
@@ -236,7 +243,7 @@ else:
         sys.exit(f"These aren't the photos that {places.name} is about.")
 folder = ROOT / "editor" / "sources" / score.stem
 folder.mkdir(parents=True, exist_ok=True)
-staves, checks = {}, {}
+staves, checks, plain, inks = {}, {}, {}, {}
 notes = notes_of_staves(score.read_text(encoding="utf-8"))
 for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
     if not photos:
@@ -247,6 +254,8 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
     paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
     draw = ImageDraw.Draw(image)
     dark = gray < paper * 0.68
+    inks[str(number)] = dark
+    plain[number] = image.copy()
     if known:
         found, spans = [], []
     elif neumes:
@@ -268,8 +277,8 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
             top, bottom = top * image.height, bottom * image.height
             draw.rectangle((left, top, right, bottom), outline="red", width=3)
             draw.text((4, top), name, fill="red", font_size=20)
-            # The editor takes the notes of a staff to be equally far apart.
-            names = notes.get(name, [])
+            # The editor takes the notes of a staff to be equally far apart, unless it has their signs.
+            names = [] if known and name in known.get("signs", {}) else notes.get(name, [])
             if known and known.get("direction") == "rtl":
                 names = names[::-1]
             for i, note in enumerate(names):
@@ -279,6 +288,30 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
     checks[number] = image
 for number, image in checks.items():
     image.save(folder / f"check-{number}.webp", quality=60)
+reading = ROOT / "neumes" / f"{score.stem}.txt"
+if known and neumes and reading.exists():
+    try:
+        places_of_signs, doubts = place_neumes.place(reading, known["staves"], inks)
+    except (place_neumes.byz.Problem, place_neumes.neumes_to_lilypond.Problem) as problem:
+        sys.exit(str(problem))
+    # What someone corrected by hand stays.
+    known["signs"] = {line: known.get("signs", {}).get(line, found) for line, found in places_of_signs.items()}
+    places.write_text(write(known), encoding="utf-8")
+    for number, image in plain.items():
+        draw = ImageDraw.Draw(image)
+        for line, signs in known["signs"].items():
+            if not line.startswith(f"{number}."):
+                continue
+            low = known["staves"][line][3] * image.height
+            for n, (left, right, count) in enumerate(signs, 1):
+                if left is not None:
+                    color = ("gray" if not count else "red" if n % 2 else "blue")
+                    draw.rectangle((left * image.width, low, right * image.width, low + 5), fill=color)
+                    draw.text((left * image.width, low + 5), str(n), fill=color, font_size=16)
+        image.save(folder / f"signs-{number}.webp", quality=60)
+    print(f"{sum(map(len, known['signs'].values()))} signs: see {folder.relative_to(ROOT)}/signs-*.webp")
+    if doubts:
+        print("Look at these first, which look least like the print: " + "; ".join(doubts))
 if not known:
     pages = {str(n): [i.width, i.height] for n, i in checks.items()}
     if photos:

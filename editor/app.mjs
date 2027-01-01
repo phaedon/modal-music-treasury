@@ -222,7 +222,7 @@ function showSelection() {
 
 /**
  * Show the staves of the source that the selected notes, or the one under the mouse, come from. Where
- * on a staff they are is only an estimate.
+ * on a staff they are is only an estimate, unless the places of its signs are known.
  */
 function showSource() {
   const [first, last] = pointed === undefined ? range() : [pointed, pointed]
@@ -230,11 +230,13 @@ function showSource() {
   if (!scan?.image) return // see askForSource
   for (const head of heads)
     for (const element of head.elements) element.classList.toggle('pointed', head.place === pointed)
-  const found = new Map() // by staff: how far along it the first and last notes are
-  for (const [place, { staff, along }] of readSourceStaves(state.text, state.places)) {
+  const found = new Map() // by staff: from where to where on the page the notes are
+  for (const [place, { staff, along, span }] of readSourceStaves(state.text, state.places, scan.signs)) {
     if (!(place >= first && place <= last)) continue // also if nothing is selected
-    const [from, to] = found.get(staff) ?? [along, along]
-    found.set(staff, [Math.min(from, along), Math.max(to, along)])
+    const [x] = placeOnStaff(scan.staves[staff] ?? [0, 0, 1], [along, along], scan.direction)
+    const [west, east] = span ? [span[0] - 0.004, span[1] + 0.004] : [x - 0.03, x + 0.03]
+    const [from, to] = found.get(staff) ?? [west, east]
+    found.set(staff, [Math.min(from, west), Math.max(to, east)])
   }
   const key = JSON.stringify([...found])
   if ($('source').dataset.shown === key) return
@@ -248,7 +250,7 @@ function showSource() {
   }
 }
 
-function sourceStaff(staff, span) {
+function sourceStaff(staff, [from, to]) {
   const label = document.createElement('p')
   const box = scan.staves[staff]
   if (!box) {
@@ -289,10 +291,8 @@ function sourceStaff(staff, span) {
   image.style.top = `${(-100 * above) / (below - above)}%`
   const here = document.createElement('div')
   here.className = 'here'
-  const margin = 0.03
-  const [start, end] = placeOnStaff(box, span, scan.direction).map((x) => (x - west) / wide)
-  here.style.left = `${100 * Math.max(0, start - margin)}%`
-  here.style.right = `${100 * Math.max(0, 1 - end - margin)}%`
+  here.style.left = `${(100 * Math.max(0, from - west)) / wide}%`
+  here.style.right = `${(100 * Math.max(0, east - to)) / wide}%`
   strip.append(image, here)
   return [label, strip]
 }
