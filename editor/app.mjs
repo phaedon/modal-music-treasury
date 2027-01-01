@@ -207,9 +207,11 @@ function showSource() {
   const [first, last] = pointed === undefined ? range() : [pointed, pointed]
   $('source').hidden = !scan
   if (!scan) return
+  for (const head of heads)
+    for (const element of head.elements) element.classList.toggle('pointed', head.place === pointed)
   const found = new Map() // by staff: how far along it the first and last notes are
   for (const [place, { staff, along }] of readSourceStaves(state.text, state.places)) {
-    if (place < first || place > last) continue
+    if (!(place >= first && place <= last)) continue // also if nothing is selected
     const [from, to] = found.get(staff) ?? [along, along]
     found.set(staff, [Math.min(from, along), Math.max(to, along)])
   }
@@ -220,7 +222,7 @@ function showSource() {
   if (!found.size) {
     const hint = document.createElement('p')
     hint.textContent =
-      first >= 0 ? 'No place in the source is marked for this note.' : 'Point at a note to see it in the source.'
+      first >= 0 ? 'No place in the source is marked for this note.' : 'Choose a note to see it in the source.'
     $('source').append(hint)
   }
 }
@@ -249,16 +251,18 @@ function sourceStaff(staff, [from, to]) {
   const strip = document.createElement('div')
   strip.className = 'staff'
   strip.style.aspectRatio = `${(east - west) * width} / ${(below - above) * height}`
-  strip.style.backgroundImage = `url("${url}")`
-  strip.style.backgroundSize = `${100 / (east - west)}% auto`
-  strip.style.backgroundPosition = `${(100 * west) / (1 - (east - west))}% ${(100 * above) / (1 - (below - above))}%`
+  const image = document.createElement('img')
+  Object.assign(image, { src: url, alt: '' })
+  image.style.width = `${100 / (east - west)}%`
+  image.style.left = `${(-100 * west) / (east - west)}%`
+  image.style.top = `${(-100 * above) / (below - above)}%`
   const here = document.createElement('div')
   here.className = 'here'
   const margin = 0.03
   const x = (along) => (left + along * (right - left) - west) / (east - west)
   here.style.left = `${100 * Math.max(0, x(from) - margin)}%`
   here.style.right = `${100 * Math.max(0, 1 - x(to) - margin)}%`
-  strip.append(here)
+  strip.append(image, here)
   return [label, strip]
 }
 
