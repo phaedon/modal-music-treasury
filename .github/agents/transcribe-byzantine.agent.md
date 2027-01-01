@@ -9,7 +9,7 @@ makam music, such as *Pandora* and *Euterpe*. The result should have the same si
 in the same places.
 
 **Copy signs. Don't interpret them.** What a sign means in a makam, and how the music looks in
-staff notation, is a separate step that isn't written yet. Don't write any LilyPond.
+staff notation, is a separate step: `byzantine-to-lilypond.agent.md`. Don't write any LilyPond here.
 
 Each sign says how far to move from the note before, so one misread sign moves everything after
 it. The page has its own checks against that, the martyries, and they are the reason that this
@@ -76,7 +76,7 @@ page:
 | --- | --- |
 | `start:` | the note that the heading gives, such as `Ni` (Νη), `Pa`, `Thi` or `ZoHigh` |
 | `scale:` | the scale that it starts in, if not `Diatonic`, such as `SoftChromatic` |
-| `page 1`, `3\|` | the page, and the line on it, counting only lines of signs |
+| `page 1`, `3\|` | the page, and the line on it, counting only lines of signs. Count the pages of the PDF: don't use the number printed on the page, because a later step finds each sign on the scan by these |
 | `Oligon+Gorgon_Top=με` | a sign, what is added to it, and its syllable |
 | `vareia+Ison` | a vareia before the sign, which always comes first |
 | `=ζε~ε` | two syllables under one sign |

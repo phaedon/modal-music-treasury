@@ -50,8 +50,8 @@ To add the marks to another score, you need
 5. If the score was read from Byzantine notation and has its signs in `neumes/NAME.txt`, that second run
    also finds each sign on the scan. Check them in `signs-*.webp`. The editor then uses those places,
    not the blue lines.
-6. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, and
-   sends nothing to GitHub.
+6. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, under
+   the name of its branch, and sends nothing to GitHub.
 
 ## On your own computer
 
@@ -65,8 +65,8 @@ request from your account, with the GitHub login of the `gh` command.
 Choose a score from the menu. Changes stay until you close or reload the page.
 
 The scores and `lib/` come from GitHub, not from the files on your computer. Under "Version",
-choose `main` or an open pull request that has scores. For a pull request, the button adds
-your correction to it as a commit.
+choose `main` or an open pull request that changes a score or its `.staves.json`. For a pull request,
+the button adds your correction to it as a commit.
 
 ## Files
 

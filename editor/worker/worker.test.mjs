@@ -289,6 +289,18 @@ test('refuses to add to a pull request for anyone else', async () => {
   assert.equal((await send({ branch: 'main' })).status, 200) // which opens a new pull request
 })
 
+test('lists a score once, also if only the places of its staves changed', async () => {
+  const places = { path: `scores/${PATH.replace('.ly', '.staves.json')}`, changeType: 'MODIFIED' }
+  const score = (changeType) => ({ path: `scores/${PATH}`, changeType })
+  github.pulls = [[places], [places, score('MODIFIED')], [places, score('DELETED')]].map((nodes) => ({
+    ...PULL,
+    files: { nodes },
+  }))
+  await send({ branch: 'copilot/add-a' }) // so that the list is asked for again
+  const pulls = await (await visit('/pulls')).json()
+  assert.deepEqual(pulls.map((pull) => pull.changed), [[PATH], [PATH]])
+})
+
 test('adds only to a score of an open pull request of this repository', async () => {
   for (const [pull, status] of [
     [{ isCrossRepository: true }, 404],

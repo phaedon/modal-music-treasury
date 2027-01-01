@@ -1051,14 +1051,15 @@ try {
     },
   })
   await addPullRequests()
+  const { branch: main, here } = versions[0] // with serve.py --here, the branch that is checked out, and no others
   $('version').append(
     ...versions.map(({ branch, number, title }) => new Option(number ? `#${number} ${title}` : branch, branch)),
   )
-  for (const element of document.querySelectorAll('.versions')) element.hidden = versions.length < 2
+  for (const element of document.querySelectorAll('.versions')) element.hidden = versions.length < 2 && !here
   await preloaded
   const asked = new URLSearchParams(location.search)
   const waiting = returnFromSignIn()
-  await openVersion(waiting?.branch ?? asked.get('branch') ?? 'main', waiting?.score ?? asked.get('score'))
+  await openVersion(here ? main : (waiting?.branch ?? asked.get('branch') ?? main), waiting?.score ?? asked.get('score'))
   if (waiting) {
     openProposal()
     if (!$('proposal-form').hidden) {
