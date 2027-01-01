@@ -25,6 +25,37 @@
            (/ (logand (ash index -5) 31) 255.0)
            (/ (+ 16 extra (* 2 (logand (ash index -10) 7))) 255.0))))
 
+% LilyPond 2.26 has a bug in its Cairo output, which the editor uses: glyphs that should be above
+% the baseline are as far below it, and the other way round. That moves most dots and letters of
+% Ottoman text. So this turns these offsets round first. Remove it once LilyPond is corrected: with
+% both, they would be wrong again. The PDFs don't use Cairo.
+#(define (flip-glyph-offsets expr)
+   (cond
+    ((not (pair? expr)) expr)
+    ((eq? (car expr) 'glyph-string)
+     (map (lambda (part)
+            ;; Of the arguments, only the list of glyphs has lists of six.
+            (if (and (pair? part) (pair? (car part)) (list? (car part)) (= (length (car part)) 6))
+                (map (lambda (glyph)
+                       (append (take glyph 3) (list (- (fourth glyph))) (drop glyph 4)))
+                     part)
+                part))
+          expr))
+    (else (cons (flip-glyph-offsets (car expr)) (flip-glyph-offsets (cdr expr))))))
+
+\paper {
+  page-post-process =
+  #(lambda (layout pages)
+     (for-each
+      (lambda (page)
+        (let ((stencil ((@ (lily page) page-stencil) page)))
+          (ly:prob-set-property! page 'stencil
+            (ly:make-stencil (flip-glyph-offsets (ly:stencil-expr stencil))
+                             (ly:stencil-extent stencil X)
+                             (ly:stencil-extent stencil Y)))))
+      pages))
+}
+
 % Highlight the doubtful places. See lib/questions.ily.
 #(define showQuestions #t)
 

@@ -3,7 +3,7 @@
 
 Usage: make_site.py OUTPUT_DIR PATH=FILE...
 
-PATH is where the file goes, or scores/... or lib/... for the scores and the library. Bazel runs
+PATH is where the file goes, or scores/..., lib/... or fonts/... for the scores and the library. Bazel runs
 this; see site/defs.bzl. On the website the page reads the same addresses as from serve.py, but
 they are files, and only main is there.
 """
@@ -23,19 +23,25 @@ OUT = Path(sys.argv[1])
 FILES = dict(argument.split("=", 1) for argument in sys.argv[2:])
 
 texts = {}
+fonts = {}
 for name, file in sorted(FILES.items()):
     if name.startswith(("scores/", "lib/")):
         texts[name] = Path(file).read_text(encoding="utf-8")
+    elif name.startswith("fonts/"):
+        fonts[name] = Path(file).read_bytes()
     else:
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(file, OUT / name)
 
 # A new address for each version, so that a browser never mixes old files with new ones.
-version = hashlib.sha256(json.dumps(texts).encode()).hexdigest()[:16]
-for name, text in texts.items():
+version = hashlib.sha256(json.dumps(texts).encode())
+for name, font in fonts.items():
+    version.update(name.encode() + hashlib.sha256(font).digest())
+version = version.hexdigest()[:16]
+for name, content in {**{name: text.encode() for name, text in texts.items()}, **fonts}.items():
     target = OUT / "at" / version / name
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text, encoding="utf-8")
+    target.write_bytes(content)
 
 
 def write_json(name, value):
@@ -46,7 +52,7 @@ def write_json(name, value):
 # versions.json says which page is the latest: see loadLatestPage in app.mjs.
 digest = hashlib.sha256()
 for name, file in sorted(FILES.items()):
-    if name not in texts:
+    if name not in texts and name not in fonts:
         digest.update(name.encode() + hashlib.sha256(Path(file).read_bytes()).digest())
 page = digest.hexdigest()[:16]
 

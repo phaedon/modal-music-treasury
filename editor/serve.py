@@ -46,13 +46,15 @@ def git(*arguments):
 
 @functools.lru_cache(maxsize=8)
 def files_at(commit):
-    """The text of the files in lib/ and scores/ in a commit."""
-    with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "lib", "scores"))) as archive:
-        return {
-            member.name: archive.extractfile(member).read().decode()
-            for member in archive
-            if member.isfile() and member.name.endswith((".ly", ".ily", ".staves.json"))
-        }
+    """The files in lib/, scores/ and fonts/ in a commit, as text, or as bytes for the fonts."""
+    with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "lib", "scores", "fonts"))) as archive:
+        files = {member.name: archive.extractfile(member).read() for member in archive if member.isfile()}
+    texts = {
+        name: content.decode()
+        for name, content in files.items()
+        if name.endswith((".ly", ".ily", ".staves.json"))
+    }
+    return texts | {name: font for name, font in files.items() if name.endswith((".ttf", ".otf"))}
 
 
 def latest(branch):
@@ -182,11 +184,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 commit = latest(branch)
                 self.send_json(200, {"commit": commit, "scores": scores(files_at(commit))})
             elif file:
-                text = files_at(file[1]).get(urllib.parse.unquote(file[2]))
-                if text is None:
+                content = files_at(file[1]).get(urllib.parse.unquote(file[2]))
+                if content is None:
                     self.send_json(404, {"problem": "There is no such file."})
+                elif isinstance(content, bytes):
+                    self.send_body(200, "application/octet-stream", content)
                 else:
-                    self.send_body(200, "text/plain; charset=utf-8", text.encode())
+                    self.send_body(200, "text/plain; charset=utf-8", content.encode())
             else:
                 super().do_GET()
         except Problem as problem:

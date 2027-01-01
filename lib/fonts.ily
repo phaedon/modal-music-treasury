@@ -4,8 +4,7 @@
 \version "2.26.0"
 
 % Looks for a font wherever LilyPond looks for included files. Returns whether it's there. The
-% score editor on the website doesn't have the fonts, so Ottoman text looks wrong there, and Greek
-% text stays in the font of the rest.
+% score editor on the website gets the fonts that are named here, each with its whole path.
 #(define (add-font file)
    (let ((font (ly:find-file file)))
      (if font (ly:font-config-add-directory (dirname font)))
