@@ -28,7 +28,7 @@ let version
 let current // the path of the score on the page
 let openings = 0 // how many times a score has been opened
 let original
-let files
+let library // the files and fonts for LilyPond, from loadLibrary
 // `places` are the offsets of the notes and rests on the page. The selection goes from `anchor` to
 // `selected`, in either direction.
 let state
@@ -45,20 +45,21 @@ let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
 
 /** A file as it is now, and not a copy that the browser kept, unless `cache` allows that. */
-const get = async (path, cache = 'no-cache') => {
+const fetchFile = async (path, cache = 'no-cache') => {
   const response = await fetch(path, { cache })
   if (!response.ok) {
     const { problem } = await response.json().catch(() => ({}))
     throw new Error(problem ?? `${path}: ${response.status}`)
   }
-  return response.text()
+  return response
 }
+const get = async (path, cache) => (await fetchFile(path, cache)).text()
 
 /** A file from the commit of a version. It never changes, so the browser may keep it. */
 const addressAt = ({ files, commit }, path) => (files ? files + path : `at/${commit}/${path}`)
 const getAt = (version, path) => get(addressAt(version, path), 'default')
 
-/** The library files that scores include, from the same commit as the scores. */
+/** The library files that scores include, and the fonts that they add, from the same commit as the scores. */
 async function loadLibrary(from) {
   const main = 'lib/makam-includes.ily'
   const source = await getAt(from, main)
@@ -66,11 +67,27 @@ async function loadLibrary(from) {
     .map((m) => m[1])
     .filter((name) => name !== 'turkish-makam.ly') // ships with LilyPond
   const parts = await Promise.all(names.map(async (n) => [`lib/${n}`, await getAt(from, `lib/${n}`)]))
-  return Object.fromEntries([
-    [main, source],
-    ...parts,
-    ['editor-settings.ily', await get('settings.ily')],
-  ])
+  const fontNames = parts.flatMap(([, text]) =>
+    [...text.matchAll(/^[^%\n]*"(fonts\/[^"]+\.[ot]tf)"/gm)].map((m) => m[1]),
+  )
+  const fonts = await Promise.all(
+    fontNames.map(async (name) => {
+      const response = await fetchFile(addressAt(from, name), 'default')
+      return [name, new Uint8Array(await response.arrayBuffer())]
+    }),
+  )
+  return {
+    files: Object.fromEntries([
+      [main, source],
+      ...parts,
+      // lib/fonts.ily looks for them in the folders that LilyPond searches.
+      ...fonts.map(([name, font]) => [`search/${name}`, font]),
+      ['editor-settings.ily', await get('settings.ily')],
+    ]),
+    includePaths: fonts.length ? ['search'] : [],
+    // In the browser, LilyPond can't add fonts while it runs, as lib/fonts.ily does.
+    fonts: Object.fromEntries(fonts),
+  }
 }
 
 /** What settings.ily wrote to the log. */
@@ -137,7 +154,7 @@ async function engrave() {
       try {
         const { files: output, logs } = await compiler.compile(text, {
           signal: (running = new AbortController()).signal,
-          files,
+          ...library,
           includeSettings: 'editor-settings.ily',
           backend: 'cairo',
         })
@@ -979,12 +996,12 @@ async function openVersion(branch, path) {
     if (chosen.files) chosen.scores = chosen.changed.map((path) => scoreOf(path, latest.scores))
     else Object.assign(chosen, latest)
   }
-  const library = await loadLibrary(chosen)
+  const loaded = await loadLibrary(chosen)
   if (choice !== choices) return
   closeReplace()
   if (version) keepDraft()
   version = chosen
-  files = library
+  library = loaded
   showScores(chosen.scores, chosen.changed)
   const paths = chosen.scores.map((score) => score.path)
   const wanted = [path, ...chosen.changed, FIRST_SCORE, ...paths]

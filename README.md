@@ -248,7 +248,7 @@ To print the title in Ottoman Turkish under the subtitle, set
 `subtitleOttoman = "بر غنجه يه بر خاره نگاه ايلدى بلبل"` in the `\header`.
 
 The bold is `"Dragomuse Rika Bold"`. To see both: `bazel build //fonts/dragomuse-rika:example`.
-The website uses the font too, but not in the score editor: Ottoman text looks wrong there.
+The website uses the font too. Its score editor has only the regular one.
 
 ### Greek text
 
@@ -264,8 +264,6 @@ aren't also under the notes, GFS Didot Classic is easier to sing from:
 ```lilypond
 \markup \override #'(greek-font . "GFS DidotClassic") \column { … }
 ```
-
-The score editor doesn't have these fonts, and shows Greek in the same one as everything else.
 
 ### Adding a name
 

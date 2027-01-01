@@ -236,7 +236,7 @@ def _editor(ctx, info):
     for file in ctx.files._pdfjs:
         files["vendor/pdfjs/" + file.short_path.split("/", 2)[2]] = file
     for file in ctx.files.scores + info.library.to_list():
-        if file.is_source and file.extension in ["ly", "ily", "json"] and not file.owner.repo_name:
+        if file.is_source and file.extension in ["ly", "ily", "json", "ttf", "otf"] and not file.owner.repo_name:
             files[file.short_path] = file
 
     out = ctx.actions.declare_directory(ctx.label.name + "_editor")
