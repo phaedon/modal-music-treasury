@@ -13,6 +13,7 @@ With --here, it shows the commit that is checked out instead, and sends nothing 
 import base64
 import datetime
 import functools
+import hashlib
 import http.server
 import io
 import json
@@ -46,13 +47,14 @@ def git(*arguments):
 
 @functools.lru_cache(maxsize=8)
 def files_at(commit):
-    """The files in lib/, scores/ and fonts/ in a commit, as text, or as bytes for the fonts."""
-    with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "lib", "scores", "fonts"))) as archive:
+    """The files in lib/, scores/, fonts/ and neumes/ in a commit, as text, or as bytes for the fonts."""
+    folders = git("ls-tree", "--name-only", commit, "lib", "scores", "fonts", "neumes").decode().split()
+    with tarfile.open(fileobj=io.BytesIO(git("archive", commit, *folders))) as archive:
         files = {member.name: archive.extractfile(member).read() for member in archive if member.isfile()}
     texts = {
         name: content.decode()
         for name, content in files.items()
-        if name.endswith((".ly", ".ily", ".staves.json"))
+        if name.endswith((".ly", ".ily", ".staves.json", ".byzx"))
     }
     return texts | {name: font for name, font in files.items() if name.endswith((".ttf", ".otf"))}
 
@@ -61,6 +63,17 @@ def files_at(commit):
 def photo_at(commit, name):
     """A photo in manuscripts/. They are too large to read them all, as files_at does."""
     return git("show", f"{commit}:{name}")
+
+
+def print_neumes(name):
+    """Our own score in Byzantine notation, as a PDF, from the files that are checked out."""
+    try:
+        made = subprocess.run(["bazel", "build", "//neumes"], cwd=ROOT, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise Problem("Install Bazel, which prints it.") from None
+    if made.returncode:
+        raise Problem(f"Bazel can’t print it: {made.stderr.strip()[-500:]}")
+    return (ROOT / "bazel-bin" / "neumes" / f"{name}.pdf").read_bytes()
 
 
 def latest(branch):
@@ -179,6 +192,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         address = urllib.parse.urlsplit(self.path)
         file = re.fullmatch(r"/editor/at/([0-9a-f]{40})/(.+)", address.path)
+        neumes = {path.stem: path for path in (ROOT / "neumes").glob("*.byzx")}
+        printed = re.fullmatch(r"/neumes/(.+)\.pdf", address.path)
         try:
             if address.path == "/editor/versions.json":
                 if HERE:
@@ -193,6 +208,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_json(200, {"commit": commit, "scores": scores(files_at(commit))})
             elif file and file[2].startswith("manuscripts/") and file[2].endswith(".jpg"):
                 self.send_body(200, "image/jpeg", photo_at(file[1], file[2]))
+            elif address.path == "/editor/neumes.json":
+                prints = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in neumes.items()}
+                self.send_json(200, prints)
+            elif printed and printed[1] in neumes:
+                self.send_body(200, "application/pdf", print_neumes(printed[1]))
             elif file:
                 content = files_at(file[1]).get(urllib.parse.unquote(file[2]))
                 if content is None:

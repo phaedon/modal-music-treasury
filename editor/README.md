@@ -30,6 +30,12 @@ sources aren't in this repository, because we may not be allowed to share them. 
 where to download the PDF, and "Open PDF" shows it. [pdf.js](https://mozilla.github.io/pdf.js/)
 reads it in the browser, which keeps it for the next time. It isn't sent anywhere.
 
+If the score was made from a file in `neumes/`, a second strip shows the same signs in our own score in
+Byzantine notation. That needs no source, so everyone sees it. The editor finds the signs in the PDF that
+the website has, in the same order as in `NAME.staves.json`. For a pull request that changes the
+neumes, it says that the PDF is from another version, and a new piece only has one once it's merged.
+`serve.py` prints that PDF with Bazel, from the files that are checked out.
+
 To add the marks to another score, you need
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
@@ -61,6 +67,7 @@ request from your account, with the GitHub login of the `gh` command.
     editor/fetch-engine.sh          # once: about 35 MB, into editor/vendor
     python3 editor/serve.py         # then open http://localhost:8137/editor/index.html
     node --test editor/source.test.mjs
+    bazel build //:site && node --test editor/site.test.mjs    # the PDFs in Byzantine notation
 
 Choose a score from the menu. Changes stay until you close or reload the page.
 

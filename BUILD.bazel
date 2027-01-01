@@ -5,5 +5,6 @@ load("//site:defs.bzl", "score_site")
 score_site(
     name = "site",
     neumes = ["//neumes"],
+    neumes_sources = ["//neumes:sources"],
     scores = ["//%s:scores" % folder for folder in subpackages(include = ["scores/*"])],
 )

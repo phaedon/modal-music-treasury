@@ -393,7 +393,7 @@ const TIED = new RegExp(String.raw`[a-g][a-z]*[',]*[!?]*(?:${DURATION})?[\s()[\]
  * 0 to 1, if all of its notes are equally far apart. Notes without a mark aren't in the answer.
  *
  * In Byzantine notation `signs` has the signs of each staff: the left and right of each on the page, and how
- * many notes it has. Then `span` is where the note's sign is. The notes are counted from the mark, or
+ * many notes it has. Then `span` is where the note's sign is, and `sign` its number, from 1. The notes are counted from the mark, or
  * from the sign that it names, as in 2.3:7. A tied note isn't another one, and rests in a row are
  * one. `expected` and `counted` are how many notes that part of the staff should have, and has.
  */
@@ -425,13 +425,13 @@ export function readSourceStaves(text, offsets, signs = {}) {
     all.forEach((offset, i) => (places.get(offset).along = all.length > 1 ? i / (all.length - 1) : 0.5))
     parts.forEach(({ sign, notes }, k) => {
       const own = (signs[staff] ?? []).slice(sign - 1, parts[k + 1] && parts[k + 1].sign - 1)
-      const spans = own.flatMap(([left, right, count]) => Array(count).fill([left, right]))
+      const spans = own.flatMap(([left, right, count], i) => Array(count).fill({ span: [left, right], sign: sign + i }))
       if (!spans.length) return
       notes.forEach((offsets, i) => {
         // If a correction changed how many there are, spread them over the signs.
         const n = notes.length === spans.length ? i : Math.floor(((i + 0.5) * spans.length) / notes.length)
         for (const offset of offsets)
-          Object.assign(places.get(offset), { span: spans[n], expected: spans.length, counted: notes.length })
+          Object.assign(places.get(offset), { ...spans[n], expected: spans.length, counted: notes.length })
       })
     })
   }
@@ -446,6 +446,52 @@ export function placeOnStaff([left, , right], [from, to], direction) {
   const x = (along) => left + along * (right - left)
   return direction === 'rtl' ? [x(1 - to), x(1 - from)] : [x(from), x(to)]
 }
+
+/**
+ * Where Neanes printed each sign, in a PDF that pdf.js opened: its `page`, and its `left`, `right`, `top` and
+ * `bottom` as parts of that page. The last two are those of its whole line, with the words. They are in the
+ * same order as in the .byzx. `OPS` are the numbers that pdf.js has for what a PDF can do.
+ */
+export async function readPrintedSigns(pdf, OPS) {
+  const signs = []
+  for (let number = 1; number <= pdf.numPages; number++) {
+    const page = await pdf.getPage(number)
+    const widths = new Map() // of each character, in thousandths of its size
+    const { fnArray, argsArray } = await page.getOperatorList()
+    fnArray.forEach((operator, i) => {
+      if (operator !== OPS.showText) return
+      for (const glyph of argsArray[i][0]) if (glyph.unicode) widths.set(glyph.unicode, glyph.width)
+    })
+    const { width, height } = page.getViewport({ scale: 1 })
+    const { items } = await page.getTextContent({ disableNormalization: true })
+    for (const { str, transform, width: length } of items) {
+      const [size, , , , x, y] = transform
+      const characters = [...str]
+      const wide = (character) => (character === ' ' ? 0 : ((widths.get(character) ?? 0) * size) / 1000)
+      // pdf.js writes a space where there is a gap, however wide.
+      const gaps = characters.filter((character) => character === ' ').length
+      const gap = gaps && (length - characters.reduce((sum, character) => sum + wide(character), 0)) / gaps
+      let left = x
+      let start // of a vareia, which belongs to the next sign
+      for (const character of characters) {
+        const right = left + (character === ' ' ? gap : wide(character))
+        if (character === VAREIA) start = left
+        else if (isSign(character) && right > left) {
+          const edges = { left: (start ?? left) / width, right: right / width }
+          // The lines are 3.2 times as far apart as the signs are large.
+          signs.push({ page: number, ...edges, top: 1 - (y + 1.6 * size) / height, bottom: 1 - (y - 1.6 * size) / height })
+          start = undefined
+        }
+        left = right
+      }
+    }
+  }
+  return signs
+}
+
+const VAREIA = '\ue0a0'
+// In the font of Neanes: signs of quantity, crosses and breaths, pauses, martyries, and other shapes of the first.
+const isSign = (character) => /[\ue000-\ue09f\ue0c0-\ue0cf\ue0e0-\ue0ef\ue130-\ue14f\uf000-\uf0ff]/.test(character)
 
 /** Whether the score has words under its notes. */
 export const hasLyrics = (text) =>

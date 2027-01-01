@@ -18,6 +18,9 @@ aside p { margin: 0 0 .75rem; }
 kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #f6f6f6; }
 .selected { fill: #0a66d8; }
 .pointed:not(.selected) { fill: #c2410c; }
+#source:not([hidden]) { display: flex; flex-direction: column; }
+/* Until the source is open, what doesn't need it comes first. */
+#source.unopened #book { order: 1; }
 #source { flex: none; max-height: 45%; overflow: auto; padding: .5rem 1rem; background: #fff; border-top: 1px solid #ccc; }
 @media (min-width: 801px) { #source { min-height: 11rem; } }
 #source p { display: flex; justify-content: space-between; max-width: 1000px; margin: 0 auto .25rem; color: #666; font-size: 13px; }
