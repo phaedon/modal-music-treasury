@@ -125,6 +125,9 @@ licenseAndRepositoryLinks = \markup \concat {
   % to fit a page, or with ragged-last-bottom = ##t when a short last page looks spread out.
   ragged-last-bottom = ##f
   system-system-spacing.basic-distance = #14
+  % Room under the running header. It doesn't stretch, and a full page takes some of it back.
+  top-system-spacing.basic-distance = #18
+  top-system-spacing.stretchability = #0
   score-system-spacing =
   #'((basic-distance . 12)
      (minimum-distance . 6)
