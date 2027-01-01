@@ -46,12 +46,12 @@ def git(*arguments):
 
 @functools.lru_cache(maxsize=8)
 def files_at(commit):
-    """The text of every file in lib/ and scores/ in a commit."""
+    """The text of the files in lib/ and scores/ in a commit."""
     with tarfile.open(fileobj=io.BytesIO(git("archive", commit, "lib", "scores"))) as archive:
         return {
             member.name: archive.extractfile(member).read().decode()
             for member in archive
-            if member.isfile() and member.name.endswith((".ly", ".ily"))
+            if member.isfile() and member.name.endswith((".ly", ".ily", ".staves.json"))
         }
 
 

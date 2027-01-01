@@ -132,6 +132,9 @@ poem = \markuplist {
   usulname = \markup {\UsuluText \SenginSemaiText}
   tempopiece = \markup {""}
   musicsource = \markup {"TDV İSAM Kütüphanesi, Cüneyd Kosal Arşivi, No: KD-57/15"}
+  % Where to find it. These two aren't printed.
+  sourcelink = "https://divanmakam.com/forum/zevkim-hevesim-hep-sen-ile-pur-elem-olsun-a-aleko-bacanos-kemencevi-huseyni.39518/"
+  sourcefile = "Zevkim Hevesim Hep Sen ile Pür-elem Olsun(A) - Aleko Bacanos - Kemençevi - Hüseyni - v13.pdf"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 27, 2026"}

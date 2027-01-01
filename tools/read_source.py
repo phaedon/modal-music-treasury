@@ -7,13 +7,20 @@
 
 Usage: read_source.py SOURCE.pdf SCORE.ly
 
-Writes editor/sources/SCORE/, which isn't committed: 1.webp and so on, and staves.json, with
-[left, top, right, bottom] of the lines of each staff as fractions of the page. Left and right are where
-its notes begin and end. Check check-1.webp and so on, which show what was found, and correct
-staves.json by hand where it is wrong. Staves are counted from the top, with the empty ones.
+Writes the pages as images to editor/sources/SCORE/, which isn't committed, because we may not be
+allowed to share them. Where the staves are goes next to the score, in SCORE.staves.json, which is
+committed: [left, top, right, bottom] of the lines of each staff, as fractions of the page. Left and
+right are where its notes begin and end. Staves are counted from the top, with the empty ones.
+
+Look at check-1.webp and so on, which show the staves, and correct SCORE.staves.json by hand where it
+is wrong. Fill in its source and link too, the same as in the header of the score. If that file is
+already there, this only makes the images, and makes sure that SOURCE.pdf is the same PDF. To find
+the staves again, delete it first.
 """
+import hashlib
 import json
 import sys
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -109,7 +116,27 @@ def note_span(dark, top, bottom, left, right):
     return (left + int(columns[0]), left + int(columns[-1])) if len(columns) else None
 
 
+def write(known):
+    """One staff on each line, so that a correction is easy to see."""
+
+    def value(field):
+        if not isinstance(field, dict):
+            return json.dumps(field, ensure_ascii=False)
+        return "{\n" + ",\n".join(f'    "{k}": {json.dumps(v)}' for k, v in field.items()) + "\n  }"
+
+    return "{\n" + ",\n".join(f'  "{k}": {value(v)}' for k, v in known.items()) + "\n}\n"
+
+
+if len(sys.argv) != 3:
+    sys.exit(__doc__)
 source, score = Path(sys.argv[1]), Path(sys.argv[2])
+if not score.is_file() or score.suffix != ".ly":
+    sys.exit(f"There is no score {score}.")
+places = score.with_suffix(".staves.json")
+known = json.loads(places.read_text(encoding="utf-8")) if places.exists() else None
+digest = hashlib.sha256(source.read_bytes()).hexdigest()
+if known and known["sha256"] != digest:
+    sys.exit(f"This isn't the PDF that {places.name} is about. That one is “{known['file']}”, from {known['link']}")
 folder = ROOT / "editor" / "sources" / score.stem
 folder.mkdir(parents=True, exist_ok=True)
 staves, checks = {}, []
@@ -123,8 +150,8 @@ with pymupdf.open(source) as doc:
         # Paper can be dark in places, so compare each pixel with the paper around it.
         small = image.convert("L").resize((40, 40 * image.height // image.width), Image.Resampling.BOX)
         paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
-        found = find_staves(gray < paper - 18)
         draw = ImageDraw.Draw(image)
+        found = [] if known else find_staves(gray < paper - 18)
         spans = [note_span(gray < paper * 0.68, *lines) for lines in found]
         # An empty staff is as wide as the others.
         written = [span for span in spans if span] or [(0, WIDTH - 1)]
@@ -133,12 +160,18 @@ with pymupdf.open(source) as doc:
             left, right = span or margins
             box = [left / image.width, top / image.height, right / image.width, bottom / image.height]
             staves[f"{number}.{staff}"] = [round(x, 4) for x in box]
-            draw.rectangle((left, top, right, bottom), outline="red" if span else "gray", width=3)
-            draw.text((left + 6, top - 16), f"{number}.{staff}", fill="red", font_size=20)
+        for name, (left, top, right, bottom) in (known["staves"] if known else staves).items():
+            if name.startswith(f"{number}."):
+                left, right = left * image.width, right * image.width
+                top, bottom = top * image.height, bottom * image.height
+                draw.rectangle((left, top, right, bottom), outline="red", width=3)
+                draw.text((left + 6, top - 16), name, fill="red", font_size=20)
         checks.append(image)
 for number, image in enumerate(checks, 1):
     image.reduce(2).save(folder / f"check-{number}.webp", quality=60)
-pages = {str(n): [i.width, i.height] for n, i in enumerate(checks, 1)}
-text = json.dumps({"pages": pages, "staves": staves}).replace('], "', '],\n"')
-(folder / "staves.json").write_text(text + "\n")
-print(f"{len(staves)} staves on {len(checks)} pages: see {folder.relative_to(ROOT)}/check-*.webp")
+if not known:
+    pages = {str(n): [i.width, i.height] for n, i in enumerate(checks, 1)}
+    name = unicodedata.normalize("NFC", source.name)
+    known = {"source": "", "link": "", "file": name, "sha256": digest, "pages": pages, "staves": staves}
+    places.write_text(write(known), encoding="utf-8")
+print(f"{len(known['staves'])} staves on {len(checks)} pages: see {folder.relative_to(ROOT)}/check-*.webp")
