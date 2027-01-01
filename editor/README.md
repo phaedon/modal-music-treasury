@@ -23,15 +23,17 @@ For a score with `\sourceStaff` marks, a strip under the page shows the staff of
 note under the mouse, or the selected one, comes from. Where the staves are is in
 `NAME.staves.json`, next to the score, with a link to the source.
 
-The source itself isn't in this repository, because we may not be allowed to share it. So the editor
-says where to download the PDF, and "Open PDF" shows it. [pdf.js](https://mozilla.github.io/pdf.js/)
+For a source in [`manuscripts/`](../manuscripts/README.md), the editor shows our photos. Other
+sources aren't in this repository, because we may not be allowed to share them. So the editor says
+where to download the PDF, and "Open PDF" shows it. [pdf.js](https://mozilla.github.io/pdf.js/)
 reads it in the browser, which keeps it for the next time. It isn't sent anywhere.
 
 To add the marks to another score, you need
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
 1. `tools/read_source.py SOURCE.pdf scores/FOLDER/NAME.ly` finds the staves, writes
-   `NAME.staves.json` and makes numbered images of the pages.
+   `NAME.staves.json` and makes numbered images of the pages. Instead of a PDF, you can give it
+   photos in `manuscripts/`, such as `manuscripts/kereakoglow/book1/24.jpg`.
 2. Look at those images, correct what is wrong, and use their numbers in the marks, as described in
    `lib/source-staves.ily`.
 3. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, and

@@ -1,6 +1,6 @@
 // node --test editor/
 import assert from 'node:assert/strict'
-import { globSync, readFileSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
   ACCIDENTALS,
@@ -285,10 +285,17 @@ test('leaves chords alone', () => {
 test('every score agrees with the file that says where its staves are', () => {
   const root = new URL('../', import.meta.url)
   for (const name of globSync('scores/*/*.staves.json', { cwd: root })) {
-    const { source, link, file, sha256, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
+    const { source, photos, pages, link, file, sha256, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
     const score = readFileSync(new URL(name.replace('.staves.json', '.ly'), root), 'utf8')
-    for (const text of [source, link, file]) assert.ok(text && score.includes(`"${text}"`), `${name}: ${text}`)
-    assert.match(sha256, /^[0-9a-f]{64}$/)
+    for (const text of photos ? [source] : [source, link, file])
+      assert.ok(text && score.includes(`"${text}"`), `${name}: ${text}`)
+    if (photos) {
+      assert.deepEqual(Object.keys(photos), Object.keys(pages))
+      for (const [page, photo] of Object.entries(photos)) {
+        assert.match(photo, new RegExp(`^manuscripts/[\\w/-]+/${page}\\.jpg$`))
+        assert.ok(existsSync(new URL(photo, root)), `${name}: there is no ${photo}`)
+      }
+    } else assert.match(sha256, /^[0-9a-f]{64}$/)
     for (const [, staff] of score.matchAll(/^[^%\n]*?\\sourceStaff "(.*?)"/gm))
       assert.ok(staff === 'none' || staves[staff], `${name} has no staff ${staff}`)
   }

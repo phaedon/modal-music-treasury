@@ -6,6 +6,7 @@
 """Prepare a source for the score editor: small images of its pages, and where its staves are.
 
 Usage: read_source.py SOURCE.pdf SCORE.ly
+       read_source.py manuscripts/BOOK/PAGE.jpg... SCORE.ly
 
 Writes the pages as images to editor/sources/SCORE/, which isn't committed, because we may not be
 allowed to share them. Where the staves are goes next to the score, in SCORE.staves.json, which is
@@ -16,6 +17,9 @@ Look at check-1.webp and so on, which show the staves, and correct SCORE.staves.
 is wrong. Fill in its source and link too, the same as in the header of the score. If that file is
 already there, this only makes the images, and makes sure that SOURCE.pdf is the same PDF. To find
 the staves again, delete it first.
+
+The photos in manuscripts/ are in this repository, so the editor shows those. Their pages have the
+numbers of the book, and only the images with the staves, such as check-23.webp, are made.
 """
 import hashlib
 import json
@@ -127,51 +131,83 @@ def write(known):
     return "{\n" + ",\n".join(f'  "{k}": {value(v)}' for k, v in known.items()) + "\n}\n"
 
 
-if len(sys.argv) != 3:
+def pdf_pages(source):
+    """The number and the image of each page."""
+    with pymupdf.open(source) as doc:
+        for number, page in enumerate(doc, 1):
+            zoom = WIDTH / page.rect.width
+            pixels = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))
+            yield number, Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
+
+
+def photo_pages(photos):
+    """The same for photos, as small as the pages of a PDF."""
+    for photo in photos:
+        with Image.open(photo) as image:
+            size = (WIDTH, round(WIDTH * image.height / image.width))
+            yield int(photo.stem), image.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+
+
+if len(sys.argv) < 3:
     sys.exit(__doc__)
-source, score = Path(sys.argv[1]), Path(sys.argv[2])
+*sources, score = map(Path, sys.argv[1:])
 if not score.is_file() or score.suffix != ".ly":
     sys.exit(f"There is no score {score}.")
 places = score.with_suffix(".staves.json")
 known = json.loads(places.read_text(encoding="utf-8")) if places.exists() else None
-digest = hashlib.sha256(source.read_bytes()).hexdigest()
-if known and known["sha256"] != digest:
-    sys.exit(f"This isn't the PDF that {places.name} is about. That one is “{known['file']}”, from {known['link']}")
+photos = {}
+if sources[0].suffix == ".pdf":
+    if len(sources) > 1:
+        sys.exit("Give one PDF, or photos.")
+    digest = hashlib.sha256(sources[0].read_bytes()).hexdigest()
+    if known and known.get("sha256") != digest:
+        sys.exit(f"This isn't the source that {places.name} is about. That one is “{known.get('file', known['source'])}”.")
+else:
+    for photo in sources:
+        path = photo.resolve()
+        if not path.is_relative_to(ROOT / "manuscripts") or not path.stem.isdecimal():
+            sys.exit(f"{photo} isn't a numbered page in manuscripts/.")
+        photos[path.stem] = path.relative_to(ROOT).as_posix()
+    if len(photos) < len(sources):
+        sys.exit("Two photos have the same page number.")
+    if known and known.get("photos") != photos:
+        sys.exit(f"These aren't the photos that {places.name} is about.")
 folder = ROOT / "editor" / "sources" / score.stem
 folder.mkdir(parents=True, exist_ok=True)
-staves, checks = {}, []
-with pymupdf.open(source) as doc:
-    for number, page in enumerate(doc, 1):
-        zoom = WIDTH / page.rect.width
-        pixels = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom))
-        image = Image.frombytes("RGB", (pixels.width, pixels.height), pixels.samples)
+staves, checks = {}, {}
+for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
+    if not photos:
         image.save(folder / f"{number}.webp", quality=45)
-        gray = np.asarray(image.convert("L")).astype(float)
-        # Paper can be dark in places, so compare each pixel with the paper around it.
-        small = image.convert("L").resize((40, 40 * image.height // image.width), Image.Resampling.BOX)
-        paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
-        draw = ImageDraw.Draw(image)
-        found = [] if known else find_staves(gray < paper - 18)
-        spans = [note_span(gray < paper * 0.68, *lines) for lines in found]
-        # An empty staff is as wide as the others.
-        written = [span for span in spans if span] or [(0, WIDTH - 1)]
-        margins = tuple(int(x) for x in np.median(written, axis=0))
-        for staff, ((top, bottom, *_), span) in enumerate(zip(found, spans), 1):
-            left, right = span or margins
-            box = [left / image.width, top / image.height, right / image.width, bottom / image.height]
-            staves[f"{number}.{staff}"] = [round(x, 4) for x in box]
-        for name, (left, top, right, bottom) in (known["staves"] if known else staves).items():
-            if name.startswith(f"{number}."):
-                left, right = left * image.width, right * image.width
-                top, bottom = top * image.height, bottom * image.height
-                draw.rectangle((left, top, right, bottom), outline="red", width=3)
-                draw.text((left + 6, top - 16), name, fill="red", font_size=20)
-        checks.append(image)
-for number, image in enumerate(checks, 1):
+    gray = np.asarray(image.convert("L")).astype(float)
+    # Paper can be dark in places, so compare each pixel with the paper around it.
+    small = image.convert("L").resize((40, 40 * image.height // image.width), Image.Resampling.BOX)
+    paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
+    draw = ImageDraw.Draw(image)
+    found = [] if known else find_staves(gray < paper - 18)
+    spans = [note_span(gray < paper * 0.68, *lines) for lines in found]
+    # An empty staff is as wide as the others.
+    written = [span for span in spans if span] or [(0, WIDTH - 1)]
+    margins = tuple(int(x) for x in np.median(written, axis=0))
+    for staff, ((top, bottom, *_), span) in enumerate(zip(found, spans), 1):
+        left, right = span or margins
+        box = [left / image.width, top / image.height, right / image.width, bottom / image.height]
+        staves[f"{number}.{staff}"] = [round(x, 4) for x in box]
+    for name, (left, top, right, bottom) in (known["staves"] if known else staves).items():
+        if name.startswith(f"{number}."):
+            left, right = left * image.width, right * image.width
+            top, bottom = top * image.height, bottom * image.height
+            draw.rectangle((left, top, right, bottom), outline="red", width=3)
+            draw.text((left + 6, top - 16), name, fill="red", font_size=20)
+    checks[number] = image
+for number, image in checks.items():
     image.reduce(2).save(folder / f"check-{number}.webp", quality=60)
 if not known:
-    pages = {str(n): [i.width, i.height] for n, i in enumerate(checks, 1)}
-    name = unicodedata.normalize("NFC", source.name)
-    known = {"source": "", "link": "", "file": name, "sha256": digest, "pages": pages, "staves": staves}
+    pages = {str(n): [i.width, i.height] for n, i in checks.items()}
+    if photos:
+        known = {"source": "", "photos": photos}
+    else:
+        name = unicodedata.normalize("NFC", sources[0].name)
+        known = {"source": "", "link": "", "file": name, "sha256": digest}
+    known |= {"pages": pages, "staves": staves}
     places.write_text(write(known), encoding="utf-8")
 print(f"{len(known['staves'])} staves on {len(checks)} pages: see {folder.relative_to(ROOT)}/check-*.webp")

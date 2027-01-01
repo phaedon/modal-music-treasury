@@ -18,15 +18,14 @@ dottedLine = {
 }
 
 mahmurBakisin = \relative c'' {
-  % Source page 1
-  g'4 a8[ bfk] a[ g] fb[ efb] |
+  \sourceStaff "54.9" g'4 a8[ bfk] a[ g] fb[ efb] |
   fb16[ g a bfk] a[ g g a] g8[ fb16 g] g4 |
   g4 bfk8[ a] g[ fb] efb[ d] |
   efb8[ d] g[ fb16 g] fb[ efb a g] fb[ efb \slashedGrace fb8 efb16 d] |
   % The source has a bracket over this bar, without a number. There is no closing
   % repeat sign after it.
   \MyVolta ""
-  d4 c8[ g'16 f] e[ f g8] g4 |
+  \sourceStaff "54.10" d4 c8[ g'16 f] e[ f g8] g4 |
   \MyVoltaOff
   \bar ".|:-||"
 }
@@ -34,25 +33,25 @@ mahmurBakisin = \relative c'' {
 vallahiGuzel = \relative c'' {
   \CustomSegno "" ""
   \repeat volta 2 {
-    g'8[ f efk d] efk[ f] g8.[ f16] |
+    \sourceStaff "54.10" g'8[ f efk d] efk[ f] g8.[ f16] |
     f8[ efk d c] bfk16[ c d8] d4 |
     % A row of dots goes up from the last note of this bar to the next bar
     d8[ efk f d] c[ c16 bfk] afk8[ g16 \dottedLine f\glissando] |
     efk'8.[ d16] c8[ bfk c bfk] afk[ afk16 g] |
   }
   \alternative {
-    { g4 e'16[ f g f] e[ f g8] g4 | }
+    { \sourceStaff "54.11" g4 e'16[ f g f] e[ f g8] g4 | }
     { g,4 d'16[ efk d c] b[ c d8] d4 | }
   }
   \bar "||"
 }
 
 birKere = \relative c'' {
-  c4 d8 d4 ~ d c8 |
+  \sourceStaff "54.11" c4 d8 d4 ~ d c8 |
   % The last note has no dot in the source, which leaves the bar an eighth short
   g'4 f16[ efk] efk32[ d efk f] efk16[ d] d4. |
   \slashedGrace d8 g4 bfk8[ a] g[ fb efb d] |
-  efk8[ d] g[ f] efk[ a16 g] f[ efk \slashedGrace f8 efk16 d] |
+  \sourceStaff "54.12" efk8[ d] g[ f] efk[ a16 g] f[ efk \slashedGrace f8 efk16 d] |
   % One bracket without a number covers both of these bars
   \MyVolta ""
   d4 c8[ e16 f] e[ f g8] g4 \bar "||" |
@@ -63,13 +62,13 @@ birKere = \relative c'' {
 
 meyan = \relative c'' {
   \repeat volta 2 {
-    g'8[ f e] d8.[ e16] f8 r r |
-    f8[ efk d] c8.[ d16] efk8 r r |
+    \sourceStaff "54.12" g'8[ f e] d8.[ e16] f8 r r |
+    \sourceStaff "54.13" f8[ efk d] c8.[ d16] efk8 r r |
     efk8[ d c b] c[ d e f] |
     % The sixth of the beamed notes, D, has only one beam in the source
     g4 f16[ efk] efk32[ d efk f efk16 d] d[ c] d[ efk f a] |
     g8[ f e] d8.[ e16] f8 r r |
-    f8[ efk d] c8.[ d16] efk8 r r |
+    \sourceStaff "54.14" f8[ efk d] c8.[ d16] efk8 r r |
     efk8[ d c bfk] c[ d efk f] |
     d16[ efk d c] \slashedGrace d8 c16[ bfk bfk afk] afk[ g g8] \dottedLine g\noBeam\glissando a'\noBeam |
   }

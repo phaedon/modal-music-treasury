@@ -8,18 +8,17 @@
 aksakSemaiQuarters = { \time 5/4 }
 
 partOne = \relative c'' {
-  % Source page 62
-  a4 d8 e8.[ d16] e16[ g] fb[ g] e4 c8 |
+  \sourceStaff "62.1" a4 d8 e8.[ d16] e16[ g] fb[ g] e4 c8 |
   d4 e8 c8[ d16 e] d16[ c bfc8] c16[ bfc c d] bfc[ c] |
   a4 g8 a[ bfc] c[ d] e[ fb] d |
-  e8[ fb] a g8.[ fb16] fb8.[ e16] e4. |
+  \sourceStaff "62.2" e8[ fb] a g8.[ fb16] fb8.[ e16] e4. |
 }
 
 partTwo = \relative c'' {
   \repeat volta 2 {
-    e4 a8 g8[ fb16 g] e8[ d16 e] c8.[ e16] d16[ e] |
+    \sourceStaff "62.2" e4 a8 g8[ fb16 g] e8[ d16 e] c8.[ e16] d16[ e] |
     c8.[ e16] d16[ e] c8 d d8[ c16 bfc] c16[ bfc c d] bfc[ c] |
-    a4 g8 a[ bfc c d] a'16[ g f e] d8 |
+    a4 g8 a[ bfc c d] \sourceStaff "62.3" a'16[ g f e] d8 |
     c4 bfc8 e16[ d c bfc] bfc[ a bfc g]
     \alternative {
       % The source has e4, an eighth too long
@@ -30,28 +29,28 @@ partTwo = \relative c'' {
 }
 
 partThree = \relative c'' {
-  a4 g'8 fb[ e] d8[ cb16 d] bfc4 bfc8 |
+  \sourceStaff "62.3" a4 g'8 fb[ e] d8[ cb16 d] bfc4 bfc8 |
   % The high B is natural here: a hüseyni pentachord on E
   a8[ bfc cb] d[ e fb g] a8.[ b16] g16[ b] |
-  a8.[ b16] a16[ g] fb8.[ e16] e8.[ d16] g16[ fb e d] cb[ bfc] |
+  \sourceStaff "62.4" a8.[ b16] a16[ g] fb8.[ e16] e8.[ d16] g16[ fb e d] cb[ bfc] |
   % The source has d4 at the end, an eighth too short
   cb16[ bfc a8] a'16[ g] fb8.[ e16] e16[ fb e d] d4. |
 }
 
 partFour = \relative c'' {
-  a4 fb'8 g8.[ d16] e8[ fb] g4 fb8 |
-  g4 a8 a16[ g a bfc] a[ g f e] f4. |
+  \sourceStaff "62.4" a4 fb'8 g8.[ d16] e8[ fb] g4 fb8 |
+  g4 a8 a16[ g a bfc] \sourceStaff "62.5" a[ g f e] f4. |
   fb4 e8 fb[ e fb g] a16[ g fb e] d8 |
   d4 c16[ bfc] a'[ g f e] e[ d d c] d4. |
 }
 
 partFive = \relative c'' {
   \repeat volta 2 {
-    a4 e' e8.[ d16] c8[ d] e4 \Triplet { d8[ e f] } |
+    \sourceStaff "62.6" a4 e' e8.[ d16] c8[ d] e4 \Triplet { d8[ e f] } |
     g8.[ f16] e8.[ d16] c8.[ d16] e8.[ d16] \Triplet { d8[ c bfc] } c8.[ bfc16] |
     \Triplet { a8[ g a] } \Triplet { bfc[ a bfc] } \Triplet { c[ bfc c] }
     \Triplet { d[ c d] } \Triplet { e[ f g] } \Triplet { f[ e d] } |
-    c8.[ bfc16] \Triplet { f'8[ e d] } c8.[ bfc16] bfc8.[ a16]
+    \sourceStaff "62.7" c8.[ bfc16] \Triplet { f'8[ e d] } c8.[ bfc16] bfc8.[ a16]
     \alternative {
       { a4 e' | }
       { a,4 \Triplet { g8[ a bfc] } | }
@@ -60,14 +59,14 @@ partFive = \relative c'' {
 }
 
 partSix = \relative c'' {
-  c4. d8 e8.[ c16] d8.[ bfc16] \Triplet { c8[ bfc a] } \Triplet { g[ a bfc] } |
+  \sourceStaff "62.7" c4. d8 e8.[ c16] d8.[ bfc16] \Triplet { c8[ bfc a] } \Triplet { g[ a bfc] } |
   c4. d8 e8.[ c16] d8.[ bfc16] c4 r |
-  \Triplet { g'8[ fb efb] } \Triplet { fb[ g a] } \Triplet { g[ fb efb] }
+  \sourceStaff "62.8" \Triplet { g'8[ fb efb] } \Triplet { fb[ g a] } \Triplet { g[ fb efb] }
   \Triplet { d[ efb fb] } \Triplet { g[ fb efb] } \Triplet { efb[ d c] } |
   \Triplet { g'8[ fb efb] } \Triplet { fb[ g a] } \Triplet { g[ fb efb] }
   \Triplet { d[ c bfc] } c4 \Triplet { g8[ a bfc] } |
   c4. d8 e8.[ c16] d8.[ bfc16] \Triplet { c8[ bfc a] } \Triplet { g[ a bfc] } |
-  c4. d8 e8.[ c16] d8.[ bfc16] c4 \Triplet { c8[ d e] } |
+  \sourceStaff "62.9" c4. d8 e8.[ c16] d8.[ bfc16] c4 \Triplet { c8[ d e] } |
   f4. e8 e8.[ d16] d8.[ c16] bfc8.[ a16] g4 |
   g8[ f' e d] c8.[ bfc16] bfc8.[ a16] a4 r |
 }

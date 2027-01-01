@@ -23,7 +23,7 @@ const compiler = createReusableCompiler()
 
 const drafts = new Map() // the scores opened earlier, with their changes
 // { branch, commit, changed, scores }, and for a pull request { number, title, url }. On the website also
-// the `service` that takes corrections and, for a pull request, the address of its `files`.
+// the `service` that takes corrections and the address of its `photos` or, for a pull request, of all its `files`.
 let version
 let current // the path of the score on the page
 let openings = 0 // how many times a score has been opened
@@ -297,6 +297,7 @@ async function loadSource(path, version) {
   const places = await fetch(addressAt(version, `scores/${path.replace(/\.ly$/, '.staves.json')}`))
   if (!places.ok) return
   const source = await places.json()
+  if (source.photos) return { ...source, image: (page) => readPhoto(version, source.photos[page]) }
   const kept = await keptPdf(source)
   const image = kept && (await readPdf(kept).catch(() => undefined))
   if (image) return { ...source, image }
@@ -306,7 +307,19 @@ async function loadSource(path, version) {
   return page?.ok ? { ...source, image: async (n) => `${folder}/${n}.webp` } : source
 }
 
-/** The images of a source aren't ours to publish, so ask for the PDF. It never leaves the browser. */
+/** The address of a photo in manuscripts/, downloaded once. */
+const photos = new Map()
+function readPhoto(version, path) {
+  const address = version.photos ? version.photos + path : addressAt(version, path)
+  if (!photos.has(address)) {
+    const photo = fetchFile(address, 'default').then(async (response) => URL.createObjectURL(await response.blob()))
+    photo.catch(() => photos.delete(address)) // try again next time
+    photos.set(address, photo)
+  }
+  return photos.get(address)
+}
+
+/** The images of a PDF aren't ours to publish, so ask for it. It never leaves the browser. */
 function askForSource() {
   const source = scan
   const text = document.createElement('p')

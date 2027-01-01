@@ -70,7 +70,11 @@ keep his wording where it differs.
 
 Photos of some of the pages are in `manuscripts/kereakoglow/`, named by book and page: Book I,
 p. 23 is `manuscripts/kereakoglow/book1/23.jpg`. [`manuscripts/README.md`](../manuscripts/README.md) lists
-the pages that are there. For a piece on one of them, use that photo as the source.
+the pages that are there. For a piece on one of them, use that photo as the source. Then mark
+where each staff begins, so that the score editor can show it beside the notes: see
+[`editor/README.md`](../editor/README.md#the-source-beside-the-score). In these marks, and in
+`\question`, use the page number of the book: `24.3` is the third staff of page 24. Count
+every staff on the page, also the empty ones and those of other pieces.
 
 Many pages hold more than one piece, and many pieces run over to the next page. Transcribe
 only the piece in the request, and check that you have all of it.
