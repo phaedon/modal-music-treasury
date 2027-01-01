@@ -20,6 +20,8 @@
     \override BarNumber.outside-staff-priority = ##f
     \override BarNumber.Y-extent = #empty-interval
     \override BarNumber.vertical-skylines = ##f
+    % A little space before the staff
+    \override BarNumber.extra-offset = #'(-0.5 . 0)
   }
 }
 
