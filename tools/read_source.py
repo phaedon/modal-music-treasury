@@ -85,9 +85,12 @@ with pymupdf.open(source) as doc:
         paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
         found = find_staves(gray < paper - 18)
         draw = ImageDraw.Draw(image)
-        for staff, (top, bottom) in enumerate(found, 1):
-            span = note_span(gray < paper * 0.55, top, bottom)
-            left, right = span or (0, WIDTH - 1)
+        spans = [note_span(gray < paper * 0.55, *lines) for lines in found]
+        # An empty staff is as wide as the others.
+        written = [span for span in spans if span] or [(0, WIDTH - 1)]
+        margins = tuple(int(x) for x in np.median(written, axis=0))
+        for staff, ((top, bottom), span) in enumerate(zip(found, spans), 1):
+            left, right = span or margins
             box = [left / image.width, top / image.height, right / image.width, bottom / image.height]
             staves[f"{number}.{staff}"] = [round(x, 4) for x in box]
             draw.rectangle((left, top, right, bottom), outline="red" if span else "gray", width=3)
