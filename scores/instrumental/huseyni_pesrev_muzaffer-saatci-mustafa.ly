@@ -88,8 +88,9 @@ melodyForm = {
   \haneThree
 }
 
-% The usul, once under the first cycle. Each pattern fits the \usul before it. The longer usuls'
-% patterns stand for their short forms, in shorter notes.
+% The usul, once under the first cycle. Not printed for now: to show it, uncomment the DrumStaff
+% below. Each pattern fits the \usul before it. The longer usuls' patterns stand for their short
+% forms, in shorter notes.
 usulForm = {
   \usul \duyek 8/8 \DuyekPattern
   \usul \nimFahte 10/8 \LenkFahtePattern
@@ -119,11 +120,6 @@ usulForm = {
   datecreated = \markup {""}
 }
 
-\paper {
-  % The III. Hâne has a page to itself.
-  ragged-last-bottom = ##t
-}
-
 \book {
   \score {
     <<
@@ -135,7 +131,7 @@ usulForm = {
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \usulForm }
+      %\new DrumStaff { \kudumStaff \usulForm }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }
