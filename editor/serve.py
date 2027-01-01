@@ -65,7 +65,7 @@ def photo_at(commit, name):
     return git("show", f"{commit}:{name}")
 
 
-def print_neumes(name):
+def print_neumes(source):
     """Our own score in Byzantine notation, as a PDF, from the files that are checked out."""
     try:
         made = subprocess.run(["bazel", "build", "//neumes"], cwd=ROOT, capture_output=True, text=True)
@@ -73,7 +73,7 @@ def print_neumes(name):
         raise Problem("Install Bazel, which prints it.") from None
     if made.returncode:
         raise Problem(f"Bazel can’t print it: {made.stderr.strip()[-500:]}")
-    return (ROOT / "bazel-bin" / "neumes" / f"{name}.pdf").read_bytes()
+    return (ROOT / "bazel-bin" / "neumes" / f"{source.stem}.pdf").read_bytes()
 
 
 def latest(branch):
@@ -192,8 +192,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         address = urllib.parse.urlsplit(self.path)
         file = re.fullmatch(r"/editor/at/([0-9a-f]{40})/(.+)", address.path)
-        neumes = {path.stem: path for path in (ROOT / "neumes").glob("*.byzx")}
-        printed = re.fullmatch(r"/neumes/(.+)\.pdf", address.path)
+        neumes = {f"/neumes/{source.stem}.pdf": source for source in (ROOT / "neumes").glob("*.byzx")}
         try:
             if address.path == "/editor/versions.json":
                 if HERE:
@@ -209,10 +208,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             elif file and file[2].startswith("manuscripts/") and file[2].endswith(".jpg"):
                 self.send_body(200, "image/jpeg", photo_at(file[1], file[2]))
             elif address.path == "/editor/neumes.json":
-                prints = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in neumes.items()}
+                prints = {source.stem: hashlib.sha256(source.read_bytes()).hexdigest() for source in neumes.values()}
                 self.send_json(200, prints)
-            elif printed and printed[1] in neumes:
-                self.send_body(200, "application/pdf", print_neumes(printed[1]))
+            elif address.path in neumes:
+                self.send_body(200, "application/pdf", print_neumes(neumes[address.path]))
             elif file:
                 content = files_at(file[1]).get(urllib.parse.unquote(file[2]))
                 if content is None:
