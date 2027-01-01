@@ -88,8 +88,8 @@ The library:
 | `makam-includes.ily` | The one file scores include; pulls in the `.ily` files below and `turkish-makam.ly` |
 | `fonts.ily` | Loads the fonts in `fonts/`, and sets the fonts of Greek text |
 | `makam-notation.ily` | Staff style, section names, segno/coda, tuplets, text spanners |
-| `usul-notation.ily` | Usul time signatures, beaming, barlines, drum patterns |
-| `usul-engraving.ily` | What the usuls are built from: beams, barlines and the kudüm staff |
+| `usul-notation.ily` | `\usul`, the beaming and dotted barlines of each usul, and drum patterns |
+| `usul-engraving.ily` | Beams and dotted barlines set by hand, and the kudüm staff |
 | `usul-tests.ly` | Tests that each usul's barlines, beams and patterns fit its time signature |
 | `ottoman-text.ily` | Lyrics and verses in the Ottoman alphabet |
 | `page-layout.ily` | US Letter or A4 page, fonts, page spacing, bar numbers, titles, headers and footers |
@@ -151,8 +151,7 @@ wrong signature, and no warning.
 
 | | Example |
 | --- | --- |
-| Usul | `\AksakSemai` |
-| Barlines within an usul | `\DevriKebirBars` |
+| Usul, with a time signature | `\usul \AksakSemai 10/8` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 | Section name | `\Hane "I." ""`, `\Hane "IV." \SenginSemaiText` |
 | Drum pattern | `\HafifPattern`, or Kantemir's `\HafifKantemir` |
@@ -163,8 +162,8 @@ How a name is written depends on what it stands for:
 
 | Style | Used for | Examples |
 | --- | --- | --- |
-| `PascalCase` | Musical terms and names that the library provides | `\AksakSemai`, `\SakilBars`, `\Hane`, `\UssakText` |
-| `camelCase` | Technical helpers in the library, and everything a score defines | `\kudumStaff`, `\dottedBars`; `haneThree`, `melodyForm` |
+| `PascalCase` | Musical terms and names that the library provides | `\AksakSemai`, `\HafifPattern`, `\Hane`, `\UssakText` |
+| `camelCase` | Technical helpers in the library, and everything a score defines | `\usul`, `\kudumStaff`; `haneThree`, `melodyForm` |
 | `hyphens` | Functions and values written in Scheme | `split-greek` |
 
 Some older helpers in the library, such as `\StaffOverrides` and `\MySkip`, don't follow this.
@@ -204,10 +203,23 @@ starts a new number, and so does each first or second ending that has a barline 
 In an usul of 16/4 or longer, dotted barlines start a new number too, so that every section can
 be counted.
 
-**Dotted barlines** come from the usul's helper, such as `\SakilBars`, or from `\dottedBars`
-with the usul's groups, as in `sevk-efza_pesrev_tanburi-numan-aga.ly`. The full barlines come
-from the time signature. When a second ending replaces only the end of a cycle, put `\partial`
-before it, with its length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
+**The usul** is set with `\usul`, in place of `\time`: `\usul \DevriKebir 28/4`. The same usul
+fits other note values, such as 14/2. `\usul` sets the beams, and draws the dotted barlines of
+usuls that have them. They cancel accidentals, as a full barline does.
+
+- To leave the dotted barlines out, put `\submeasureBarsOff` after `\usul`.
+- If a piece divides its usul differently, write the groups in place of the name. Inner
+  parentheses make the dotted barlines: `\usul #'((1 1 1) (1 1)) 5/4` has one after 3 beats.
+- When a second ending replaces only the end of a cycle, put `\partial` before it, with its
+  length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
+
+**Drum patterns** go on a staff of their own, and fit the last `\usul` above them in the file.
+Kantemir's are printed as written. To continue the dotted barlines through the drum staff, add
+`\submeasureBarsOn`, as in `beyati_pesrev_seyfettin-osmanoglu.ly`:
+
+```lilypond
+\new DrumStaff { \kudumStaff \submeasureBarsOn \HafifVelvele }
+```
 
 **Doubtful places** are marked with `\question` before the note, or before several in braces.
 Begin with the place in the source, as `page.staff`:
@@ -330,12 +342,15 @@ its title in Greek, an introduction and further reading to `COLLECTIONS` in
 
 `usul.html` shows and plays the drum patterns in `lib/usul-notation.ily`: correct a
 pattern there, and the notation, timeline and sound all follow. To add an usul, write
-its pattern like the others there, then add a line to `USULS` in `site/usuls.py`. The
-build stops if a pattern doesn't add up to its time signature.
+its pattern like the others there, with `\usulPattern`, then add a line to `USULS` in
+`site/usuls.py`. The build stops if a pattern doesn't fit its time signature.
 
-Some usuls in the library aren't on the page, because they have no pattern yet or only
-a copy of another usul's: Beste Devr-i Revân, Darb-ı Fetîh, Darbeyn, Evsat, Karşılama,
-Nim Berefşân, Nim Sakîl, Oynak, Remel, Tamzara and Zeybek.
+Some usuls in the library aren't on the page:
+
+- without a pattern yet: Ağır Zeybek, Darb-ı Fetîh, Devr-i Revân, Karşılama, Nim Fahte, Oynak,
+  Tamzara and Zeybek
+- with a pattern that has no syllables: Beste Devr-i Revân, Evsat, Fer, Nim Sakîl and Remel
+- with a pattern that nobody has added to the page: Bileşik Sofyân, Çenber Ağır and Nim Berefşân
 
 ## Seeing what changed
 
