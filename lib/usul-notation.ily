@@ -54,6 +54,11 @@ VoltaText =
                              (ly:context-property score 'currentBarNumber)))
                   (ly:context-set-property!
                    score 'currentBarNumber (1+ last-number)))
+              ;; Its number isn't in parentheses, which are for a line that
+              ;; continues a measure. The same when a second ending starts here.
+              (if (and last-key
+                       (>= (ly:context-property context 'measureLength) 16/4))
+                  (ly:context-set-property! score 'measureStartNow #t))
               (set! last-key key)
               (set! count (1+ count))
               (ly:context-set-property! context 'internalBarNumber count)))
@@ -67,13 +72,7 @@ VoltaText =
   }
   \context {
     \Score
-    %% number the dotted sections plainly, without parentheses
     barNumberVisibility = #first-bar-number-invisible
-    barNumberFormatter =
-    #(lambda (barnum mp alt-number context)
-       (string-trim-both
-        (robust-bar-number-function barnum mp alt-number context)
-        (char-set #\( #\))))
   }
 }
 
