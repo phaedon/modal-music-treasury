@@ -893,6 +893,7 @@ MUnisFaikOzansoy = { name = "Mûnis Fâik Ozansoy" }
 MuratAgaSestari = { name = "Murat Ağa (Şeştari)" }
 MuratDemirhan = { name = "Murat Demirhan" }
 MuratKarabag = { name = "Murat Karabağ" }
+MusahibAbdiBey = { name = "Musâhib Abdi Bey" }
 MusallihEfendi = { name = "Musallih Efendi" }
 MusaSureyyaBey = { name = "Musa Süreyya Bey", died = 1932 }
 MUsiTanburiHaham = { name = "Mûsî (Tanburi Haham)", died = 1776 }
