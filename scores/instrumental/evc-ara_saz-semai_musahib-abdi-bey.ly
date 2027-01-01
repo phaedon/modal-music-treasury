@@ -82,8 +82,7 @@ barlinesForm = { }
 
 breaksForm = {
   % haneOne, teslim
-  \repeat unfold 4 { s8*20 \break }
-  s8*20 \pageBreak
+  \repeat unfold 5 { s8*20 \break }
   % haneTwo, haneThree, each with the teslim after it
   \repeat unfold 2 {
     s8*20 \break
@@ -142,6 +141,10 @@ melodyForm = {
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"January 1, 2027"}
+}
+
+\paper {
+  ragged-last-bottom = ##t
 }
 
 \book {
