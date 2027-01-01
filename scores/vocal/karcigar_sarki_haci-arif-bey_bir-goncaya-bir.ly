@@ -17,53 +17,52 @@ saz = {
 soz = \melismaEnd
 
 birGoncaya = \relative c'' {
-  % Source page 1
-  c4 d d efb16 d efb fb d4. c8 |
+  \sourceStaff "33.1" c4 d d efb16 d efb fb d4. c8 |
   c8. bfc16 fb' efb d c c8. bfc16 d c bfc a a2 |
-  bfc8 c d4 efb8. d16 c4 d8 c16 bfc fb'8 efb16 d |
+  \sourceStaff "33.2" bfc8 c d4 efb8. d16 c4 d8 c16 bfc fb'8 efb16 d |
   d2 \saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
 derdiIki = \relative c'' {
-  d4 efb fb g a4. g8 |
-  fb8 g4 g16 fb fb8. efb16 efb8. d16 g fb efb d c4 |
+  \sourceStaff "33.2" d4 efb fb g a4. g8 |
+  \sourceStaff "33.3" fb8 g4 g16 fb fb8. efb16 efb8. d16 g fb efb d c4 |
   fb8 g a a16 g g8. fb16 fb8.
   efb16 efb8 d16 efb fb8 efb16 d |
-  d2 \saz d8.\startTextSpan c16 bfc a bfc c d8. efb16 d c d8\stopTextSpan | \soz
+  \sourceStaff "33.4" d2 \saz d8.\startTextSpan c16 bfc a bfc c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
 derdiIkiTekrar = \relative c'' {
-  c8. d16 d4 d d g16 fb efb d c4 |
-  bfc8 c16 d efb8 d16 c c8. bfc16 c bfc bfc a a2 |
+  \sourceStaff "33.4" c8. d16 d4 d d g16 fb efb d c4 |
+  \sourceStaff "33.5" bfc8 c16 d efb8 d16 c c8. bfc16 c bfc bfc a a2 |
   g'8. fb16 efb8. d16 d8. efb16 d c8 bfc16 bfc8 a c bfc16 a |
-  a4 \saz a'8\startTextSpan bfk a8. g16 a g g f g2\stopTextSpan | \soz
+  \sourceStaff "33.6" a4 \saz a'8\startTextSpan bfk a8. g16 a g g f g2\stopTextSpan | \soz
   \bar "||"
 }
 
 matemzede = \relative c'' {
-  f4 g g8. f16
+  \sourceStaff "33.6" f4 g g8. f16
   e8 g f g f
   efc8 |
   d4. efc8 c4 g'8 a16 g
   g2 |
-  f8. efc16 d4 efc8. d16 bfk' a g8 f8. efc16 f efc efc d |
+  \sourceStaff "33.7" f8. efc16 d4 efc8. d16 bfk' a g8 f8. efc16 f efc efc d |
   d2 \saz d8.\startTextSpan c16 bfc a bfc c d4 d16 c d8\stopTextSpan | \soz
   \bar "||"
 }
 
 birAhIle = \relative c'' {
-  d4 efb fb g a4. g8 |
+  \sourceStaff "33.8" d4 efb fb g a4. g8 |
   fb8 g4 g16 fb fb8. efb16 efb8 d g16 fb efb d c4 |
   fb8 g a a16 g g8. fb16 fb8. efb16 efb8 d fb efb16 d |
-  d2 \saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \soz
+  \sourceStaff "33.9" d2 \saz d8.\startTextSpan c16 bfc8 c d8. efb16 d c d8\stopTextSpan | \soz
   \bar "||"
 }
 
 birAhIleTekrar = \relative c'' {
-  c4 d d d8 efb g16 fb efb d c4 |
-  c8. bfc16 fb' efb d c c8. bfc16 c bfc bfc a a8. c16 bfc a g8 |
+  \sourceStaff "33.9" c4 d d d8 efb g16 fb efb d c4 |
+  c8. bfc16 fb' efb d c c8. bfc16 \sourceStaff "33.10" c bfc bfc a a8. c16 bfc a g8 |
   g'8. fb16 efb8. d16 d8. c16 c8. bfc16 bfc8 a16 bfc c8 bfc16 a |
   a4 \saz efb'16\startTextSpan d c8 c8. bfc16 bfc8. a16 a2\stopTextSpan | \soz
   \bar "||"
@@ -71,10 +70,9 @@ birAhIleTekrar = \relative c'' {
 
 aranagme = \relative c'' {
   \mark \markup \small "Aranağmesi"
-  % Source page 2
-  fb8 g a bfk16 c a8. g16 g a g fb fb8. g16 fb g fb efb |
+  \sourceStaff "34.1" fb8 g a bfk16 c a8. g16 g a g fb fb8. g16 fb g fb efb |
   d8. efb16 fb8 g16 a fb8. efb16 fb efb efb d d4 r |
-  d8. efb16 fb8 g a bfc c d c16 bfk a g fb efb d c |
+  \sourceStaff "34.2" d8. efb16 fb8 g a bfc c d c16 bfk a g fb efb d c |
   c8. bfc16 fb' efb d c c8. bfc16 bfc c bfc a a2 |
   \bar "||"
 }
@@ -206,6 +204,9 @@ usulFormMidi = {}
   usulname = \markup {\UsuluText \SenginSemaiText}
   tempopiece = \markup {""}
   musicsource = \markup {"Source: Cüneyt Kosal"}
+  % Where to find it. These two aren't printed.
+  sourcelink = "https://divanmakam.com/forum/bir-goncaya-bir-hare-nigah-eyledi-bulbul-arif-bey-haci-karcigar.6731/"
+  sourcefile = "Bir goncaya bir hare nigah eyledi bülbül - Arif Bey (Hacı) - Karcığar - v2.pdf"
   dedication = \markup {""}
   subsubtitle = \markup {""}
   datecreated = \markup {"December 30, 2026"}
