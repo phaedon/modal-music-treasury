@@ -4,41 +4,41 @@
 
 %%%%%%%%%%%%%%%%%%%% Score %%%%%%%%%%%%%%%%%%%%
 
-% One syllable is held from the note before \Mel to the note before \Son. The source has
+% One syllable is held from the note before \mel to the note before \son. The source has
 % no slurs, so these print nothing.
-Mel = \melisma
-Son = \melismaEnd
+mel = \melisma
+son = \melismaEnd
 
-% Between \Saz and \Soz the instruments play alone, so the notes take no words.
-% \Saz goes after the note that carries the last syllable.
-Saz = {
+% Between \saz and \soz the instruments play alone, so the notes take no words.
+% \saz goes after the note that carries the last syllable.
+saz = {
   \melisma
   \SpanTextUp "(SAZ)"
 }
-Soz = \melismaEnd
+soz = \melismaEnd
 
 zevkimHevesim = \relative c'' {
   % Source page 1
-  a4 g' fb8 \Mel d \Son e \Mel fb \Son a8. \Mel g16 fb e d8 \Son |
-  c8 \Mel d c16 bfc a bfc \Son c8 \Mel d \Son e \Mel e16 d \Son d2 |
-  d4 \Mel \slashedGrace g8 fb16. e32 fb8 e4 \slashedGrace a8 g16. fb32 g8 fb8. e16 d4 \Son |
-  a'8 \Mel g16 fb e fb32 a g16 fb \Son c'32 \Mel bfc a8 g16 \Son a32 \Mel g fb8 e16 \Son e2 |
+  a4 g' fb8 \mel d \son e \mel fb \son a8. \mel g16 fb e d8 \son |
+  c8 \mel d c16 bfc a bfc \son c8 \mel d \son e \mel e16 d \son d2 |
+  d4 \mel \slashedGrace g8 fb16. e32 fb8 e4 \slashedGrace a8 g16. fb32 g8 fb8. e16 d4 \son |
+  a'8 \mel g16 fb e fb32 a g16 fb \son c'32 \mel bfc a8 g16 \son a32 \mel g fb8 e16 \son e2 |
   % No words here in the source, but no "saz" either.
-  \Mel a16 bfc8 a32 g a16 bfc bfc c a g g a g fb32 e fb16 g e2 |
+  \mel a16 bfc8 a32 g a16 bfc bfc c a g g a g fb32 e fb16 g e2 |
 }
 
 acSineni = \relative c''' {
   \repeat volta 2 {
-    \Son a4 g32 \Mel fb e16 d8 \Son e32 \Mel fb g16 a8 \Son c32 \Mel bfc a16~ a16. g32 \Son
-    g32 \Mel fb g16 e4 d16 c \Son |
-    f4. \Mel e8 \Son e16 \Mel d8 e16 \Son d \Mel c32 bfc a16 bfc \Son c8 \Mel d4. \Son |
-    d4 \Mel g32 fb e16 fb8 g16 fb g8 \Son a4 \Mel c16 bfc a g f e d8 \Son |
+    \son a4 g32 \mel fb e16 d8 \son e32 \mel fb g16 a8 \son c32 \mel bfc a16~ a16. g32 \son
+    g32 \mel fb g16 e4 d16 c \son |
+    f4. \mel e8 \son e16 \mel d8 e16 \son d \mel c32 bfc a16 bfc \son c8 \mel d4. \son |
+    d4 \mel g32 fb e16 fb8 g16 fb g8 \son a4 \mel c16 bfc a g f e d8 \son |
     % The last note is a quarter in the source, which leaves the bar one quarter short.
-    g32 \Mel fb g16 a8 d,32 c d16 e8 c32 bfc c16 d16. c32 \Son d \Mel c bfc16 bfc16. a32 \Son a2 |
+    g32 \mel fb g16 a8 d,32 c d16 e8 c32 bfc c16 d16. c32 \son d \mel c bfc16 bfc16. a32 \son a2 |
   }
   \alternative {
     {
-      \Saz \Triplet { g'8\startTextSpan fb e } a4 \Triplet { g8 fb e } fb g e2\stopTextSpan |
+      \saz \Triplet { g'8\startTextSpan fb e } a4 \Triplet { g8 fb e } fb g e2\stopTextSpan |
     }
     {
       \SpanTextUp "(SAZ)" a,4\startTextSpan a' a8 bfc16 g fb e d8 a'2\stopTextSpan |
@@ -47,28 +47,28 @@ acSineni = \relative c''' {
 }
 
 sevmezseSeni = \relative c''' {
-  \Soz g8. \Mel a16 \Son a8 \Mel bfc \Son c \Mel bfc16 a \Son g8 \Mel fb16 e \Son c'4. \Mel bfc32 a bfc16 \Son |
-  c8 \Mel bfc32 a bfc16 c8. bfc16 \Son d4 c8 \Mel bfc \Son c16 \Mel bfc a4. \Son |
-  a8 \Mel bfc bfc d \Son c16 \Mel bfc a g \Son fb \Mel e d8 \Son a' \Mel bfc4 a16 g |
+  \soz g8. \mel a16 \son a8 \mel bfc \son c \mel bfc16 a \son g8 \mel fb16 e \son c'4. \mel bfc32 a bfc16 \son |
+  c8 \mel bfc32 a bfc16 c8. bfc16 \son d4 c8 \mel bfc \son c16 \mel bfc a4. \son |
+  a8 \mel bfc bfc d \son c16 \mel bfc a g \son fb \mel e d8 \son a' \mel bfc4 a16 g |
   % Source page 2
-  g8 a4 g16 fb fb8. e16 g8 fb16 e \Son e2 |
+  g8 a4 g16 fb fb8. e16 g8 fb16 e \son e2 |
   % No words here in the source, but no "saz" either.
-  \Mel a16 bfc8 a32 g a16 bfc bfc c a g g a g fb32 e fb16 g e2 \Son |
+  \mel a16 bfc8 a32 g a16 bfc bfc c a g g a g fb32 e fb16 g e2 \son |
 }
 
-araNagme = \relative c''' {
+aranagme = \relative c''' {
   \mark \markup \small "Aranağme"
   % The source opens a repeat here, but never closes it.
   \bar ".|:-|"
-  \Mel g16 fb g8 e d16 e d8 c16 d bfc8 a16 c bfc4. fb'8 |
+  \mel g16 fb g8 e d16 e d8 c16 d bfc8 a16 c bfc4. fb'8 |
   \Triplet { g8 fb e } a4 \Triplet { g8 fb e } fb g e2 |
   \Triplet { d8 e fb } \Triplet { g fb g } \Triplet { a g a } \Triplet { c bfc a } \Triplet { g fb e } d4 |
-  c16 d e d e c8. d16 bfc8. c8 d16 e e d c bfc a4 \Son |
+  c16 d e d e c8. d16 bfc8. c8 d16 e e d c bfc a4 \son |
 }
 
-BarlinesForm = { }
+barlinesForm = { }
 
-TheBreaks = {
+breaksForm = {
   % zevkimHevesim
   s4*6*2 \break
   s4*6*2 \break
@@ -82,22 +82,22 @@ TheBreaks = {
   s4*6*2 \break
   s4*6*2 \break
   s4*6 \break
-  % araNagme
+  % aranagme
   s4*6*2 \break
   s4*6*2
 }
 
-MelodyForm = {
+melodyForm = {
   \SenginSemai
   \key a \huseyni
   \zevkimHevesim \bar "||"
   \acSineni \bar "||"
   \sevmezseSeni
-  \araNagme \bar "||"
+  \aranagme \bar "||"
 }
 
-LyricsOne = {
-  \new Lyrics \lyricsto "MelodyForm" {
+verseOne = {
+  \new Lyrics \lyricsto "melodyForm" {
     % zevkimHevesim
     Zev -- kim he -- ve -- sim __ hep __ sen __ i -- le pür __ e -- lem __ ol -- sun
     % acSineni
@@ -107,11 +107,7 @@ LyricsOne = {
   }
 }
 
-LyricsTwo = {\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-LyricsThree = {\new Lyrics \lyricsto "MelodyForm" { _ }}
-
-LyricsPrint = \markuplist {
+poem = \markuplist {
   \vspace #1
   \line {
     \column {
@@ -157,18 +153,18 @@ LyricsPrint = \markuplist {
   \score {
     <<
       \new Staff <<
-        \new Voice = "BarlinesForm" <<
-          \BarlinesForm
+        \new Voice = "barlinesForm" <<
+          \barlinesForm
         >>
-        \new Voice = "BreaksForm" <<
-          \TheBreaks
+        \new Voice = "breaksForm" <<
+          \breaksForm
         >>
-        \new Voice = "MelodyForm" \transpose d d <<
-          \StaffOverides \MelodyForm
+        \new Voice = "melodyForm" \transpose d d <<
+          \StaffOverrides \melodyForm
         >>
-        \LyricsOne \LyricsTwo \LyricsThree
+        \verseOne
       >>
-      %\new DrumStaff << \kudumstaff \UsulForm >>
+      %\new DrumStaff << \kudumStaff \UsulForm >>
     >>
     \layout {
       \context {
@@ -178,7 +174,7 @@ LyricsPrint = \markuplist {
       }
     }
   }
-  \LyricsPrint
+  \poem
 }
 
 %%%%%%%%%%%%%%%%%%%%% END %%%%%%%%%%%%%%%%%%%%%%%
