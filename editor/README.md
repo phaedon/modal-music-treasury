@@ -36,6 +36,9 @@ the website has, in the same order as in `NAME.staves.json`. For a pull request 
 neumes, it says that the PDF is from another version, and a new piece only has one once it's merged.
 `serve.py` prints that PDF with Bazel, from the files that are checked out.
 
+Readers can close either strip, and the browser remembers that. The strips always have the height of their
+highest staff, so that they never grow over the note under the mouse.
+
 To add the marks to another score, you need
 [uv](https://docs.astral.sh/uv/getting-started/installation/):
 
