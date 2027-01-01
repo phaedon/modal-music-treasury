@@ -12,6 +12,7 @@ import {
   readNotes,
   readPassage,
   readQuestions,
+  readSourceStaves,
   removeQuestion,
   replacePassage,
   setAccidental,
@@ -247,6 +248,27 @@ test('a correction can answer questions, but not ask or change them', () => {
   ])
     assert.equal(change(pair), false, pair.join(' -> '))
   assert.equal(onlyCorrections(answer(text).text, text), false)
+})
+
+test('finds the staff of the source that a note is on', () => {
+  const text = `% \\sourceStaff "9.9"
+one = { \\sourceStaff "1.1" c4 d | \\sourceStaff "1.2" e f }
+two = { g a }
+three = { \\sourceStaff "1.2" b c' \\sourceStaff "none" r4 }`
+  const place = (note) => text.indexOf(note, text.indexOf('one'))
+  const notes = ['c4', 'd |', 'e f', 'f }', 'g a', 'a }', "b c'", "c' ", 'r4'].map(place)
+  const staves = readSourceStaves(text, [...notes].reverse())
+  assert.deepEqual(
+    notes.map((note) => staves.get(note)?.staff),
+    ['1.1', '1.1', '1.2', '1.2', undefined, undefined, '1.2', '1.2', 'none'],
+  )
+  assert.deepEqual(
+    notes.slice(2, 8).map((note) => staves.get(note)?.along),
+    [0, 1 / 3, undefined, undefined, 2 / 3, 1],
+  )
+  // The mark moves with the music.
+  const longer = text.replace('c4', "c8 c d'2 e, f g")
+  assert.equal(readSourceStaves(longer, [longer.indexOf('e f }')]).get(longer.indexOf('e f }')).staff, '1.2')
 })
 
 test('knows whether there are lyrics', () => {

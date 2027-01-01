@@ -8,6 +8,7 @@ import {
   readNotes,
   readPassage,
   readQuestions,
+  readSourceStaves,
   removeQuestion,
   replacePassage,
   setAccidental,
@@ -35,6 +36,8 @@ let undos = []
 let heads = [] // the note heads and rests on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
 let asked = [] // for each question in the source: its { order, bars } on the page, if known
+let scan // the source of this score, if we have it: its `folder`, `pages` and `staves`
+let pointed // the note under the mouse, which the source shows instead of the selection
 let engraving = false
 let engraved // the text of the page that LilyPond drew last
 let running // stops LilyPond
@@ -178,6 +181,7 @@ function showSelection() {
     for (const element of head.elements)
       element.classList.toggle('selected', head.place >= first && head.place <= last)
   const note = state.selected === undefined ? undefined : selectedNote()
+  showSource()
   showAccidentals(note)
   for (const button of document.querySelectorAll('[data-key]'))
     button.disabled = state.selected === undefined || (/Up|Down/.test(button.dataset.key) && !note)
@@ -193,6 +197,76 @@ function showSelection() {
     : note.step === undefined
       ? `Selected: ${note.name}. This prototype can’t move it.`
       : `Selected: ${note.name}, ${line}`
+}
+
+/**
+ * Show the staves of the source that the selected notes, or the one under the mouse, come from. Where
+ * on a staff they are is only an estimate.
+ */
+function showSource() {
+  const [first, last] = pointed === undefined ? range() : [pointed, pointed]
+  $('source').hidden = !scan
+  if (!scan) return
+  const found = new Map() // by staff: how far along it the first and last notes are
+  for (const [place, { staff, along }] of readSourceStaves(state.text, state.places)) {
+    if (place < first || place > last) continue
+    const [from, to] = found.get(staff) ?? [along, along]
+    found.set(staff, [Math.min(from, along), Math.max(to, along)])
+  }
+  const key = JSON.stringify([...found])
+  if ($('source').dataset.shown === key) return
+  $('source').dataset.shown = key
+  $('source').replaceChildren(...[...found].flatMap(([staff, span]) => sourceStaff(staff, span)))
+  if (!found.size) {
+    const hint = document.createElement('p')
+    hint.textContent =
+      first >= 0 ? 'No place in the source is marked for this note.' : 'Point at a note to see it in the source.'
+    $('source').append(hint)
+  }
+}
+
+function sourceStaff(staff, [from, to]) {
+  const label = document.createElement('p')
+  const box = scan.staves[staff]
+  if (!box) {
+    label.textContent = staff === 'none' ? 'These notes aren’t in the source.' : `We don’t know where staff ${staff} is.`
+    return [label]
+  }
+  const [page, number] = staff.split('.')
+  const url = `${scan.folder}/${page}.webp`
+  const link = document.createElement('a')
+  Object.assign(link, { href: url, target: '_blank', textContent: 'Whole page' })
+  label.append(`Source page ${page}, staff ${number}`, link)
+
+  // The staff with everything up to the ones above and below it, such as words and high notes.
+  const [width, height] = scan.pages[page]
+  const [left, top, right, bottom] = box
+  const above = scan.staves[`${page}.${number - 1}`]?.[3] ?? top - 1.2 * (bottom - top)
+  const below = scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? bottom + 1.2 * (bottom - top)
+  const edges = Object.entries(scan.staves).filter(([name]) => name.startsWith(`${page}.`)).map(([, b]) => b)
+  const west = Math.max(0, Math.min(...edges.map((b) => b[0])) - 0.03)
+  const east = Math.min(1, Math.max(...edges.map((b) => b[2])) + 0.03)
+  const strip = document.createElement('div')
+  strip.className = 'staff'
+  strip.style.aspectRatio = `${(east - west) * width} / ${(below - above) * height}`
+  strip.style.backgroundImage = `url("${url}")`
+  strip.style.backgroundSize = `${100 / (east - west)}% auto`
+  strip.style.backgroundPosition = `${(100 * west) / (1 - (east - west))}% ${(100 * above) / (1 - (below - above))}%`
+  const here = document.createElement('div')
+  here.className = 'here'
+  const margin = 0.03
+  const x = (along) => (left + along * (right - left) - west) / (east - west)
+  here.style.left = `${100 * Math.max(0, x(from) - margin)}%`
+  here.style.right = `${100 * Math.max(0, 1 - x(to) - margin)}%`
+  strip.append(here)
+  return [label, strip]
+}
+
+/** The source of a score, if this server has it. See tools/read_source.py. */
+async function loadSource(path) {
+  const folder = `sources/${path.split('/')[1].replace(/\.ly$/, '')}`
+  const response = await fetch(`${folder}/staves.json`, { cache: 'no-cache' })
+  return response.ok ? { folder, ...(await response.json()) } : undefined
 }
 
 /** The buttons show the selected note's accidental. The highest is at the top, as on a staff. */
@@ -279,6 +353,7 @@ function showChanges() {
 
 function select(place, extend = false) {
   closeReplace()
+  pointed = undefined
   const anchor = extend && place !== undefined ? (state.anchor ?? place) : place
   state = { ...state, anchor, selected: place }
   showSelection()
@@ -311,6 +386,7 @@ function alter(suffix) {
 
 function apply(change) {
   // Notes that the change removes have no new place, and it can add others.
+  pointed = undefined
   const kept = state.places.filter((place) => change.moved(place) !== undefined)
   undos.push({ state, back: new Map(kept.map((place) => [change.moved(place), place])) })
   const added = change.added ?? []
@@ -337,6 +413,7 @@ function undo() {
   if (!undos.length) return
   closeReplace()
   const previous = undos.pop()
+  pointed = undefined
   // The heads move back when LilyPond has redrawn the page.
   for (const head of heads) head.place = previous.back.get(head.place)
   state = previous.state
@@ -434,7 +511,8 @@ $('replace').addEventListener('keydown', (event) => {
 $('cancel').addEventListener('click', closeReplace)
 $('pages').addEventListener('scroll', () => passage && placeReplace())
 
-$('pages').addEventListener('click', (event) => {
+/** The note or rest nearest to the mouse. */
+function placeAt(event) {
   let best
   for (const head of heads) {
     if (head.place === undefined) continue
@@ -445,7 +523,26 @@ $('pages').addEventListener('click', (event) => {
     )
     if (distance < 24 && !(best?.distance <= distance)) best = { distance, place: head.place }
   }
-  select(best?.place, event.shiftKey)
+  return best?.place
+}
+
+$('pages').addEventListener('click', (event) => select(placeAt(event), event.shiftKey))
+
+// The source follows the mouse, and goes back to the selection when the mouse leaves the score.
+let pointing
+$('pages').addEventListener('pointermove', (event) => {
+  if (!scan || event.pointerType === 'touch') return
+  cancelAnimationFrame(pointing)
+  pointing = requestAnimationFrame(() => {
+    // Between notes, the last one stays, so that the strip doesn't flicker.
+    pointed = placeAt(event) ?? pointed
+    showSource()
+  })
+})
+$('pages').addEventListener('pointerleave', () => {
+  cancelAnimationFrame(pointing)
+  pointed = undefined
+  showSource()
 })
 
 document.addEventListener('keydown', (event) => {
@@ -678,6 +775,14 @@ async function openScore(path) {
     }
   }
   ;({ original, state, undos } = draft)
+  scan = undefined
+  pointed = undefined
+  delete $('source').dataset.shown
+  loadSource(path).then((found) => {
+    if (opening !== openings) return
+    scan = found
+    showSource()
+  })
   engraved = undefined
   heads = []
   keys = []

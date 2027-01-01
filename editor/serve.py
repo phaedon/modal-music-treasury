@@ -4,6 +4,10 @@
 The scores and the library come from GitHub, from main or from the branch of a pull request,
 and not from the files that are checked out. Corrections go to GitHub with the login of the gh
 command.
+
+Usage: serve.py [--here] [PORT]
+
+With --here, it shows the commit that is checked out instead, and sends nothing to GitHub.
 """
 
 import base64
@@ -25,6 +29,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPOSITORY = "phaedon/modal-music-treasury"
 BRANCH = "main"
 LARGEST_REQUEST = 1_000_000
+# Show the commit that is checked out, without asking GitHub, to try out a change to the editor or lib/.
+HERE = "--here" in sys.argv
 
 
 class Problem(Exception):
@@ -51,6 +57,8 @@ def files_at(commit):
 
 def latest(branch):
     """Download a branch, without changing the files that are checked out. Return its commit."""
+    if HERE:
+        return git("rev-parse", "HEAD").decode().strip()
     if not re.fullmatch(r"\w[\w./-]*", branch, re.ASCII) or ".." in branch:
         raise Problem("That isn’t the name of a branch.")
     tracking = f"refs/remotes/origin/{branch}"
@@ -167,7 +175,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         file = re.fullmatch(r"/editor/at/([0-9a-f]{40})/(.+)", address.path)
         try:
             if address.path == "/editor/versions.json":
-                versions = [{"branch": BRANCH, "changed": []}, *pull_requests()]
+                versions = [{"branch": BRANCH, "changed": []}, *([] if HERE else pull_requests())]
                 self.send_json(200, versions)
             elif address.path == "/editor/scores.json":
                 branch = urllib.parse.parse_qs(address.query).get("branch", [BRANCH])[0]
@@ -209,6 +217,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_json(400, {"problem": "The request can’t be read."})
             return
         try:
+            if HERE:
+                raise Problem("With --here, corrections don’t go to GitHub.")
             self.send_json(200, {"url": propose(*fields)})
         except Problem as problem:
             self.send_json(502, {"problem": str(problem)})
@@ -237,7 +247,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-port = int(sys.argv[1]) if len(sys.argv) > 1 else 8137
+ports = [int(argument) for argument in sys.argv[1:] if argument != "--here"]
+port = ports[0] if ports else 8137
 server = http.server.ThreadingHTTPServer(
     ("127.0.0.1", port), functools.partial(Handler, directory=ROOT)
 )
