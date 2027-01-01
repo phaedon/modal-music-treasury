@@ -85,21 +85,21 @@ haneFour = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 4 { \CifteDuyekBars }
+  \repeat unfold 4 { s4*16 }
 
-  \CifteDuyekBars \CifteDuyekBars
+  s4*16 s4*16
   % Three more endings, each in place of the last 4/4 of the teslim.
   \repeat unfold 3 { \partial 1 s1 }
 
-  \repeat unfold 4 { \CifteDuyekBars }
-  \repeat unfold 4 { \CifteDuyekBars }
-  \repeat unfold 4 { \CifteDuyekBars }
+  \repeat unfold 4 { s4*16 }
+  \repeat unfold 4 { s4*16 }
+  \repeat unfold 4 { s4*16 }
 }
 
 breaksForm = { }
 
 melodyForm = {
-  \CifteDuyek
+  \usul \CifteDuyek 16/4
   \key a \karcigar
   \haneOne \bar "||" \sectionBreak
   \teslim
@@ -117,7 +117,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \CifteDuyek
+  \usul \CifteDuyek 16/4
   \key a \karcigar
   \tempo 4=70
   \haneOne

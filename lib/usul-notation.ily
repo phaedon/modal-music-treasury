@@ -280,6 +280,10 @@ SofyanPattern = \usulPattern \drummode {
   kdl2^\DUUM kdh4_\TE kdh_\KE
 }
 
+SofyanVelvele = \usulPattern \drummode {
+  kdl4^\DUUM kdh8_\TE kdh_\KE kdh4_\TEEK kdh_\KAA
+}
+
 %% TurkAksagi - 5 beat cycle
 TurkAksagi = 2,2,1
 
@@ -288,12 +292,22 @@ TurkAksagiPattern = \usulPattern \drummode {
   kdh4_\TEEK kdh8_\TEK
 }
 
+TurkAksagiVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
+}
+
 %% YurukSemai - 6 beat cycle
 YurukSemai = 2,1,2,1
 
 YurukSemaiPattern = \usulPattern \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK
   kdl8^\DUM kdh4_\TEEK
+}
+
+YurukSemaiVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdh8_\TEK kdh_\KA
 }
 
 %% SenginSemai - 6 beat cycle
@@ -313,6 +327,18 @@ DevriHindiPattern = \usulPattern \drummode {
   kdh4_\TEEK
 }
 
+DevriHindiVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl8^\DU kdh_\ME
+  kdh8_\TEK kdh_\TEK
+}
+
+DevriHindiVelveleTwo = \usulPattern \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\TEK
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh8_\TEK kdh16_\TE kdh_\KE
+}
+
 %% DevriTuran - 7 beat cycle. If 7/16: 4+3; otherwise (7/8 ...): 2+2+2+1
 DevriTuran =
 #'(((7 . 16) . (4 3))
@@ -324,12 +350,23 @@ DevriTuranPattern = \usulPattern \drummode {
   kdh4._\TEEEK
 }
 
+DevriTuranVelvele = \usulPattern \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
+}
+
 %% Duyek - 8 beat cycle
 Duyek = 1,2,1,2,2
 
 DuyekPattern = \usulPattern \drummode {
   kdl8^\DUM kdh4_\TEEK kdh8_\TEK
   kdl4^\DUUM kdh_\TEEK
+}
+
+DuyekVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM kdh_\HEK kdh16_\TE kdh_\KE
 }
 
 %% AgirDuyek - 8 beat cycle
@@ -340,6 +377,11 @@ AgirDuyekPattern = \usulPattern \drummode {
   kdl2^\DUUM kdh_\TEEK
 }
 
+AgirDuyekVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+}
+
 %% Musemmen - 8 beat cycle
 Musemmen = 2,1,2,3
 
@@ -347,6 +389,12 @@ MusemmenPattern = \usulPattern \drummode {
   kdl4.^\DUUUM
   kdh4_\TEEK
   kdh4._\TEEEK
+}
+
+MusemmenVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdh8_\TEK kdh_\KA
+  kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
 }
 
 %% Aksak - 9 beat cycle. If 9/16: 2+2+2+3; otherwise (9/8 ...): 2+2+2+2+1
@@ -361,11 +409,46 @@ AksakPattern = \usulPattern \drummode {
   kdh4_\TEEK kdh8_\TEK
 }
 
+AksakVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh4_\TEK kdh16_\TE kdh_\KE
+}
+
 %% AgirAksak - 9 beat cycle
 AgirAksak = 1,1,1,1,1,1,1,1,1
 
 AgirAksakPattern = \usulPattern \drummode {
   \AksakPattern
+}
+
+AgirAksakPatternTwo = \usulPattern \drummode {
+  kdl2^\DUUM kdh_\TEEK
+  kdl2^\DUUM
+  kdh2_\TEEK kdh4_\TEK
+}
+
+AgirAksakVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh2_\TEK kdh8_\TE kdh_\KE
+}
+
+%% CifteSofyan - 9 beat cycle
+CifteSofyanPattern = \usulPattern \drummode {
+  kdl4^\DUUM
+  kdh4_\TEEK
+  kdl4^\DUUM
+  kdh4._\TEEEK
+}
+
+CifteSofyanVelvele = \usulPattern \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
 }
 
 %% Evfer - 9 beat cycle
@@ -378,6 +461,13 @@ EvferPattern = \usulPattern \drummode {
   kdh8_\TEK kdh4_\TEEK
 }
 
+EvferVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE
+  kdh8_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  kdh8_\TEK kdh4_\TEEK
+}
+
 %% RaksAksagi - 9 beat cycle
 RaksAksagi = 2,3,2,2
 
@@ -386,6 +476,13 @@ RaksAksagiPattern = \usulPattern \drummode {
   kdh4._\TEEEK
   kdl4^\DUUM
   kdh4_\TEEK
+}
+
+RaksAksagiVelvele = \usulPattern \drummode {
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh16_\TE kdh_\KE
+  kdl8^\DU kdh_\ME
+  kdh8_\TE kdh_\KE
 }
 
 %% Karsilama - 9 beat cycle
@@ -411,6 +508,13 @@ AksakSemaiPattern = \usulPattern \drummode {
   kdh4_\KAA
   kdl4^\DUUM
   kdh4_\TEEK kdh8_\TEK
+}
+
+AksakSemaiVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh16_\TE kdh_\KE kdh8_\TEK
+  kdh8_\KA kdh16_\TE kdh_\KE
+  kdl16^\DU kdh_\ME kdl8^\DUM
+  <kdl kdh>4_\HEEK kdh16_\TE kdh_\KE
 }
 
 %% AgirAksakSemai - 10 beat cycle
@@ -551,6 +655,13 @@ AyinDevriRevaniPattern = \usulPattern \drummode {
   kdh4_\TEEK kdh_\TEEK
 }
 
+AyinDevriRevaniVelvele = \usulPattern \drummode {
+  kdl8^\DUM kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdh_\TEK kdh_\KA
+  kdl16^\DU kdh_\ME kdl8^\DU kdh_\ME
+  kdh8_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
 %% DevriRevan - 14 beat cycle
 DevriRevan = 2,1,2,2,1,2,2,2
 
@@ -567,6 +678,90 @@ DevriKebirPattern = \usulPattern \drummode {
   kdh1_\TEK kdl2^\DUM
   kdh1_\TEK
   kdl4^\TE kdh_\KA kdl^\TE kdh_\KA
+}
+
+DevriKebirPatternTwo = \usulPattern \drummode {
+  kdl2^\DUM kdl^\DUM kdh_\TEK
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
+  kdh2_\TEK kdh_\TEK
+  kdh2_\TEK kdl^\DUM kdl^\DUM
+  kdh2_\TA <kdl kdh>_\HEK
+  kdl4^\TE kdh_\KA kdl^\TE kdh_\KA
+}
+
+DevriKebirVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK
+  kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+DevriKebirVelveleTwo = \usulPattern \drummode {
+  kdl4^\DUM kdh_\TEK kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM
+  <kdl kdh>2_\HEK <kdl kdh>_\HEK
+  <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+DevriKebirVelveleThree = \usulPattern \drummode {
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM
+  <kdl kdh>2_\TEK <kdl kdh>_\TEK
+  <kdl kdh>4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+DevriKebirVelveleFaisal = \usulPattern \drummode {
+  kdl4 kdh kdl kdl8 kdl kdh4 r
+  kdl4 kdh kdh kdl8 kdl
+  <kdl kdh>4 r <kdl kdh> r
+  <kdl kdh>4 r kdh kdh kdl r
+  kdh4 kdh kdl r
+  kdh4 r kdh kdh
+}
+
+%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+DevriKebirKantemir = \drummode {
+  kdl8 kdl kdh
+  kdl4
+  kdh4
+  kdh8 kdl kdl
+  kdh4
+  kdh16 kdh kdh kdh
+}
+
+%% MuzaafDevriKebir - two DevriKebir cycles. Printed as written, without \usulPattern,
+%% which would squeeze both cycles into one
+MuzaafDevriKebirVelvele = {
+  \DevriKebirVelvele
+  \drummode {
+    <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdh4_\TEK
+    kdh4_\KA kdh8_\TE kdh_\KE kdl4^\DU kdh_\ME
+    kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+    kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+    kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+    kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  }
+}
+
+MuzaafDevriKebirVelveleTwo = \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK
+  kdh8_\TE kdh_\KE kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdl4^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE kdh4_\TEK
+  kdh4_\KA kdh8_\TE kdh_\KE kdl4^\DU kdh_\ME
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
 }
 
 %% Raksan - 15 beat cycle
@@ -601,6 +796,18 @@ CifteDuyekPattern = \usulPattern \drummode {
   kdh2_\TEK kdl4^\TE kdh_\KE
 }
 
+CifteDuyekVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+}
+
+CifteDuyekVelveleTimucin = \usulPattern \drummode {
+  kdl4 kdl kdh8 kdh kdh kdh kdh4 kdh kdh kdh
+  kdl8 kdh kdl kdh kdh kdh kdh kdh kdh4 kdh kdh kdh
+}
+
 %% Fer - 16 beat cycle. Dotted barlines: 4+4+4+4
 Fer = #'((1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1))
 
@@ -621,6 +828,20 @@ FahtePattern = \usulPattern \drummode {
   kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
 }
 
+FahteVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdl8^\DU kdh_\ME kdl4^\DUM kdl^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TE kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+FahteVelveleTwo = \usulPattern \drummode {
+  kdl4^\DUM kdl^\DUM kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
 %% Cenber - 24 beat cycle. Dotted barlines: 4+4+6+6+4
 Cenber = #'((1 1 1 1) (1 1 1 1) (1 1 1 1 1 1) (1 1 1 1 1 1) (1 1 1 1))
 
@@ -630,6 +851,40 @@ CenberPattern = \usulPattern \drummode {
   kdh2_\TEK kdh_\TEK kdh_\TEK
   kdl2^\DUM kdh_\TEK <kdl kdh>_\HEK
   kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+CenberVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl8^\DU kdh_\ME kdl4^\DUM kdl^\DUM
+  kdh4_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+CenberVelveleTwo = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdh8_\TE kdh_\KE kdh_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdl^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+CenberVelveleThree = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE kdl^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+AgirCenberVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdl^\DUM kdl^\DUM <kdl kdh>_\HEK kdh8_\TE kdh_\KE
+  kdl4^\DUU kdh_\MEE kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEEK <kdl kdh>_\HEEK <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA kdh8_\TE kdh_\KE
+  kdl4^\DUU kdh_\MEE kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEEK <kdl kdh>_\HEEK <kdl kdh>4_\HEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
 }
 
 %% NimSakil - 24 beat cycle. Dotted barlines: 4+6+6+4+4
@@ -696,6 +951,28 @@ MuhammesPattern = \usulPattern \drummode {
   kdl4^\TE kdh_\KE kdl^\TE kdh_\KE
 }
 
+MuhammesVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdl4^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  <kdl kdh>2_\HEK <kdl kdh>_\HEK
+  <kdl kdh>4_\HEK kdh8_\TEK kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh_\TE kdh_\KE kdh_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+MuhammesVelveleTwo = \usulPattern \drummode {
+  kdl4 kdh8 kdh kdh4 kdh
+  kdl4 kdl8 kdl kdh4 kdh8 kdh
+  kdl4 kdh8 kdh kdl4 kdl8 kdl
+  kdh4 kdh8 kdh kdh4 kdh
+  kdl4 kdh8 kdh kdh4 kdh
+  kdh4 kdh kdl kdl8 kdl
+  kdh4 kdh8 kdh kdh4 kdh
+  kdh4 kdh kdh kdh
+}
+
 %% Hafif - 32 beat cycle. If 32/8: one dotted barline after 16; otherwise (32/4, 16/2 ...): 8 equal sections
 Hafif =
 #'(((32 . 8) . ((2 2 2 2 2 2 2 2) (2 2 2 2 2 2 2 2)))
@@ -712,6 +989,51 @@ HafifPattern = \usulPattern \drummode {
   kdh2_\TEK kdl4^\TE kdh_\KE
 }
 
+HafifPatternTwo = \usulPattern \drummode {
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdh2_\TEK
+  kdl2^\DUM kdl4^\TE kdh_\KE
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdl8^\TE kdh_\KE
+  kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
+  kdh4_\TA <kdl kdh>_\HEK kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+HafifVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl^\DU kdh_\ME kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DU kdh_\ME kdl8^\DU kdh_\ME kdl^\DU kdh_\ME
+  kdh8_\TE kdh_\KE kdh_\TE kdh_\KE <kdl kdh>4_\HEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+HafifVelveleTwo = \usulPattern \drummode {
+  kdl4 kdh8 kdh kdh4 kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdl4 kdl kdh kdh8 kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdl4 kdl kdh kdh8 kdh
+  kdl8 kdh kdl kdh kdh kdh kdh kdh
+  kdl8 kdh kdh kdh kdh4 kdh
+  kdh4 kdh kdh kdh
+}
+
+%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+HafifKantemir = \drummode {
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+  kdl8^\DUM kdh_\TEK kdh4_\TEEK
+  kdl4^\DUUM kdh8_\TE kdh_\KE
+  kdl8^\DUM kdl^\DUM kdh_\TEK kdh16_\TE kdh_\KE
+  kdl8^\DUM kdh_\TEK kdh16_\TE kdh_\KE kdl8^\DUM
+  kdh4_\TEEK kdh16_\TE kdh_\KE kdh_\TE kdh_\KE
+}
+
 %% Berefsan - 32 beat cycle. Dotted barlines: 6+6+4+4+4+4+4
 Berefsan = #'((2 2 2) (2 2 2) (2 2) (2 2) (2 2) (2 2) (2 2))
 
@@ -723,6 +1045,26 @@ BerefsanPattern = \usulPattern \drummode {
   kdl2^\DUM kdl^\TEK
   kdh2_\TA <kdl kdh>_\HEK
   kdl4^\TEK kdh_\KA kdl^\TEK kdh_\KA
+}
+
+BerefsanVelvele = \usulPattern \drummode {
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdl^\DUM kdh_\TEK kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdl4^\DUM kdh8_\TE kdh_\KE kdh4_\TEK kdh_\KA
+  kdl8^\DU kdh_\ME kdl4^\DUM kdh_\TEK kdh8_\TE kdh_\KE
+  kdh4_\TEK kdh_\KA kdh_\TEK kdh_\KA
+}
+
+BerefsanVelveleTimucin = \usulPattern \drummode {
+  kdl2 kdl kdh
+  kdh8 kdh kdh kdh kdh4 kdh kdh kdh
+  kdl4 kdh kdl8 kdh kdl kdh
+  kdh8 kdh kdh kdh
+  kdh4 kdh kdh kdh
+  <kdl kdh>2 <kdl kdh>4 kdh8 kdh
+  kdh4 kdh kdh kdh kdh kdh
 }
 
 %% Sakil - 48 beat cycle. Dotted barlines: 4+6+4+6+6+6+4+4+4+4
@@ -739,6 +1081,24 @@ SakilPattern = \usulPattern \drummode {
   kdl4^\DUM kdl^\DUM kdh_\TEK kdl8^\TE kdh_\KE
   kdl4^\DUM kdh_\TEK kdl8^\TE kdh_\KE kdl4^\DUM
   kdh4_\TA kdh_\HEK kdl8^\TE kdh_\KE kdl^\TE kdh_\KE
+}
+
+AgirSakilPattern = \usulPattern \drummode {
+  \SakilPattern
+}
+
+%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+SakilKantemir = \drummode {
+  kdl4 kdh8 kdh
+  kdl4 kdh8 kdh kdh kdh
+  kdl4 kdh8 kdh
+  kdl4 kdh kdh
+  kdl4 kdl kdh
+  kdl4 kdh kdh
+  kdl4 kdh8 kdh
+  kdl8 kdl kdh kdh16 kdh
+  kdl8 kdh kdh16 kdh kdl8
+  kdh4 kdh16 kdh kdh kdh
 }
 
 %% Havi - 64 beat cycle. Dotted barlines: 4+4+6+6, then 4 eleven times
@@ -771,3 +1131,28 @@ DarbiFetih =
    (1 1 1 1 1 1) (1 1 1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1 1 1)
    (1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1)
    (1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1))
+
+%% Zencir - 120 beat cycle: CifteDuyek, Fahte, Cenber, DevriKebir and Berefsan in turn, a line for
+%% each. Dotted barlines where theirs are, and between them
+Zencir =
+#'((1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1)
+   (1 1 1 1) (1 1 1 1 1 1) (1 1 1 1 1 1) (1 1 1 1)
+   (1 1 1 1) (1 1 1 1) (1 1 1 1 1 1) (1 1 1 1 1 1) (1 1 1 1)
+   (1 1 1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1 1 1) (1 1 1 1) (1 1 1 1)
+   (1 1 1 1 1 1) (1 1 1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1) (1 1 1 1))
+
+ZencirVelvele = \usulPattern {
+  \CifteDuyekVelvele
+  \FahteVelvele
+  \CenberVelvele
+  \DevriKebirVelvele
+  \BerefsanVelvele
+}
+
+ZencirVelveleTwo = \usulPattern {
+  \CifteDuyekVelveleTimucin
+  \FahteVelveleTwo
+  \CenberVelveleTwo
+  \DevriKebirVelveleThree
+  \BerefsanVelveleTimucin
+}

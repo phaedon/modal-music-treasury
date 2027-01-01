@@ -61,11 +61,7 @@ haneFour = \relative c'' {
 }
 
 barlinesForm = {
-  % 4 6 4 6 6 6 4 4 4 4
-  \repeat unfold 8 {
-    s1 \dottedLine s1. \dottedLine s1 \dottedLine s1. \dottedLine s1. \dottedLine
-    s1. \dottedLine s1 \dottedLine s1 \dottedLine s1 \dottedLine s1
-  }
+  \repeat unfold 8 { s4*48 }
 }
 
 % Each bar takes three lines: 4+6+4, 6+6+6 and 4+4+4+4.
@@ -77,7 +73,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Sakil
+  \usul \Sakil 48/4
   \key bfc \segah
   \haneOne \bar "||" \sectionBreak
   \haneTwo \bar "||" \sectionBreak
@@ -90,7 +86,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \Sakil
+  \usul \Sakil 48/4
   \key bfc \segah
   \haneOne
   \haneTwo

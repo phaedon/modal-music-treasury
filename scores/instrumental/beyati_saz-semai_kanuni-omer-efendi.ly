@@ -71,13 +71,13 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key a \beyati
   \haneOne \bar ".|:-||" \break
   \teslim \bar "|." \break
   \haneTwo \bar "||" \break
   \haneThree \bar ".|:-||" \break
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \haneFour \bar "||"
 }
 

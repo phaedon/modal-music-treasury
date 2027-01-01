@@ -64,12 +64,12 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key bfc \segah
   \haneOne \bar ".|:-||" \break
   \teslim \bar "|." \break
   \haneTwo \bar "||" \break
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \haneThree \bar "||"
 }
 

@@ -131,19 +131,19 @@ sonMujdeler = \relative c'' {
 
 barlinesForm = {
   % yineBezmi
-  \repeat unfold 12 { \AksakBars }
+  \repeat unfold 12 { s8*9 }
   % bulbulAsufte
-  \repeat unfold 12 { \AksakBars }
+  \repeat unfold 12 { s8*9 }
   % cikipIkbal
-  \repeat unfold 17 { \AksakBars }
+  \repeat unfold 17 { s8*9 }
   % gazel
-  \repeat unfold 5 { \AksakBars }
+  \repeat unfold 5 { s8*9 }
   % ahMujdeler
-  \repeat unfold 8 { \AksakBars }
+  \repeat unfold 8 { s8*9 }
   % neyUSantur
-  \repeat unfold 15 { \AksakBars }
+  \repeat unfold 15 { s8*9 }
   % sonMujdeler
-  \repeat unfold 8 { \AksakBars }
+  \repeat unfold 8 { s8*9 }
 }
 
 breaksForm = {
@@ -169,7 +169,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Aksak
+  \usul \Aksak 9/8
   \key a \isfahan
   \yineBezmi \sectionBreak
   \bulbulAsufte \sectionBreak

@@ -63,13 +63,13 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key g \kurdilihicazkar
   \haneOne \bar "||" \sectionBreak
   \teslim \bar "|." \sectionBreak
   \haneTwo \bar "||" \sectionBreak
   \haneThree \bar "||" \sectionBreak \pageBreak
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \haneFour \bar "||"
 }
 
@@ -79,7 +79,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key g \kurdilihicazkar
   \tempo 4=60
   \haneOne
@@ -89,11 +89,11 @@ melodyFormMidi = {
   \haneThree
   \teslim
 
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \tempo 4=70
   \haneFour
 
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \tempo 4=60
   \teslim
 }

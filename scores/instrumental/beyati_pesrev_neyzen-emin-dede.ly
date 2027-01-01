@@ -68,13 +68,13 @@ haneFour = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 9 { \DevriKebirBars }
+  \repeat unfold 9 { s4*28 }
 }
 
 breaksForm = { }
 
 melodyForm = {
-  \DevriKebir
+  \usul \DevriKebir 28/4
   \key a \beyati
   \haneOne \bar "||" \sectionBreak
   \teslim \bar "|." \sectionBreak
@@ -88,7 +88,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \DevriKebir
+  \usul \DevriKebir 28/4
   \key a \beyati
   \tempo 4=60
   \haneOne

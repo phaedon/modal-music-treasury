@@ -38,7 +38,7 @@ haneFour = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 4 \DevriKebirFourteenOneBars
+  \repeat unfold 4 { s1*14 }
 }
 
 breaksForm = {
@@ -47,7 +47,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \DevriKebirFourteenOne
+  \usul \DevriKebir 14/1
   \key f \acemasiran
   \haneOne \bar "||"
   \haneTwo \bar "||"
@@ -95,8 +95,8 @@ usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \usulKantemir }
-      \new DrumStaff { \kudumStaff \MuzaafDevriKebirVelveleTwo }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulKantemir }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \MuzaafDevriKebirVelveleTwo }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

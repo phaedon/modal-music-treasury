@@ -202,7 +202,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \NimSofyan \quarterBeams
+  \usul \NimSofyan 2/4
   \key g \suznak
   \repeat volta 2 { \sectionOne }
   \repeat volta 2 { \sectionTwo }

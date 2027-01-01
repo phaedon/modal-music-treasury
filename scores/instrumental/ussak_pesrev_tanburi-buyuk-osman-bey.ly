@@ -102,7 +102,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \NimSofyan
+  \usul \NimSofyan 2/4
   \key a \ussak
   \repeat volta 2 { \haneOne }
   \alternative {

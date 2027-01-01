@@ -72,7 +72,7 @@ class Library:
 
     TOKEN = re.compile(
         r"""\s*(?:
-          (?P<skip>\\drummode\b|[{}])
+          (?P<skip>\\usulPattern\b|\\drummode\b|[{}])
         | \\(?P<name>\w+)
         | (?P<note>kdl|kdh|<\s*kd[lh]\s+kd[lh]\s*>)(?P<length>\d+\.?)?[_^]\\(?P<syllable>[A-Z]+)
         )""",
@@ -85,7 +85,7 @@ class Library:
         self.syllables = dict(re.findall(r'^([A-Z]+) = \\syllable "([^"]+)"', self.text, re.M))
 
     def block(self, name):
-        match = re.search(rf"^{name} = (?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
+        match = re.search(rf"^{name} = (?:\\usulPattern )?(?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
         return match[1] if match else sys.exit(f"{name} isn't in usul-notation.ily")
 
     def strokes(self, name):
@@ -123,6 +123,12 @@ def read(path):
         for label, variable in patterns.items():
             strokes = [(length * unit, *rest) for length, *rest in library.strokes(variable)]
             total = sum(s[0] for s in strokes)
+            # Like \usulPattern, double or halve the note values until they fit the time signature.
+            scale = Fraction(beats) / total
+            # Only a power of two has a single 1 in binary.
+            if bin(scale.numerator).count("1") == bin(scale.denominator).count("1") == 1:
+                strokes = [(length * scale, *rest) for length, *rest in strokes]
+                total = beats
             if total != beats:
                 sys.exit(f"{variable} lasts {total} beats, but {name} is {time}")
             found.append({"label": label, "file": variable, "strokes": strokes})

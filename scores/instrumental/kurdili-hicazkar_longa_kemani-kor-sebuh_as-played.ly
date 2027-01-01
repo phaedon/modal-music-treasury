@@ -87,7 +87,7 @@ barlinesForm = { }
 breaksForm = { }
 
 melodyForm = {
-  \Sofyan
+  \usul \Sofyan 4/4
   \key g \kurdilihicazkar
   \repeat volta 2 { \melodyOne } \sectionBreak
   \melodyTwo  \sectionBreak
@@ -103,7 +103,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \Sofyan
+  \usul \Sofyan 4/4
   \key g \kurdilihicazkar
   \tempo 4=50
   \melodyOne

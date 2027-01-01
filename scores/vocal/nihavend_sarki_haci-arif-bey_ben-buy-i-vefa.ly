@@ -151,7 +151,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \TurkAksagi
+  \usul \TurkAksagi 5/8
   \key g \nihavend
   \benBuyiVefa \sectionBreak
   \aldimBoyumun \sectionBreak

@@ -162,7 +162,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \NimSofyan
+  \usul \NimSofyan 2/4
   \key a \saba
   \sectionOne \sectionBreak
   \sectionTwo \sectionBreak

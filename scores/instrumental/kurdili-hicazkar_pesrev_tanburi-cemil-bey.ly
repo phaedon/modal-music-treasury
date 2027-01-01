@@ -81,9 +81,9 @@ haneFour = \relative c'' {
 lastCell = { \set Timing.measurePosition = #(ly:make-moment 28 4) }
 
 barlinesForm = {
-  \repeat unfold 3 \MuhammesBars
+  \repeat unfold 3 { s4*32 }
   s1*3
-  \repeat unfold 6 \MuhammesBars
+  \repeat unfold 6 { s4*32 }
 }
 
 % Each bar takes three lines: 3, 3 and 2 of the usul's eight groups of 4/4.
@@ -98,7 +98,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Muhammes
+  \usul \Muhammes 32/4
   \key g \kurdilihicazkar
   \haneOne \bar ".|:-||" \sectionBreak
   \teslim
@@ -117,7 +117,7 @@ usulCreate = {
 }
 
 melodyFormMidi = {
-  \Muhammes
+  \usul \Muhammes 32/4
   \key g \kurdilihicazkar
   \haneOne
   \teslim

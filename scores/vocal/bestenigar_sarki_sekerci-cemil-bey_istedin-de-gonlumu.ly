@@ -121,7 +121,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Curcuna
+  \usul \Curcuna 10/8
   \key fb \bestenigar
   \istedinDe \sectionBreak
   \sectionTwo \sectionBreak

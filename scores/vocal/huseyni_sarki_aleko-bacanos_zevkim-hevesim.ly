@@ -87,7 +87,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \key a \huseyni
   \zevkimHevesim \bar "||"
   \acSineni \bar "||"

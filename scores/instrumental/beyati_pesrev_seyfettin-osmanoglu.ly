@@ -45,7 +45,7 @@ haneFour = \relative c' {
 }
 
 barlinesForm = {
-  \repeat unfold 10 \HafifTwoBars
+  \repeat unfold 10 { s2*16 }
 }
 
 breaksForm = {
@@ -54,7 +54,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \HafifTwo
+  \usul \Hafif 16/2
   \key a \beyati
   \haneOne \bar "||"
   \teslim \bar "|."
@@ -103,8 +103,8 @@ usulKantemir = { \shiftDurations #-1 #0 \HafifKantemir }
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \noSyllables \usulKantemir }
-      \new DrumStaff { \kudumStaff \noSyllables \HafifVelveleTwo }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \noSyllables \usulKantemir }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \noSyllables \HafifVelveleTwo }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

@@ -66,107 +66,123 @@
       (extract-named-music music '(SkipEvent SkipMusic BarEvent)))
      (reverse found)))
 
+% Where each of the groups ends, in whole notes, for groups counted in some beat.
+#(define (group-ends beat groups)
+   (let loop ((now 0) (groups groups) (ends '()))
+     (if (null? groups)
+         (reverse ends)
+         (let ((end (+ now (* beat (car groups)))))
+           (loop end (cdr groups) (cons end ends))))))
+
 %%%%%%%%%% Every usul
 
-% All the music that usul-notation.ily defines, by name.
+% Everything that usul-notation.ily defines under a name with a capital, by name.
 #(define library
    (let ((found '()))
      (module-for-each
       (lambda (name variable)
-        (if (and (variable-bound? variable) (ly:music? (variable-ref variable)))
-            (set! found (acons (symbol->string name) (variable-ref variable) found))))
+        (let ((name (symbol->string name)))
+          (if (and (variable-bound? variable) (char-upper-case? (string-ref name 0)))
+              (set! found (acons name (variable-ref variable) found)))))
       (current-module))
      (sort found (lambda (a b) (string<? (car a) (car b))))))
 
-% The names with a time signature: the usuls.
+% The names that \usul takes.
 #(define usuls
-   (filter (lambda (entry) (time-signature (cdr entry))) library))
+   (filter (lambda (entry) (and (pair? (cdr entry)) (usul-pattern? (cdr entry)))) library))
 
-% How long a bar of the usul can be. Remel is 28/2 and RemelFour is 28/4, and a pattern can be
-% for either of them.
-#(define (usul-lengths usul)
+% How many beats a grouping has, with or without inner parentheses.
+#(define (beats grouping)
+   (apply + (if (pair? (car grouping)) (apply append grouping) grouping)))
+
+% The time signatures to test an usul in: each that it has a grouping for, and its own number of
+% beats in quarters and eighths.
+#(define (times usul)
+   (define (plain grouping) (list (cons (beats grouping) 4) (cons (beats grouping) 8)))
+   (if (optionally-grouped-beat-structure? usul)
+       (plain usul)
+       (append-map
+        (lambda (version)
+          (if (eq? 'else (car version)) (plain (cdr version)) (list (car version))))
+        usul)))
+
+% A pattern made with \usulPattern is a function, which fits it to the last \usul.
+#(define (pattern-music pattern)
+   (if (ly:music? pattern) pattern #{ #(pattern) #}))
+
+#(define (power-of-two? x)
+   (cond ((= x 1) #t)
+         ((> x 1) (and (integer? x) (even? x) (power-of-two? (/ x 2))))
+         (else (and (positive? x) (power-of-two? (/ x))))))
+
+% These have no grouping of their own. They're patterns for another usul.
+#(define same-usul '(("AgirCenber" . "Cenber") ("AgirSakil" . "Sakil") ("CifteSofyan" . "Aksak")))
+
+% The patterns of those kinds, each with its usul: DevriKebirVelveleTwo is for DevriKebir.
+#(define (patterns kinds)
    (filter-map
-    (lambda (ending)
-      (let ((music (assoc-ref usuls (string-append usul ending))))
-        (and music (bar-length (time-signature music)))))
-    '("" "Four" "Eight")))
-
-% Tests how long each pattern of those kinds is. DevriKebirVelveleTwo is for DevriKebir. The
-% patterns can be in note values that are as many times shorter as one of the divisors.
-#(define (test-pattern-lengths kinds divisors)
-   (for-each
     (lambda (entry)
       (let* ((name (car entry))
              (end (any (lambda (kind) (string-contains name kind)) kinds))
              (usul (and end (string-take name end))))
-        ; Çifte Sofyan has no time signature here.
-        (when (and usul (not (string=? usul "CifteSofyan")))
-          ; The time signature is 28/4, but the patterns last 56/4, as the usul page says.
-          (when (string=? usul "MuzaafDevriKebir") (test-expect-fail 1))
-          (let ((length (music-length (cdr entry)))
-                (allowed (append-map
-                          (lambda (whole) (map (lambda (divisor) (/ whole divisor)) divisors))
-                          (usul-lengths usul))))
-            ; When it's wrong, this shows every length that would be right.
-            (test-equal name (if (memv length allowed) length allowed) length)))))
+        (and usul (list name (cdr entry) (or (assoc-ref same-usul usul) usul)))))
     library))
-
-% Where the beams of an usul can end, in whole notes, for one bar. LilyPond starts
-% beatStructure again when it's shorter than the bar.
-#(define (beam-ends usul)
-   (let* ((time (time-signature usul))
-          (beat (setting usul 'beatBase (/ 1 (cdr time)))))
-     (let loop ((ends '(0)) (beats (apply circular-list (setting usul 'beatStructure '(1)))))
-       (if (>= (first ends) (bar-length time))
-           (reverse ends)
-           (loop (cons (+ (first ends) (* beat (car beats))) ends) (cdr beats))))))
 
 #(test-begin "usuls")
 
 % Otherwise a change in LilyPond could leave nothing to test, and everything would pass.
 #(test-assert "there are usuls to test" (> (length usuls) 50))
+#(test-assert "there are patterns to test" (> (length (patterns '("Pattern" "Velvele"))) 80))
 
-#(test-group "a beam can end where the bar does"
-   (for-each
-    (lambda (entry)
-      (test-equal (car entry)
-        (bar-length (time-signature (cdr entry)))
-        (last (beam-ends (cdr entry)))))
-    usuls))
-
-#(test-group "\\beamGroups fills the bar"
-   (for-each
-    (lambda (entry)
-      (let ((exceptions (setting (cdr entry) 'beamExceptions '())))
-        (when (pair? exceptions)
-          (for-each
-           (lambda (groups)
-             (test-equal (car entry)
-               (bar-length (time-signature (cdr entry)))
-               (* (bar-length (car groups)) (apply + (cdr groups)))))
-           (assq-ref exceptions 'end)))))
-    usuls))
-
-% Darbeyn changes its time signature in the middle.
 #(for-each
   (lambda (entry)
-    (let ((name (car entry))
-          (bars (assoc-ref library (string-append (car entry) "Bars"))))
-      (when (and bars (not (string=? name "Darbeyn")))
-        (test-group name
-          (test-equal "Bars is as long as the time signature"
-            (bar-length (time-signature (cdr entry)))
-            (music-length bars))
-          (test-equal "dotted barlines where no beam can end"
-            '()
-            (lset-difference = (dotted-barlines bars) (beam-ends (cdr entry))))))))
+    (for-each
+     (lambda (time)
+       (let* ((music #{ \usul $(cdr entry) $time #})
+              (beat (setting music 'beatBase #f))
+              (ends (group-ends beat (setting music 'beatStructure '())))
+              (sections (group-ends beat (setting music 'submeasureStructure '()))))
+         (test-group (format #f "~a ~a/~a" (car entry) (car time) (cdr time))
+           (test-equal "has that time signature" time (time-signature music))
+           (test-equal "a beam can end where the bar does" (bar-length time) (last ends))
+           (test-equal "the last section ends where the bar does" (bar-length time) (last sections))
+           (test-equal "dotted barlines only where a beam can end"
+             '() (lset-difference = sections ends)))))
+     (times (cdr entry))))
   usuls)
 
+% In the usul's own number of beats, as quarters and eighths. Muzaaf Devr-i Kebîr has no grouping
+% here, and is two bars of Devr-i Kebîr. See below.
 #(test-group "a pattern lasts one bar"
-   (test-pattern-lengths '("Pattern" "Velvele") '(1)))
+   (for-each
+    (lambda (entry)
+      (let ((usul (assoc-ref usuls (third entry))))
+        (unless (string=? (third entry) "MuzaafDevriKebir")
+          (test-assert (string-append (first entry) " has an usul") usul)
+          (for-each
+           (lambda (time)
+             #{ \usul $usul $time #}
+             (test-equal (format #f "~a in ~a/~a" (first entry) (car time) (cdr time))
+               (bar-length time) (music-length (pattern-music (second entry)))))
+           (times usul)))))
+    (patterns '("Pattern" "Velvele"))))
 
-#(test-group "a pattern of Kantemir's lasts one bar, half or a quarter"
-   (test-pattern-lengths '("Kantemir") '(1 2 4)))
+#(test-group "a pattern for more than one cycle"
+   (for-each
+    (lambda (entry)
+      (test-equal (first entry) 56/4
+        (music-length (pattern-music (second entry)))))
+    (filter (lambda (entry) (string=? (third entry) "MuzaafDevriKebir"))
+            (patterns '("Velvele")))))
+
+#(test-group "a pattern of Kantemir's fits the usul in other note values"
+   (for-each
+    (lambda (entry)
+      (let ((usul (assoc-ref usuls (third entry))))
+        (test-assert (first entry)
+          (power-of-two? (/ (music-length (pattern-music (second entry)))
+                            (bar-length (last (times usul))))))))
+    (patterns '("Kantemir"))))
 
 #(test-end "usuls")
 

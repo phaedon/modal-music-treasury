@@ -126,7 +126,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \YurukSemai
+  \usul \YurukSemai 6/8
   \key fb \ferahnak
   \zemin \bar "||" \sectionBreak
   \nakarat \bar "||" \sectionBreak

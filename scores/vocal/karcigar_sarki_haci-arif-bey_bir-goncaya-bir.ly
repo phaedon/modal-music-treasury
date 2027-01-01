@@ -86,7 +86,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \SenginSemai
+  \usul \SenginSemai 6/4
   \key a \karcigar
   \birGoncaya \sectionBreak
   \derdiIki \sectionBreak
