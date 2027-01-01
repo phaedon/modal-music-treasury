@@ -36,7 +36,9 @@ let undos = []
 let heads = [] // the note heads and rests on the page: { place, elements, accidentals, space, when }
 let keys = [] // key signatures, in order: { when, names }
 let asked = [] // for each question in the source: its { order, bars } on the page, if known
-let scan // the source of this score, if we have it: its `folder`, `pages` and `staves`
+// Where the staves are in the source of this score, if we know: what is in its .staves.json. `image` gives
+// the address of a page's image, if this server has them or the reader opened the PDF.
+let scan
 let pointed // the note under the mouse, which the source shows instead of the selection
 let engraving = false
 let engraved // the text of the page that LilyPond drew last
@@ -207,7 +209,7 @@ function showSelection() {
 function showSource() {
   const [first, last] = pointed === undefined ? range() : [pointed, pointed]
   $('source').hidden = !scan
-  if (!scan?.folder) return // or we know the source, but don't have its images: see showWhereSourceIs
+  if (!scan?.image) return // see askForSource
   for (const head of heads)
     for (const element of head.elements) element.classList.toggle('pointed', head.place === pointed)
   const found = new Map() // by staff: how far along it the first and last notes are
@@ -236,9 +238,8 @@ function sourceStaff(staff, [from, to]) {
     return [label]
   }
   const [page, number] = staff.split('.')
-  const url = `${scan.folder}/${page}.webp`
   const link = document.createElement('a')
-  Object.assign(link, { href: url, target: '_blank', textContent: 'Whole page' })
+  Object.assign(link, { target: '_blank', textContent: 'Whole page' })
   label.append(`Source page ${page}, staff ${number}`, link)
 
   // The staff with everything up to the ones above and below it, such as words and high notes.
@@ -253,7 +254,14 @@ function sourceStaff(staff, [from, to]) {
   strip.className = 'staff'
   strip.style.aspectRatio = `${(east - west) * width} / ${(below - above) * height}`
   const image = document.createElement('img')
-  Object.assign(image, { src: url, alt: '' })
+  image.alt = ''
+  scan.image(page).then(
+    (url) => {
+      image.src = url
+      link.href = url
+    },
+    () => link.replaceWith('This page can’t be shown.'),
+  )
   image.style.width = `${100 / (east - west)}%`
   image.style.left = `${(-100 * west) / (east - west)}%`
   image.style.top = `${(-100 * above) / (below - above)}%`
@@ -267,26 +275,103 @@ function sourceStaff(staff, [from, to]) {
   return [label, strip]
 }
 
-/** Where the staves are in the source of a score, if we know, and its images, if this server has them. */
+/** Where the staves are in the source of a score, if we know, and its images, if we have them. */
 async function loadSource(path, version) {
   const places = await fetch(addressAt(version, `scores/${path.replace(/\.ly$/, '.staves.json')}`))
   if (!places.ok) return
   const source = await places.json()
+  const kept = await keptPdf(source)
+  const image = kept && (await readPdf(kept).catch(() => undefined))
+  if (image) return { ...source, image }
+  // On the editor's own server, tools/read_source.py can have made them.
   const folder = `sources/${path.split('/')[1].replace(/\.ly$/, '')}`
-  const page = await fetch(`${folder}/1.webp`, { method: 'HEAD', cache: 'no-cache' })
-  return page.ok ? { folder, ...source } : source
+  const page = versions[0].service ? undefined : await fetch(`${folder}/1.webp`, { method: 'HEAD', cache: 'no-cache' })
+  return page?.ok ? { ...source, image: async (n) => `${folder}/${n}.webp` } : source
 }
 
-/** The images of a source aren't in the repository, so say how to get them. */
-function showWhereSourceIs() {
+/** The images of a source aren't ours to publish, so ask for the PDF. It never leaves the browser. */
+function askForSource() {
+  const source = scan
   const text = document.createElement('p')
   text.className = 'missing'
   const link = document.createElement('a')
-  link.textContent = scan.source
   // Anyone can propose a link in a pull request, so don't let it run code.
-  if (/^https?:\/\//.test(scan.link)) Object.assign(link, { href: scan.link, target: '_blank', rel: 'noopener' })
-  text.append('To see the source here, download “', scan.file, '” from ', link, ' and run tools/read_source.py.')
-  $('source').replaceChildren(text)
+  if (/^https?:\/\//.test(source.link)) Object.assign(link, { href: source.link, target: '_blank', rel: 'noopener' })
+  link.textContent = link.hostname || source.source
+  text.append('To see the source of each note here, download “', source.file, '” from ', link, ' and open it. It isn’t sent anywhere.')
+  const choose = document.createElement('input')
+  Object.assign(choose, { type: 'file', accept: '.pdf,application/pdf', hidden: true })
+  const open = document.createElement('button')
+  open.textContent = 'Open PDF…'
+  open.onclick = () => choose.click()
+  const said = document.createElement('p')
+  said.className = 'missing'
+  said.setAttribute('role', 'status')
+
+  const show = async (file, same) => {
+    said.textContent = 'Opening…'
+    try {
+      const image = await readPdf(file)
+      await image(Object.keys(source.pages)[0])
+      if (same) await keepPdf(source, file)
+      source.image = image
+      if (scan === source) showSource()
+    } catch {
+      said.textContent = 'This PDF can’t be opened.'
+    }
+  }
+  choose.onchange = async () => {
+    const [file] = choose.files
+    choose.value = '' // so that the same file can be chosen again
+    if (!file) return
+    if ((await fingerprint(file)) === source.sha256) return show(file, true)
+    const anyway = document.createElement('button')
+    anyway.textContent = 'Use it anyway'
+    anyway.onclick = () => show(file, false)
+    said.replaceChildren(`“${file.name}” isn’t the same PDF, so it may show the wrong staves. `, anyway)
+  }
+  $('source').replaceChildren(text, open, choose, said)
+}
+
+async function fingerprint(file) {
+  const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+  return Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('')
+}
+
+// The browser keeps the PDFs that were opened, so that they needn't be chosen again. If it can't, for
+// example in a private window, they only have to be.
+const keptAt = ({ sha256 }) => `source-${sha256}.pdf`
+const keptPdf = async (source) => {
+  const kept = await globalThis.caches?.match(keptAt(source)).catch(() => undefined)
+  return kept?.blob()
+}
+const keepPdf = async (source, file) => {
+  const kept = await globalThis.caches?.open('sources').catch(() => undefined)
+  await kept?.put(keptAt(source), new Response(file)).catch(() => undefined)
+}
+
+/** Open a PDF. Returns a function that gives the address of the image of a page, made when it's needed. */
+async function readPdf(file) {
+  const address = (path) => new URL(`vendor/pdfjs/${path}`, document.baseURI).href
+  const pdfjs = await import(address('legacy/build/pdf.min.mjs')) // large, so only when there is a PDF
+  pdfjs.GlobalWorkerOptions.workerSrc = address('legacy/build/pdf.worker.min.mjs')
+  const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), wasmUrl: address('wasm/') }).promise
+  const images = new Map()
+  const draw = async (number) => {
+    const page = await pdf.getPage(Number(number))
+    const canvas = document.createElement('canvas')
+    const viewport = page.getViewport({ scale: 1600 / page.getViewport({ scale: 1 }).width })
+    Object.assign(canvas, { width: viewport.width, height: viewport.height })
+    await page.render({ canvas, viewport, intent: 'print' }).promise // doesn't wait for the screen
+    page.cleanup()
+    // toBlob would wait until the browser has nothing else to do, which can take a second.
+    const image = await fetch(canvas.toDataURL('image/jpeg', 0.8))
+    return URL.createObjectURL(await image.blob())
+  }
+  return (number) => {
+    if (!images.has(number)) images.set(number, draw(number))
+    return images.get(number)
+  }
 }
 
 /** The buttons show the selected note's accidental. The highest is at the top, as on a staff. */
@@ -798,11 +883,11 @@ async function openScore(path) {
   scan = undefined
   pointed = undefined
   delete $('source').dataset.shown
-  loadSource(path, version).then((found) => {
+  loadSource(path, version).catch(() => undefined).then((found) => {
     if (opening !== openings) return
     scan = found
-    if (scan && !scan.folder) showWhereSourceIs()
     showSource()
+    if (scan && !scan.image) askForSource()
   })
   engraved = undefined
   heads = []

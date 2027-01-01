@@ -1,0 +1,14 @@
+# pdf.js, which reads PDFs in the browser: the version for most browsers, what it needs for the kinds
+# of images in scans, and the licenses. editor/fetch-engine.sh downloads the same files.
+filegroup(
+    name = "files",
+    srcs = [
+        "LICENSE",
+        "legacy/build/pdf.min.mjs",
+        "legacy/build/pdf.worker.min.mjs",
+        "wasm/jbig2.wasm",
+        "wasm/openjpeg.wasm",
+        "wasm/qcms_bg.wasm",
+    ] + glob(["wasm/LICENSE_*"]),
+    visibility = ["//visibility:public"],
+)
