@@ -27,8 +27,11 @@
 
 % LilyPond 2.26 has a bug in its Cairo output, which the editor uses: glyphs that should be above
 % the baseline are as far below it, and the other way round. That moves most dots and letters of
-% Ottoman text. So this turns these offsets round first. Remove it once LilyPond is corrected: with
-% both, they would be wrong again. The PDFs don't use Cairo.
+% Ottoman text. So this turns these offsets round first. Once LilyPond is corrected, that would make
+% them wrong again, so another version stops here until someone has looked. The PDFs don't use Cairo.
+#(if (not (equal? (ly:version) '(2 26 0)))
+     (ly:error "This is LilyPond ~a. Look at Ottoman text in the editor without flip-glyph-offsets in editor/settings.ily. If the dots are right, remove it, with page-post-process and this check. If not, change the version in this check."
+               (lilypond-version)))
 #(define (flip-glyph-offsets expr)
    (cond
     ((not (pair? expr)) expr)
