@@ -93,7 +93,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \AksakSemai
+  \usul \AksakSemai 10/8
   \key fb \evcara
   \bar ".|:"
   \repeat volta 2 {
@@ -109,7 +109,7 @@ melodyForm = {
     \teslimCue
   }
   % The source doesn't name the usul of this hâne
-  \time 12/8
+  \usul 3,3,3,3 12/8
   \repeat volta 2 {
     \haneFour
   }
