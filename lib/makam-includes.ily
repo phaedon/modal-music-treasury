@@ -14,3 +14,4 @@
 \include "usul-notation.ily"
 \include "makam-names.ily"
 \include "makam-text.ily"
+\include "source-staves.ily"

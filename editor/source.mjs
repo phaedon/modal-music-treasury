@@ -385,6 +385,30 @@ export function removeQuestion(text, { start, end }) {
   }
 }
 
+/**
+ * Where notes are in the source: for each of `offsets`, the `staff` of the last \sourceStaff before it in
+ * the same variable, such as 2.3 or none. `along` is how far along that staff the note is, from
+ * 0 to 1, if all of its notes are equally far apart. Notes without a mark aren't in the answer.
+ */
+export function readSourceStaves(text, offsets) {
+  const code = blank(text)
+  const marks = [...code.matchAll(/^\w+\s*=|\\sourceStaff(?![a-zA-Z])/gm)].map(({ index, 0: found }) => ({
+    index,
+    staff: readAt(/\s*"([^"]*)"/y, text, index + found.length)?.[1],
+  })) // a new variable has no staff until its first mark
+  const places = new Map()
+  const staves = new Map()
+  for (const offset of [...new Set(offsets)].sort((a, b) => a - b)) {
+    const mark = marks.findLast(({ index }) => index < offset)
+    if (!mark?.staff) continue
+    places.set(offset, { staff: mark.staff })
+    staves.set(mark.staff, [...(staves.get(mark.staff) ?? []), offset])
+  }
+  for (const notes of staves.values())
+    notes.forEach((offset, i) => (places.get(offset).along = notes.length > 1 ? i / (notes.length - 1) : 0.5))
+  return places
+}
+
 /** Whether the score has words under its notes. */
 export const hasLyrics = (text) =>
   [...blank(text).matchAll(/\\(?:lyricmode|addlyrics|lyricsto)\b[^{]*\{([^{}]*)/g)].some((m) =>
