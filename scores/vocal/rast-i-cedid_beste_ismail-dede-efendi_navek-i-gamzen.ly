@@ -182,7 +182,7 @@ daimaCesmim = \relative c' {
   g4) r2. |
 }
 
-barlinesForm = \repeat unfold 24 \CenberBars
+barlinesForm = \repeat unfold 24 { s4*24 }
 
 % Each bar takes two lines.
 breaksForm = {
@@ -191,7 +191,7 @@ breaksForm = {
 }
 
 melodyForm = {
-  \Cenber
+  \usul \Cenber 24/4
   \key g \rasticedid
   \navekiGamzen \bar "||"
   \HaneNoText "Στίχος ϐ΄." ""

@@ -31,9 +31,11 @@ replaces one. The Neanes file keeps what is printed. Every change gets a `\quest
 
     tools/neumes_to_lilypond.py neumes/<name>.txt 4,4,6,6,4
 
-The numbers are the quarter notes between the dotted barlines, from the usul's `...Bars` helper in
-`lib/usul-notation.ily`. A martyria's beat is one quarter note. The tool stops at a fthora or an
-accidental that isn't in its tables. Add it there only after you have worked out what it means.
+The numbers are the quarter notes between the dotted barlines. Take them from the usul in
+`lib/usul-notation.ily`, where inner parentheses are the sections, and set the same usul in the
+score, here with `\usul \Cenber 24/4`. A martyria's beat is one quarter note. The tool stops at a
+fthora or an accidental that isn't in its tables. Add it there only after you have worked out what it
+means.
 
 **Pitch.** Νη is rast, written as G, so Πα is dügâh, Βου segâh, Γα çargâh, Δι nevâ, Κε hüseynî and
 Ζω evc, or ırak when low.
