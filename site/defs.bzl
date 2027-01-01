@@ -175,7 +175,8 @@ def score_folder():
         )
     native.filegroup(
         name = "scores",
-        srcs = sources + names + [name + "_a4" for name in names],
+        # The places of the staves in a source are for the editor: see tools/read_source.py.
+        srcs = sources + native.glob(["*.staves.json"], allow_empty = True) + names + [name + "_a4" for name in names],
         visibility = ["//:__pkg__"],
     )
 
@@ -232,8 +233,10 @@ def _editor(ctx, info):
         files["vendor/" + file.short_path.split("/", 2)[2]] = file
     for file in ctx.files._engine_files:
         files["vendor/dist/" + file.basename] = file
+    for file in ctx.files._pdfjs:
+        files["vendor/pdfjs/" + file.short_path.split("/", 2)[2]] = file
     for file in ctx.files.scores + info.library.to_list():
-        if file.is_source and file.extension in ["ly", "ily"] and not file.owner.repo_name:
+        if file.is_source and file.extension in ["ly", "ily", "json"] and not file.owner.repo_name:
             files[file.short_path] = file
 
     out = ctx.actions.declare_directory(ctx.label.name + "_editor")
@@ -276,7 +279,7 @@ def _score_site_impl(ctx):
     args.add_all([out], expand_directories = False)
     args.add_all([ctx.file._names, ctx.file._texts, ctx.file._notation])
     args.add_all([usul_images], expand_directories = False)
-    args.add_all(ctx.files.scores)
+    args.add_all([file for file in ctx.files.scores if file.extension != "json"])
     args.add_all(info.images)
     args.add_all(fonts)
     ctx.actions.run_shell(
@@ -299,7 +302,7 @@ score_site = rule(
     attrs = {
         "scores": attr.label_list(
             doc = "The :scores target of each folder.",
-            allow_files = [".ly", ".pdf"],
+            allow_files = [".ly", ".pdf", ".json"],
             aspects = [_first_line_aspect],
         ),
         "_script": attr.label(
@@ -333,6 +336,7 @@ score_site = rule(
             allow_single_file = True,
         ),
         "_engine": attr.label(default = "@lilypond_wasm//:files"),
+        "_pdfjs": attr.label(default = "@pdfjs//:files"),
         "_engine_files": attr.label_list(
             default = [
                 "@lilypond_wasm_loader//file",

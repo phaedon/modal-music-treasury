@@ -37,3 +37,13 @@ http_file(
     sha256 = "513c83e0e6d8b83dfce494d37b7ef59c63d9241202df0b83b1eb93c013eb089b",
     url = "https://github.com/phaedon/lilypond-wasm/releases/download/0.3.1/runtime.data.bin",
 )
+
+# Opens PDFs of sources in the editor. Also in editor/fetch-engine.sh.
+http_archive(
+    name = "pdfjs",
+    build_file = "//editor:pdfjs.BUILD.bazel",
+    sha256 = "7461aefcd27c4ef0dd76f9ca5760f09466eb6b3f934432670c12132e7b3d6faa",
+    strip_prefix = "package",
+    type = "tar.gz",
+    url = "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+)
