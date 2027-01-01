@@ -16,7 +16,8 @@ VoltaText =
       \markup \normal-text \fontsize #2 \line { #label #text } #})
 
 %% Every dotted (submeasure) barline starts a new measure:
-%% it cancels accidentals and adds 1 to the printed measure number.
+%% it cancels accidentals and, in bars of 16/4 or longer, adds 1 to the
+%% printed measure number. In shorter ones, only whole bars are counted.
 #(define (Submeasure_as_measure_engraver context)
    (let ((last-key #f)
          (last-number #f)
@@ -48,6 +49,7 @@ VoltaText =
               (if (and last-key
                        (= (car key) (car last-key))
                        (> (cdr key) (cdr last-key))
+                       (>= (ly:context-property context 'measureLength) 16/4)
                        (eqv? last-number
                              (ly:context-property score 'currentBarNumber)))
                   (ly:context-set-property!
@@ -416,8 +418,8 @@ AksakVelvele = \usulPattern \drummode {
   kdh4_\TEK kdh16_\TE kdh_\KE
 }
 
-%% AgirAksak - 9 beat cycle
-AgirAksak = 1,1,1,1,1,1,1,1,1
+%% AgirAksak - 9 beat cycle. Dotted barline after 4: 4+5
+AgirAksak = #'((1 1 1 1) (1 1 1 1 1))
 
 AgirAksakPattern = \usulPattern \drummode {
   \AksakPattern
