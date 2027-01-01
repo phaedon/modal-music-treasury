@@ -13,18 +13,25 @@ sectionOne = \relative c'' {
   bfk4. bfk8 f'[ g f efk] |
   efk8[( f efk d)] d[( efk d c)] |
   bfk4 f'8[ efk] d16[( c bfk a)] bfk4 |
+  \question "Source 16.4: this sign, like a 7 with a blob at its foot, was read as a quarter rest here and everywhere else. Is that right?"
   r4 d8[ efk] d[ efk d c] |
   \sourceStaff "16.5" c8[( bfk) bfk( a)] a[ g g fb] |
   % The source has no rest at the end of this bar; compare seven bars later
-  g4. fb8 g[ fb] g r |
+  g4. fb8 g[ fb] g
+  \question "Source 16.5: the bar is an eighth short in the source. An eighth rest was added, to match bar 14. Is that right?"
+  r |
   g4. fb8 g[ fb g a] |
   bfk4. a8 g4 fb |
   bfk4. a8 bfk[ a bfk c] |
-  d16[ c d efk] d8[ c] bfk[ a] g4 |
+  d16[ c d efk] d8[ c] bfk[ a]
+  \question "Source 16.5: the last note is faded. Read as G. Is that right?"
+  g4 |
   \sourceStaff "16.6" r4 d'8[( efk)] efk[( d)] d[( c)] |
   c8[( bfk)] bfk[( a)] a[( g)] g[( fb)] |
   g4. fb8 g[ fb] g r |
-  d'4 efb8[ fb] efb4 d |
+  d'4
+  \question "Source 16.6: E flat in bars 15–23 is written as bakiye, as in hicaz on D. Is that right, above all at the edges of the passage?"
+  efb8[ fb] efb4 d |
   d2 cb |
   d8[ efb d efb] fb[ g fb efb] |
   \sourceStaff "16.7" d4. g8 fb4 g |
@@ -33,18 +40,27 @@ sectionOne = \relative c'' {
   d4 r8 fb g4 r |
   g4~ g16[ a( g fb)] fb4~ fb16[ g( fb efb)] |
   \sourceStaff "16.8" efb4~ efb16[ fb( efb d)] d8[ c] bfk4 |
-  r4 c8[ bfk] c4 \tuplet 3/2 { f8[ e f] } |
+  r4 c8[ bfk] c4 \tuplet 3/2 {
+    \question "Source 16.8: F E F was read as a triplet, from an arc without a 3. The bar adds up only this way. Is that right?"
+    { f8[ e f] }
+  } |
   efk8 d4 c8 bfk4 a |
   r4 a8[ bfk] c4 d8[ c] |
   \sourceStaff "16.9" c8[ bfk a g] bfk[ a g fb] |
 }
 
 sectionOneFirstEnding = \relative c'' {
-  \sourceStaff "16.9" g4. b8 c4 r |
+  \sourceStaff "16.9"
+  \question "Source 16.9: does this first ending lead back to the opening? That is how it was read"
+  g4. b8 c4 r |
 }
 
 sectionOneSecondEnding = \relative c'' {
-  \sourceStaff "16.9" g4. a8 bfk4 r |
+  \sourceStaff "16.9"
+  \question "Source 16.9: does this second ending lead into the next section? That is how it was read"
+  g4. a8
+  \question "Source 16.9: B flat comes from the key signature here, but bars 28 and 43 have a written B natural. Is that right?"
+  bfk4 r |
 }
 
 sectionTwo = \relative c'' {
@@ -56,7 +72,9 @@ sectionTwo = \relative c'' {
   a8[ bfk16( c)] bfk8[ a] a[ g16( a)] g8[ fb] |
   g2~ g4 r |
   a16[( g a bfk)] a8[ g] fb2 |
-  r4 a8[ g] fb[ efb] d4 |
+  r4 a8[ g] fb[
+  \question "Source 16.10: E flat in bars 38 and 39 is written as bakiye, as in hicaz on D. Is that right?"
+  efb] d4 |
   \sourceStaff "16.11" r4 d8[ efb] fb4 g |
   a4. bfk8 c4 d |
   c4 d8[ efk] efk[ efk d c] |
@@ -67,19 +85,30 @@ sectionTwo = \relative c'' {
   d'8 efk4 d8 d[ c bfk c] |
   d8[ efk d c] c4 bfk |
   r4 a'8[ bfk!] a4 g |
-  fb4 efb8[ d] efb[ d] cb4 |
+  fb4
+  \question "Source 16.12: E flat in this bar is written as bakiye, as in hicaz on D. Is that right?"
+  efb8[ d] efb[ d] cb4 |
 }
 
 sectionTwoFirstEnding = \relative c'' {
-  \sourceStaff "16.13" d4. fb8 g4 r |
+  \sourceStaff "16.13"
+  \question "Source 16.13: ending 1 was read as repeating this section. Is that right?"
+  d4. fb8 g4 r |
 }
 
 sectionTwoSecondEnding = \relative c'' {
-  \sourceStaff "16.13" g4. a8 bfk4 r |
+  \sourceStaff "16.13"
+  \question "Source 16.13: does ending 2 repeat the section again? The source has only a double barline here, so no repeat sign was added"
+  g4. a8
+  \question "Source 16.13: B flat comes from the key signature here, but bars 28 and 43 have a written B natural. Is that right?"
+  bfk4 r |
 }
 
 sectionTwoThirdEnding = \relative c'' {
-  \sourceStaff "16.13" g4. fb'8 g4 r-\MyRehearse #'(0 . -1) "D.C." |
+  \sourceStaff "16.13"
+  \question "Source 16.13: where does the piece end? There is a “D.C.”, but no “Fine”"
+  \question "Source 16.13: ending 3 was read as the last time, and then D.C. Is that right?"
+  g4. fb'8 g4 r-\MyRehearse #'(0 . -1) "D.C." |
 }
 
 barlinesForm = { }
