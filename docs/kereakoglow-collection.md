@@ -15,6 +15,14 @@ describes the collection in two works. The dissertation also has a catalogue of 
 These rules are for transcribing it, in addition to
 `.github/agents/transcribe-score.agent.md`. Where the two differ, follow these.
 
+## The catalogue
+
+[`manuscripts/kereakoglow/catalogue.toml`](../manuscripts/kereakoglow/catalogue.toml) lists every piece
+with its pages and his title. Start from its entry, but check it against the photo: the title may be
+misread, and the makam is only what the title says. When the score is done, add it to the entry
+as `score`, with its `makam` and `form`, and run `tools/check_catalogue.py`. Don't change
+League's own fields. Put mistakes in them in `notes`.
+
 ## Titles and credits
 
 - The title is the Turkish one, from the library's names as usual. His own Greek title

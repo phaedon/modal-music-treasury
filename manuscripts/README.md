@@ -16,6 +16,10 @@ transcribe it, see [`docs/kereakoglow-collection.md`](../docs/kereakoglow-collec
 
 The loose sheets aren't here.
 
+[`kereakoglow/catalogue.toml`](kereakoglow/catalogue.toml) lists the pieces in both books and on the
+loose sheets, and links to our scores. It comes from the appendix to the dissertation, and is
+Panayotis League's work, published with his permission. What we added is in separate fields.
+
 The photos are published with the permission of Panayotis League and the Kereakoglow family.
 The [licenses](../README.md#license) of this repository don't cover them, so ask before you use
 them elsewhere.
