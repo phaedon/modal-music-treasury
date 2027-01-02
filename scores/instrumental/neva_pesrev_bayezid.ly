@@ -274,7 +274,7 @@ marginVerses = \markuplist {
   poetname = \markup {""}
   usulname = \markup {\UsuluText \DuyekText}
   tempopiece = \markup {""}
-  musicsource = \markup {"Ali Ufkî’s mecmua, p. 100"}
+  musicsource = \markup {"Ali Ufkî, Mecmûa-i Sâz ü Söz (British Library, Sloane 3114), f. 50b"}
   % Where to find it. These two aren't printed.
   sourcelink = "https://github.com/user-attachments/files/37095425/aliufki_neva_p1.PDF.pdf"
   sourcefile = "aliufki_neva_p1.PDF.pdf"
