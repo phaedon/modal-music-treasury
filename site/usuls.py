@@ -85,7 +85,7 @@ class Library:
         self.syllables = dict(re.findall(r'^([A-Z]+) = \\syllable "([^"]+)"', self.text, re.M))
 
     def block(self, name):
-        match = re.search(rf"^{name} = (?:\\usulPattern )?(?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
+        match = re.search(rf"^{name} = (?:\\usulPattern (?:#'\(.*?\)\) )?)?(?:\\drummode )?\{{(.*?)^\}}", self.text, re.M | re.S)
         return match[1] if match else sys.exit(f"{name} isn't in usul-notation.ily")
 
     def strokes(self, name):

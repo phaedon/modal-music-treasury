@@ -107,9 +107,8 @@ melodyForm = {
     \haneThree \bar "||"
     \teslimCue
   }
-  % The source doesn't name the usul of this hâne. It is Yürük Semâî, with two cycles in each bar
-  % of 12/8. The groups of 3 keep the beams of the source.
-  \usul 3,3,3,3 12/8
+  % The source doesn't name the usul of this hâne.
+  \usul \YurukSemai 12/8
   \repeat volta 2 {
     \haneFour
   }
