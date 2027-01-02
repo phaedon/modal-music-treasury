@@ -152,6 +152,27 @@ flowchart TB
 - **In the score editor,** choosing a note shows its sign in our own Byzantine score. Readers who
   have the book's PDF can open it, to see the sign there too.
 
+### How the editor finds the exact sign
+
+For a source in staff notation, the editor only knows where each staff begins and ends. It assumes
+that the notes between are equally far apart, so the place it shows is an estimate. For Byzantine
+notation it shows the sign itself, because of phase 1:
+
+1. **Every sign is already listed, in order.** The LilyPond score is made from that list, so we know
+   how many notes each sign stands for. Matching notes to signs is counting, not measuring.
+2. **We know what to look for on the scan.** Neanes prints the same signs, with the same lines as
+   the book. `read_source.py` looks for the shape of each printed sign on that line of the scan, in
+   order, and lets only the spaces between them change. A sign that looks too little like the print
+   is listed, for a person to check.
+3. **Our own PDF needs no searching.** Its signs are characters, so the PDF itself says where each
+   one is.
+
+If a correction adds or removes notes, the count for that line no longer fits. A test then stops the
+build on GitHub, until someone marks where the line goes on.
+
+Staff notation has no such list: those scores go from the scan straight to LilyPond, without a copy
+of what is printed where.
+
 The first piece made this way is the
 [Râst-ı Cedîd beste](../scores/vocal/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly) by
 İsmâil Dede Efendi, from its [copy of *Pandora*](../neumes/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.txt).
