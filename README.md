@@ -47,9 +47,10 @@ build fails if the two have different numbers of pages. To fix that, adjust the
 spacing in the score's `\paper` block.
 
 The page spacing that scores share is set in `lib/page-layout.ily`. A score only needs a
-`\paper` block where it differs, for example to fit a page. The last page is stretched to
-the bottom (`ragged-last-bottom = ##f`); if that spreads a short page out too much, set
-`ragged-last-bottom = ##t` in the score.
+`\paper` block where it differs, for example to fit a page. The last page isn't stretched
+to the bottom (`ragged-last-bottom = ##t`). If that gives a score one more page, set
+`ragged-last-bottom = ##f` in the score. If shorter pages before the last look spread out,
+set `ragged-bottom = ##t` there.
 
 PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
 `index.html` there to browse every score. LilyPond warnings are errors.

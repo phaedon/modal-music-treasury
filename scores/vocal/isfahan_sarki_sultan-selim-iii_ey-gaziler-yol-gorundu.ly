@@ -232,6 +232,7 @@ usulFormMidi = {}
 }
 
 \paper {
+  ragged-last-bottom = ##f
   system-system-spacing.padding = #1.4
 }
 

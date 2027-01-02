@@ -127,10 +127,6 @@ usulFormMidi = { }
   datecreated = \markup {"December 28, 2026"}
 }
 
-\paper {
-  ragged-last-bottom = ##t
-}
-
 \book {
   \score {
     <<

@@ -185,7 +185,6 @@ usulFormMidi = {}
 }
 
 \paper {
-  ragged-last-bottom = ##t
   max-systems-per-page = 6
   markup-system-spacing.padding = #3
 }

@@ -571,6 +571,7 @@ usulFormMidi = {}
 }
 
 \paper {
+  ragged-last-bottom = ##f
   system-system-spacing.basic-distance = #13
 }
 

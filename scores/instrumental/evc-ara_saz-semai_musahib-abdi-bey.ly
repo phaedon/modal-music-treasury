@@ -142,10 +142,6 @@ melodyForm = {
   datecreated = \markup {"January 1, 2027"}
 }
 
-\paper {
-  ragged-last-bottom = ##t
-}
-
 \book {
   \score {
     <<

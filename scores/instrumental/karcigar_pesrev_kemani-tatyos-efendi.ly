@@ -158,6 +158,10 @@ usulFormMidi = \repeat unfold 24 {
   datecreated = \markup {""}
 }
 
+\paper {
+  ragged-last-bottom = ##f
+}
+
 \book {
   \score {
     \new Staff  <<

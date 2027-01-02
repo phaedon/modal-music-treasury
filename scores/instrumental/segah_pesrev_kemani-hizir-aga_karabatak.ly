@@ -120,10 +120,6 @@ usulFormMidi = \repeat unfold 8 {
   datecreated = \markup {""}
 }
 
-\paper {
-  ragged-last-bottom = ##t
-}
-
 \book {
   \score {
     <<
