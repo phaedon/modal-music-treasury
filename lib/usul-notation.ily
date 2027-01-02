@@ -13,7 +13,7 @@
 VoltaText =
 #(define-music-function (label text) (markup? markup?)
    #{ \once \override Score.VoltaBracket.text =
-      \markup \normal-text \fontsize #2 \line { #label #text } #})
+      \markup \normal-text \line { #label #text } #})
 
 %% Every dotted (submeasure) barline starts a new measure:
 %% it cancels accidentals and, in bars of 16/4 or longer, adds 1 to the

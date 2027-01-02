@@ -1,0 +1,45 @@
+SUMMARY OF WORK: USUL-NOTATION AND THE TWO PENÇGÂH PIECES
+January 2, 2027
+
+
+1. lib/usul-notation.ily
+
+   1.1  \VoltaText now prints at the same size as \MyVolta (its \fontsize #2 was
+        removed). Only the Peşrev uses it, so no other score changes.
+
+
+2. Pençgâh Peşrev (Neyzen Salih Dede Efendi)
+   scores/instrumental/pencgah_pesrev_neyzen-salih-dede-efendi.ly
+
+   2.1  Endings: the Teslim is now a \repeat volta 4 with an \alternative block.
+        The brackets read II., III. and IV. Hâne'ye and Karar, with final barlines
+        instead of repeat signs.
+   2.2  Octaves: the endings were corrected after their notes were moved into that
+        block.
+   2.3  Usul staff: Cantemir's Devr-i Kebîr pattern appears under the first 14/2 bar.
+   2.4  Layout: the Teslim and each hâne start on a new line, and II. Hâne starts
+        page 2.
+   2.5  Names and barlines: the form variables are now melodyForm, barlinesForm and
+        breaksForm. The old hand-set barlines and breaks are commented out, since
+        \usul draws the dotted barlines.
+
+
+3. Pençgâh Saz Semâîsi (Dimitrie Cantemir)
+   scores/instrumental/pencgah_saz-semai_dimitrie-cantemir-kantemiroglu.ly
+
+   3.1  New file: rebuilt to match the Peşrev, with the same notes as the original,
+        Pencgah+SS+As-Kantemir.ly, which is in the Trash.
+   3.2  Usuls: Aksak Semâî, Curcuna and Yürük Semâî are set with \usul, with an
+        Aksak Semâî staff under the first bar.
+   3.3  Other changes: it has bar checks, bar numbers and the transcription credit,
+        and the MIDI sections are gone.
+
+
+4. Where things stand
+
+   4.1  Both scores compile without warnings in LilyPond 2.26, at the default line
+        spacing. The full Bazel build hasn't been run, because Bazel isn't installed
+        on this computer.
+   4.2  The Saz Semâîsi is two pages. The Peşrev is three, with two lines alone on
+        the last page, because of ragged-last-bottom = ##t.
+   4.3  Nothing is committed yet.
