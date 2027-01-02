@@ -5,8 +5,8 @@
 # ///
 """Prepare a source for the score editor: small images of its pages, and where its staves are.
 
-Usage: read_source.py SOURCE.pdf SCORE.ly
-       read_source.py manuscripts/BOOK/PAGE.jpg... SCORE.ly
+Usage: read_source.py SOURCE.pdf SCORE.ly [--neumes]
+       read_source.py manuscripts/BOOK/PAGE.jpg... SCORE.ly [--neumes]
 
 Writes the pages as images to editor/sources/SCORE/, which isn't committed, because we may not be
 allowed to share them. Where the staves are goes next to the score, in SCORE.staves.json, which is
@@ -27,6 +27,9 @@ right stay as they are on the page, so the first note of a staff is at its right
 
 The photos in manuscripts/ are in this repository, so the editor shows those. Their pages have the
 numbers of the book, and only the images with the staves, such as check-23.webp, are made.
+
+With --neumes, for Byzantine notation, a staff is a line of neumes with its words. Ornaments and big
+letters can look like one: delete those, and other pieces on the page, and number the rest again.
 """
 import hashlib
 import json
@@ -153,6 +156,30 @@ def notes_of_staves(text):
     return notes
 
 
+def find_neumes(ink):
+    """The top, bottom, left and right of each line of neumes, found by its long flat signs."""
+    length = np.zeros(len(ink))
+    for row, line in enumerate(ink):
+        edges = np.flatnonzero(np.diff(np.concatenate(([0], line.astype(int), [0]))))
+        runs = edges[1::2] - edges[::2]
+        length[row] = runs[(runs >= WIDTH * 0.034) & (runs < WIDTH * 0.14)].sum()
+    length = np.convolve(length, np.ones(25) / 25, "same")
+    lines = []
+    for row in np.argsort(-length):
+        if length[row] < WIDTH * 0.0075:
+            break
+        if all(abs(row - other) > WIDTH * 0.056 for other in lines):
+            lines.append(int(row))
+    found = []
+    for row in sorted(lines):
+        # Without the big initial, which stands lower.
+        height = ink[max(0, row - 50) : row + 4].sum(0)
+        columns = np.flatnonzero(np.convolve(height >= 4, np.ones(9), "same") >= 5)
+        if len(columns):
+            found.append((row - 68, row + 84, int(columns[0]), int(columns[-1])))
+    return found
+
+
 def write(known):
     """One staff on each line, so that a correction is easy to see."""
 
@@ -181,9 +208,11 @@ def photo_pages(photos):
             yield int(photo.stem), image.convert("RGB").resize(size, Image.Resampling.LANCZOS)
 
 
-if len(sys.argv) < 3:
+neumes = "--neumes" in sys.argv[1:]
+files = [Path(name) for name in sys.argv[1:] if name != "--neumes"]
+if len(files) < 2:
     sys.exit(__doc__)
-*sources, score = map(Path, sys.argv[1:])
+*sources, score = files
 if not score.is_file() or score.suffix != ".ly":
     sys.exit(f"There is no score {score}.")
 places = score.with_suffix(".staves.json")
@@ -217,8 +246,15 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
     small = image.convert("L").resize((40, 40 * image.height // image.width), Image.Resampling.BOX)
     paper = np.asarray(small.resize(image.size, Image.Resampling.BILINEAR)).astype(float)
     draw = ImageDraw.Draw(image)
-    found = [] if known else find_staves(gray < paper - 18)
-    spans = [note_span(gray < paper * 0.68, *lines) for lines in found]
+    dark = gray < paper * 0.68
+    if known:
+        found, spans = [], []
+    elif neumes:
+        found = find_neumes(dark)
+        spans = [(left, right) for _, _, left, right in found]
+    else:
+        found = find_staves(gray < paper - 18)
+        spans = [note_span(dark, *lines) for lines in found]
     # An empty staff is as wide as the others.
     written = [span for span in spans if span] or [(0, WIDTH - 1)]
     margins = tuple(int(x) for x in np.median(written, axis=0))
