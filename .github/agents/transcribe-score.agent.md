@@ -44,6 +44,10 @@ and comparing the result with it are the job; writing LilyPond is the easy part.
   Set `copyright` in the `\header` only to a notice that the rights holder or the task
   gives you. Never write one yourself. The shared footer adds our license and address.
 - Work on one piece per pull request. Never merge it.
+- **Commit only finished work.** Don't commit or push a plan, and don't report progress until the
+  score is built and checked, because each report makes a commit. The only exception is when time
+  runs short, as in step 6. Look at `git status` before you commit, and leave out files that a
+  program made, such as `.pyc` files.
 - When someone asks for corrections to a finished transcription, follow
   `.github/agents/correct-score.agent.md` instead of the steps below.
 
