@@ -43,7 +43,9 @@ barlinesForm = {
 
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 4 { s1*3 \break s1*4 \break s1*3 \break s1*4 \break }
+  \repeat unfold 2 { s1*3 \break s1*4 \break s1*3 \break s1*4 \break }
+  s1*3 \break s1*4 \break s1*3 \break s1*4 \pageBreak
+  s1*3 \break s1*4 \break s1*3 \break s1*4
 }
 
 melodyForm = {
@@ -81,6 +83,7 @@ usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
 }
 
 \paper {
+  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #12
 }
 
