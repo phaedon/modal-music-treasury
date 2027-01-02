@@ -21,7 +21,9 @@ Under "Version" are also the open pull requests that have scores. The people in
 
 For a score with `\sourceStaff` marks, a strip under the page shows the staff of the source that the
 note under the mouse, or the selected one, comes from. Where the staves are is in
-`NAME.staves.json`, next to the score, with a link to the source.
+`NAME.staves.json`, next to the score, with a link to the source. In staff notation, where the note is on
+the staff is an estimate. In Byzantine notation that file also says where each sign is, and how many
+notes it has, so the strip shows the note's own sign. A test checks those numbers against the score.
 
 For a source in [`manuscripts/`](../manuscripts/README.md), the editor shows our photos. Other
 sources aren't in this repository, because we may not be allowed to share them. So the editor says
@@ -45,8 +47,11 @@ To add the marks to another score, you need
 4. Run the script again. Now the images also show, in blue, where the editor will look for each
    note. The first and last line of every staff must be on its first and last note. Those between
    are only estimates, but if they drift far away, a note or a mark is probably missing.
-5. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, and
-   sends nothing to GitHub.
+5. If the score was read from Byzantine notation and has its signs in `neumes/NAME.txt`, that second run
+   also finds each sign on the scan. Check them in `signs-*.webp`. The editor then uses those places,
+   not the blue lines.
+6. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, under
+   the name of its branch, and sends nothing to GitHub.
 
 ## On your own computer
 
@@ -60,8 +65,8 @@ request from your account, with the GitHub login of the `gh` command.
 Choose a score from the menu. Changes stay until you close or reload the page.
 
 The scores and `lib/` come from GitHub, not from the files on your computer. Under "Version",
-choose `main` or an open pull request that has scores. For a pull request, the button adds
-your correction to it as a commit.
+choose `main` or an open pull request that changes a score or its `.staves.json`. For a pull request,
+the button adds your correction to it as a commit.
 
 ## Files
 

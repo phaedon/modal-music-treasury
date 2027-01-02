@@ -202,6 +202,17 @@ const OPEN_PULLS = `query($owner: String!, $name: String!) {
   }
 }`
 
+/** The scores that a pull request changes, or whose staves in the source it changes, as that shows too. */
+function changedScores(files) {
+  const deleted = files.filter((file) => file.changeType === 'DELETED').map((file) => file.path)
+  const scores = files
+    .filter((file) => !deleted.includes(file.path))
+    .map((file) => file.path.match(/^scores\/([a-z0-9-]+\/[a-z0-9_-]+)(?:\.ly|\.staves\.json)$/)?.[1])
+    .filter(Boolean)
+    .map((name) => `${name}.ly`)
+  return [...new Set(scores)].filter((path) => !deleted.includes(`scores/${path}`))
+}
+
 /** The open pull requests with scores, except those from forks: they aren't ours to change. */
 async function openPulls(token, env) {
   const [owner, name] = env.REPOSITORY.split('/')
@@ -221,10 +232,7 @@ async function openPulls(token, env) {
       commit: pull.headRefOid,
       // Where the editor reads the files of that commit.
       files: `https://raw.githubusercontent.com/${env.REPOSITORY}/${pull.headRefOid}/`,
-      changed: (pull.files?.nodes ?? [])
-        .filter((file) => file.changeType !== 'DELETED')
-        .map((file) => file.path.match(/^scores\/([a-z0-9-]+\/[a-z0-9_-]+\.ly)$/)?.[1])
-        .filter(Boolean),
+      changed: changedScores(pull.files?.nodes ?? []),
     }))
     .filter((pull) => pull.changed.length)
 }

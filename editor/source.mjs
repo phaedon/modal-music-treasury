@@ -385,27 +385,56 @@ export function removeQuestion(text, { start, end }) {
   }
 }
 
+const TIED = new RegExp(String.raw`[a-g][a-z]*[',]*[!?]*(?:${DURATION})?[\s()[\]]*~`, 'y')
+
 /**
  * Where notes are in the source: for each of `offsets`, the `staff` of the last \sourceStaff before it in
  * the same variable, such as 2.3 or none. `along` is how far along that staff the note is, from
  * 0 to 1, if all of its notes are equally far apart. Notes without a mark aren't in the answer.
+ *
+ * In Byzantine notation `signs` has the signs of each staff: the left and right of each on the page, and how
+ * many notes it has. Then `span` is where the note's sign is. The notes are counted from the mark, or
+ * from the sign that it names, as in 2.3:7. A tied note isn't another one, and rests in a row are
+ * one. `expected` and `counted` are how many notes that part of the staff should have, and has.
  */
-export function readSourceStaves(text, offsets) {
+export function readSourceStaves(text, offsets, signs = {}) {
   const code = blank(text)
-  const marks = [...code.matchAll(/^\w+\s*=|\\sourceStaff(?![a-zA-Z])/gm)].map(({ index, 0: found }) => ({
-    index,
-    staff: readAt(/\s*"([^"]*)"/y, text, index + found.length)?.[1],
-  })) // a new variable has no staff until its first mark
+  const marks = [...code.matchAll(/^\w+\s*=|\\sourceStaff(?![a-zA-Z])/gm)].map(({ index, 0: found }) => {
+    const [staff, sign] = readAt(/\s*"([^"]*)"/y, text, index + found.length)?.[1].split(':') ?? []
+    return { index, staff, sign: sign && Number(sign) }
+  }) // a new variable has no staff until its first mark
   const places = new Map()
-  const staves = new Map()
+  const staves = new Map() // for each, its parts: the first has no number, or the sign that it begins with
+  let before // the note or rest before this one
   for (const offset of [...new Set(offsets)].sort((a, b) => a - b)) {
     const mark = marks.findLast(({ index }) => index < offset)
+    const last = before
+    before = { offset, mark, rest: isRest(text, offset) }
     if (!mark?.staff) continue
     places.set(offset, { staff: mark.staff })
-    staves.set(mark.staff, [...(staves.get(mark.staff) ?? []), offset])
+    if (!staves.has(mark.staff)) staves.set(mark.staff, [])
+    const parts = staves.get(mark.staff)
+    if (!parts.length || (mark.sign && parts.at(-1).mark !== mark)) parts.push({ mark, sign: mark.sign ?? 1, notes: [] })
+    const { notes } = parts.at(-1)
+    const same = notes.length && last.mark.staff === mark.staff && (before.rest ? last.rest : readAt(TIED, code, last.offset))
+    if (same) notes.at(-1).push(offset)
+    else notes.push([offset])
   }
-  for (const notes of staves.values())
-    notes.forEach((offset, i) => (places.get(offset).along = notes.length > 1 ? i / (notes.length - 1) : 0.5))
+  for (const [staff, parts] of staves) {
+    const all = parts.flatMap(({ notes }) => notes.flat())
+    all.forEach((offset, i) => (places.get(offset).along = all.length > 1 ? i / (all.length - 1) : 0.5))
+    parts.forEach(({ sign, notes }, k) => {
+      const own = (signs[staff] ?? []).slice(sign - 1, parts[k + 1] && parts[k + 1].sign - 1)
+      const spans = own.flatMap(([left, right, count]) => Array(count).fill([left, right]))
+      if (!spans.length) return
+      notes.forEach((offsets, i) => {
+        // If a correction changed how many there are, spread them over the signs.
+        const n = notes.length === spans.length ? i : Math.floor(((i + 0.5) * spans.length) / notes.length)
+        for (const offset of offsets)
+          Object.assign(places.get(offset), { span: spans[n], expected: spans.length, counted: notes.length })
+      })
+    })
+  }
   return places
 }
 

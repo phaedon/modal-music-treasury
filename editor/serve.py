@@ -82,11 +82,9 @@ def pull_requests():
     )
     result = []
     for pull in pulls:
-        changed = [
-            file["path"].removeprefix("scores/")
-            for file in pull["files"]
-            if re.fullmatch(r"scores/.*\.ly", file["path"])
-        ]
+        # A change to where its staves are in the source shows in the editor too.
+        found = (re.fullmatch(r"scores/(.*?)(\.ly|\.staves\.json)", file["path"]) for file in pull["files"])
+        changed = list(dict.fromkeys(f"{match[1]}.ly" for match in found if match))
         if changed and not pull["isCrossRepository"]:
             fields = {key: pull[key] for key in ("number", "title", "url")}
             result.append({**fields, "branch": pull["headRefName"], "changed": changed})
@@ -183,7 +181,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         file = re.fullmatch(r"/editor/at/([0-9a-f]{40})/(.+)", address.path)
         try:
             if address.path == "/editor/versions.json":
-                versions = [{"branch": BRANCH, "changed": []}, *([] if HERE else pull_requests())]
+                if HERE:
+                    name = git("branch", "--show-current") or git("rev-parse", "--short", "HEAD")
+                    versions = [{"branch": name.decode().strip(), "changed": [], "here": True}]
+                else:
+                    versions = [{"branch": BRANCH, "changed": []}, *pull_requests()]
                 self.send_json(200, versions)
             elif address.path == "/editor/scores.json":
                 branch = urllib.parse.parse_qs(address.query).get("branch", [BRANCH])[0]

@@ -125,9 +125,8 @@ kakulunBend = \relative c' {
   e16 f8. f8) e8
   e8( d8 cb8 d8 cb4 e4 cb8. e16 \sourceStaff "4.3" d8 cb8
   bfb8 a8 g8 fb8) g4 r4 e'8( d8 d8 c8)
-  d8( e8 d8 c8)
-  \question "Source 4.3: a plain sharp between two signs. Its stem points to the oligon, so it is on Thi, written as bakiye. It could belong to the note before it, as C bakiye sharp"
-  db4 e4 |
+  d8( e8 d8 cb8)
+  d4 e4 |
   d16( e8. \sourceStaff "4.4" e8 d8 c8. d16 d8 c8
   bfc8. a16 g4) a8( bfc8 a8) bfc8
   c8( d8 c8 d8 c16 d8. d8 c8) bfc4.( a16 g16
