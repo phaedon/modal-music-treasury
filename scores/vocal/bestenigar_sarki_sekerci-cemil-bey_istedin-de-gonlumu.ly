@@ -13,7 +13,7 @@ measures={}
 istedinDe = \relative c' {
   \sourceStaff "69.9"
   \question "Source 69.9: words, line 4: «κατρί» was read as “kadri”. Could it be “kadrim”?"
-  \question "Source 69.9: words, line 2: «ἔρνεμη κιοῦν σίν» was read as “Her ne mümkünse”. Is that right?"
+  \question "Source 69.9: words, line 2: «ἔρνεμή κιοῦν σίν» was read as “Her ne mümkünse”. Is that right?"
   \question "Source 69.9: no usul is named. Curcuna was chosen, but Aksak Semâî has the same 10/8 grouping. Which is right?"
   fb4. dfb'4 dfb8[ c] bfc4 a8 |
   g4 a8 bfc4 c e8[ dfb c] |
@@ -140,6 +140,16 @@ poem = \markuplist {
       "Âh neler ettin neler sonra bana"
       "Bilmedin kadri yazık ey bî-vefâ"
       "Âh neler ettin neler sonra bana"
+    }
+    % His own spelling, in Greek letters
+    \override #'(greek-font . "GFS DidotClassic") \column {
+      "Ἤ στετίμ τα κιόγνουμου βερτίμ σανά"
+      "ἔρνεμή κιοῦν σίν σανα είτημ φετά"
+      \vspace #0.3
+      "μιάν"
+      "ἄχ νελέρ ἐττίμ νελέρ σόρα μπανά"
+      "πίλμετιμ κατρί γιαζίκ εϊ πί βεφά"
+      "ἄχ νελέρ εττίμ νελέρ σόρα μπανά κτλπ."
     }
   }
   \vspace #1.5

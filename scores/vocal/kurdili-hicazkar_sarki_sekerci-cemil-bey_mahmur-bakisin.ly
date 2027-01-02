@@ -156,6 +156,12 @@ poem = \markuplist {
       "Vallâhi güzel gözleri billâhi güzeldir"
       "Bir kere nigâh etmesi aksâ-yı emeldir"
     }
+    % His own spelling, in Greek letters
+    \override #'(greek-font . "GFS DidotClassic") \column {
+      "Μαχμοῦρ πακισή ἄσικα πίν λουτφα πετέλτιρ"
+      "βαλαϊ κουζέλ κουζλερή πίλιαϊ κουζέλ τηρ"
+      "πίρ κερέ νικιάχ ἡτμισή ἀκσαϊ εμίλ τηρ"
+    }
   }
 }
 

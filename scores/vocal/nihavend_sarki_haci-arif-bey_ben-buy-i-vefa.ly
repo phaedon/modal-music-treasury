@@ -168,6 +168,13 @@ poem = \markuplist {
       "Âzâr-ı hezâr etse de vazgeçse de benden"
       "Geçmez yine sevdâ gönül o gonca-dehândan"
     }
+    % His own spelling, in Greek letters
+    \override #'(greek-font . "GFS DidotClassic") \column {
+      "Πίρ πόιγ φεφά πεκλέρικαν σοῦ ἡ τσίμεντέν"
+      "ἄλ τίμ πογιου μοῦν οῦλτσουσουνοῦ σερβή σεμεντέν"
+      "αζάρ χεζάρ ήτσάτα βαζκιτσάτα πέν τέν"
+      "κετσμέζ γινή σεβτά κιουνοῦλ ου κιόντζα τέχ ἀν τάν"
+    }
   }
 }
 

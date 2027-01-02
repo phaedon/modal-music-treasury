@@ -69,10 +69,26 @@ fourth part, or to the end of it for a song: `kereakoglow-book-1-p-29`.
 ## Words
 
 The words are in Turkish, spelled by ear in Greek letters, and usually written under the
-piece and not under the notes. Print them after the music in modern Turkish spelling, and
-don't try to fit them to the notes. Give his Greek spelling in the pull request, with any
-words you couldn't identify. You may use the published lyrics to recognise a word, but
-keep his wording where it differs.
+piece and not under the notes. Print them after the music, and don't try to fit them to the
+notes: modern Turkish spelling on the left, and his Greek letters on the right, line for
+line. Copy his spelling, accents and spaces between words as they are. List any words you
+couldn't identify in the pull request. You may use the published lyrics to recognise a word,
+but keep his wording where it differs.
+
+```lilypond
+poem = \markuplist {
+  \vspace #1
+  \fill-line {
+    \column {
+      "Mahmur bakışı âşıka bin lutfa bedeldir"
+    }
+    % His own spelling, in Greek letters
+    \override #'(greek-font . "GFS DidotClassic") \column {
+      "Μαχμοῦρ πακισή ἄσικα πίν λουτφα πετέλτιρ"
+    }
+  }
+}
+```
 
 ## Pages
 

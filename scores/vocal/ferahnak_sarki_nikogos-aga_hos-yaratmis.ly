@@ -12,7 +12,7 @@ zemin = \relative c'' {
   \sourceStaff "68.10"
   \question "Source 68.10: this grace note is hard to read. Read as A. Is that right?"
   \slashedGrace a8
-  \question "Source 68.10: words, lines 2 and 4: “Taran dil”, spelled «ταράν τιλ», couldn't be identified. What is it?"
+  \question "Source 68.10: words, lines 2 and 4: “Taran dil”, spelled «ταράν τίλ», couldn't be identified. What is it?"
   \question "Source 68.10: words, line 1: the page seems to read “yâri”, but League's dissertation has “bari”. Which is right?"
   \question "Source 68.10: no usul is named. Yürük Semâî was chosen for the 6/8. Is that right?"
   d4. d4 e8 |
@@ -143,6 +143,13 @@ poem = \markuplist {
       "Taran dil (?) gayet güzel"
       "Medhinde çok şarkı gazel"
       "Taran dil (?) gayeti güzel"
+    }
+    % His own spelling, in Greek letters
+    \override #'(greek-font . "GFS DidotClassic") \column {
+      "Χός γιέρ ατμίς γιαρί ἐζέλ"
+      "ταράν τίλ καγιάτ κουζέλ"
+      "μετχιντί τσόκ σάρκή καζέλ"
+      "ταράν τίλ καγιατή κιοζέλ"
     }
   }
 }
