@@ -137,6 +137,7 @@ def read_score(score):
         sys.exit(f'{score}: "{collection}" is not in COLLECTIONS in make_index.py')
     return {
         "letter": f"{score.parent.name}/{score.stem}.pdf",
+        "neumes": f"neumes/{score.stem}.pdf",
         "a4": f"{score.parent.name}/{score.stem}_a4.pdf",
         "title": title,
         "makam": title.removesuffix(form).strip() if form else "",
@@ -146,7 +147,7 @@ def read_score(score):
         "composer": re.sub(r"\s*\([^()]*\d[^()]*\)$", "", credit),
         "credit": credit,
         "collection": collection,
-        "subtitle": header_field(source, "subtitleText").strip("()"),
+        "subtitle": re.sub(r"^\((.*)\)$", r"\1", header_field(source, "subtitleText")),
     }
 
 
@@ -169,12 +170,21 @@ def entry(score):
     details = " · ".join(d for d in (credit, usul, subtitle) if d)
     a4, letter = quote(score["a4"]), quote(score["letter"])
     edit = f"editor/?score={quote(score['letter'].removesuffix('.pdf'))}.ly"
+    if (OUT / score["neumes"]).exists():
+        # Both on A4, because four sizes would be too many buttons.
+        neumes = quote(score["neumes"])
+        pdfs = (
+            f'<a href="{neumes}" title="Byzantine notation">📜 Neumes</a>'
+            f'<a href="{a4}" title="Staff notation">🎼 Staff</a>'
+        )
+    else:
+        # Windows shows the flag as "US", which still reads well.
+        pdfs = f'<a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a>'
     return (
         f'<li {data}><a class="score" href="{a4}">{html.escape(score["title"])}'
         f'<span class="line">{first_line(IMAGES[score["letter"]])}</span></a>'
         f'<div class="about"><span>{details}</span>'
-        # Windows shows the flag as "US", which still reads well.
-        f'<span class="sizes"><a href="{a4}">🌍 A4</a><a href="{letter}">🇺🇸 Letter</a>'
+        f'<span class="sizes">{pdfs}'
         f'<a href="{edit}" title="Correct this score in your browser">✏️ Edit</a>'
         '<button type="button" class="share" title="Copy a link to this piece" hidden>🔗 Link</button></span>'
         "</div></li>"

@@ -1,0 +1,12 @@
+load("@rules_neanes//neanes:defs.bzl", "neanes_pdf")
+
+# Prints every score here with Neanes, for the website. x.byzx becomes x.pdf, on A4.
+neanes_pdf(
+    name = "neumes",
+    srcs = glob(["*.byzx"]),
+    fonts = [
+        "//fonts/gfs-didot-classic",
+        "//fonts/gfs-solomos",
+    ],
+    visibility = ["//:__pkg__"],
+)

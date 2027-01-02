@@ -51,6 +51,10 @@ The page spacing that scores share is set in `lib/page-layout.ily`. A score only
 the bottom (`ragged-last-bottom = ##f`); if that spreads a short page out too much, set
 `ragged-last-bottom = ##t` in the score.
 
+`bazel build //neumes` prints the scores in Byzantine notation, on A4, with a version of Neanes
+that it downloads. On Linux this needs Xvfb (`sudo apt-get install xvfb`). On the website, a piece
+whose `.byzx` and `.ly` have the same name gets buttons for both notations, **Neumes** and **Staff**.
+
 PDFs go in `bazel-bin/scores/`, and the website in `bazel-bin/site/`: open
 `index.html` there to browse every score. LilyPond warnings are errors.
 

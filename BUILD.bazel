@@ -4,5 +4,6 @@ load("//site:defs.bzl", "score_site")
 # Picks up every folder under scores/ that has a BUILD.bazel.
 score_site(
     name = "site",
+    neumes = ["//neumes"],
     scores = ["//%s:scores" % folder for folder in subpackages(include = ["scores/*"])],
 )

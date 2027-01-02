@@ -280,12 +280,13 @@ def _score_site_impl(ctx):
     args.add_all([ctx.file._names, ctx.file._texts, ctx.file._notation])
     args.add_all([usul_images], expand_directories = False)
     args.add_all([file for file in ctx.files.scores if file.extension != "json"])
+    args.add_all(ctx.files.neumes)
     args.add_all(info.images)
     args.add_all(fonts)
     ctx.actions.run_shell(
         outputs = [out],
         inputs = depset(
-            ctx.files.scores + page_files + fonts + [editor],
+            ctx.files.scores + ctx.files.neumes + page_files + fonts + [editor],
             transitive = [info.images],
         ),
         command = 'editor=$1; shift; python3 "$@" && cp -RL "$editor" "$2/editor"',
@@ -304,6 +305,10 @@ score_site = rule(
             doc = "The :scores target of each folder.",
             allow_files = [".ly", ".pdf", ".json"],
             aspects = [_first_line_aspect],
+        ),
+        "neumes": attr.label_list(
+            doc = "PDFs in Byzantine notation. Each has the name of the score that is made from it.",
+            allow_files = [".pdf"],
         ),
         "_script": attr.label(
             default = "//site:make_index.py",

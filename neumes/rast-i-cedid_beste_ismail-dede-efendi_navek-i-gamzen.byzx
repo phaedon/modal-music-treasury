@@ -1,10 +1,10 @@
 {
  "version": "1.1",
  "pageSetup": {
-  "pageSize": "Letter",
-  "pageSizeUnit": "in",
-  "pageWidth": 816,
-  "pageHeight": 1056,
+  "pageSize": "A4",
+  "pageSizeUnit": "mm",
+  "pageWidth": 793.7007874015749,
+  "pageHeight": 1122.5196850393702,
   "topMargin": 72,
   "bottomMargin": 72,
   "leftMargin": 72,
