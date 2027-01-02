@@ -359,6 +359,7 @@ BarisManCo = { name = "Barış Manço", died = 1999 }
 BasmaciAbdiEfendi = { name = "Basmacı Abdi Efendi", died = 1851 }
 BatrikKiryazis = { name = "Batrik Kiryazis" }
 BayburtluZihni = { name = "Bayburtlu Zihnî" }
+Bayezid = { name = "Bâyezîd", dates = "" }
 BedirhanKirmizi = { name = "Bedirhan Kırmızı" }
 BedriNoyan = { name = "Bedri Noyan" }
 BedriZiyaAktuna = { name = "Bedri Ziya Aktuna" }
