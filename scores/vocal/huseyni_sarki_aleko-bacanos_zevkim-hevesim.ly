@@ -69,21 +69,15 @@ barlinesForm = { }
 
 breaksForm = {
   % zevkimHevesim
-  s4*6*2 \break
-  s4*6*2 \break
-  s4*6 \break
+  \lines 6/4 2,2,1
   % acSineni
-  s4*6*2 \break
-  s4*6*2 \break
+  \lines 6/4 2,2
   % The two endings
-  s4*6*2 \pageBreak
+  \lines 6/4 2 \pageBreak
   % sevmezseSeni
-  s4*6*2 \break
-  s4*6*2 \break
-  s4*6 \break
+  \lines 6/4 2,2,1
   % aranagme
-  s4*6*2 \break
-  s4*6*2
+  \lines 6/4 2,2
 }
 
 melodyForm = {

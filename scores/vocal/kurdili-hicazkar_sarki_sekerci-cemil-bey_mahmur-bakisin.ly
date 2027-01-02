@@ -127,16 +127,13 @@ barlinesForm = { }
 
 breaksForm = {
   % mahmurBakisin
-  s1*3 \break
-  s1*2 \break
+  \lines 4/4 3,2
   % vallahiGuzel
-  s1*4 \break
-  s1*2 \break
+  \lines 4/4 4,2
   % birKere
-  s1*3 \break
-  s1*3 \break
+  \lines 4/4 3,3
   % meyan
-  \repeat unfold 2 { s1*4 \break }
+  \lines 4/4 4,4
 }
 
 melodyForm = {
