@@ -662,112 +662,54 @@ barlinesForm = {
 % Where each line ends, chosen to follow the verses and repeats
 breaksForm = {
   % agirlama
-  \repeat unfold 3 { s8*9*2 \break }
-  s8*9*3 \break
+  \lines 9/8 2,2,2,3
   % bulbulKondu
-  s8*9*4 \break
-  \repeat unfold 7 { s8*9*3 \break }
-  \repeat unfold 2 { s8*9*2 \break }
+  \lines 9/8 4,3,3,3,3,3,3,3,2,2
   % ikimiziDa
-  s8*9*4 \break
-  \repeat unfold 7 { s8*9*3 \break }
-  \repeat unfold 2 { s8*9*2 \break }
+  \lines 9/8 4,3,3,3,3,3,3,3,2,2
   % gelDerim
-  s8*9*2 \break
-  s8*9*3 \break
-  s8*9*2 \break
-  \repeat unfold 2 { s8*9*3 \break }
-  \repeat unfold 2 { s8*9*4 \break }
-  s8*9*3 \break
+  \lines 9/8 2,3,2,3,3,4,4,3
   s8*9*3 s8*6 \break
-  s8*9*3 \break
-  s8*9*2 \break
+  \lines 9/8 3,2
   % uzakdanGecer
-  s8*9*2 \break
-  \repeat unfold 4 { s8*9*3 \break }
-  s8*9*4 \break
-  s8*9*3 \break
-  s8*9*4 \break
+  \lines 9/8 2,3,3,3,3,4,3,4
   % yuruDilber
-  \repeat unfold 2 { s8*4*8 \break }
-  s8*4*7 \break
-  s8*4*8 \break
-  s8*4*7 \break
-  \repeat unfold 3 { s8*4*8 \break }
-  s8*4*6 \break
+  \lines 2/4 8,8,7,8,7,8,8,8,6
   % aranagme
   s8*5 s8*9*3 \break
-  \repeat unfold 6 { s8*9*3 \break }
+  \lines 9/8 3,3,3,3,3,3
   % benliyiAldim
-  \repeat unfold 2 { s8*9*3 \break }
-  s8*9*4 \break
-  s8*9*3 \break
-  s8*9*4 \break
-  \repeat unfold 2 { s8*9*3 \break }
-  s8*9*4 \break
-  s8*9*3 \break
+  \lines 9/8 3,3,4,3,4,3,3,4,3
   % birinciCik
-  \repeat unfold 2 { s8*9*3 \break }
-  s8*9*4 \break
-  s8*9*3 \break
-  s8*9*4 \break
-  \repeat unfold 3 { s8*9*3 \break }
+  \lines 9/8 3,3,4,3,4,3,3,3
   % elemCekme
-  \repeat unfold 4 { s8*9*4 \break }
-  s8*9*3 \break
-  s8*9*4 \break
+  \lines 9/8 4,4,4,4,3,4
   s8*9*3 s8*6 \break
   % yabandanGeldim
-  s8*8*4 \break
-  \repeat unfold 3 { s8*8*3 \break }
-  s8*8*4 \break
+  \lines 4/4 4,3,3,3,4
   % aleylim
-  s8*9*4 \break
-  s8*8*4 \break
-  s8*4*6 \break
-  s8*4*5 \break
-  s8*8*4 \break
-  s8*8*3 \break
+  \lines 9/8 4
+  \lines 4/4 4
+  \lines 2/4 6,5
+  \lines 4/4 4,3
   s8*8*2 s8*9 \break
-  s8*9*4 \break
-  s8*9*3 \break
+  \lines 9/8 4,3
   s8*9*2 s8*8 \break
   s8*8*3 s8*4 \break
-  \repeat unfold 2 { s8*4*5 \break }
+  \lines 2/4 5,5
   % yineYol
-  \repeat unfold 3 { s8*5*6 \break }
-  s8*5*5 \break
-  \repeat unfold 2 { s8*5*6 \break }
-  s8*5*5 \break
-  s8*5*6 \break
-  s8*5*5 \break
-  s8*5*6 \break
-  \repeat unfold 3 { s8*5*5 \break }
+  \lines 5/8 6,6,6,5,6,6,5,6,5,6,5,5,5
   % gelAyvazim
-  s8*5*6 \break
-  \repeat unfold 2 { s8*5*5 \break }
-  s8*5*6 \break
-  \repeat unfold 2 { s8*5*5 \break }
-  s8*5*6 \break
-  s8*5*5 \break
-  s8*5*6 \break
-  s8*5*5 \break
-  s8*5*6 \break
-  \repeat unfold 2 { s8*5*5 \break }
-  s8*5*6 \break
-  s8*5*5 \break
+  \lines 5/8 6,5,5,6,5,5,6,5,6,5,6,5,5,6,5
   % yineDeKaynadi
   s8*7*2 s8*4 \break
-  \repeat unfold 2 { s8*7*4 \break }
+  \lines 7/8 4,4
   s8*7 s8*4 s8*7*2 \break
-  \repeat unfold 2 { s8*7*4 \break }
-  s8*7*3 \break
+  \lines 7/8 4,4,3
   s8*7*4 s8*4 \break
-  \repeat unfold 5 { s8*7*4 \break }
+  \lines 7/8 4,4,4,4,4
   % agirlamaSon
-  \repeat unfold 2 { s8*9*2 \break }
-  s8*9*3 \break
-  s8*9*3
+  \lines 9/8 2,2,3,3
 }
 
 melodyForm = {

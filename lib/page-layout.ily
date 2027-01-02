@@ -25,6 +25,43 @@
   }
 }
 
+% \lines sets where the lines end, in breaksForm. It takes a length, and how many of them go on
+% each line:
+%
+%   \lines 9/8 2,2,3        lines of two, two and three bars of 9/8
+%   \lines 4/4 4            one line of four bars of 4/4
+%   \lines 1/2 10,10,12     lines of 10, 10 and 12 half notes, for bars longer than a line
+%
+% If the length is a whole bar, each line has to end at a barline. If it's shorter, put
+% \autoLineBreaksOff first, or LilyPond may add breaks at the dotted barlines. Whole bars don't
+% need it, and there it would change the spacing of the notes.
+#(define (line-counts? x)
+   (and (pair? x)
+        (list? x)
+        (every (lambda (n) (and (integer? n) (positive? n))) x)))
+
+lines =
+#(define-music-function (length counts) (fraction? line-counts?)
+   (let* ((unit (/ (car length) (cdr length)))
+          (location (*location*))
+          (check
+           (lambda (context)
+             (let ((bar (ly:context-property context 'measureLength))
+                   (position (ly:moment-main
+                              (ly:context-property context 'measurePosition ZERO-MOMENT))))
+               (if (and (= unit (if (ly:moment? bar) (ly:moment-main bar) bar))
+                        (not (zero? position)))
+                   (ly:input-warning location
+                                     "\\lines: a line ends ~a into a bar" position))))))
+     #{
+       #@(append-map
+          (lambda (count)
+            (list (make-music 'SkipMusic
+                              'duration (ly:make-duration 0 0 (* count unit)))
+                  #{ \applyContext #check \break #}))
+          counts)
+     #}))
+
 % The bottom of every page. The copyright notice is on the left, for scores that have one.
 % In the margin on the right is the license and where the score comes from. That line takes up
 % no room, so that it never moves the music. The last line of the notice is level with it.

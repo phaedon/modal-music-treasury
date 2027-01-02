@@ -283,17 +283,28 @@ is the model. The commands set the font, its size and the spacing, so don't set 
 - The library prints a bar number at the start of each line. Leave them on, and check that
   they go up by one for each full bar. In an usul of 16/4 or longer, they go up by one for
   each section between dotted barlines instead.
-- Set line breaks in `breaksForm`, by section, so that they are easy to move by hand. For
-  a long usul, turn off automatic breaks and divide each bar, for example Sakîl
+- Set line breaks in `breaksForm`, by section, so that they are easy to move by hand. Write
+  them with `\lines`, which takes the length of a bar and how many bars go on each line:
+
+      breaksForm = {
+        % zemin
+        \lines 9/8 2,2,3
+        % nakarat: seven lines of three bars
+        \repeat unfold 7 \lines 9/8 3
+      }
+
+  If a line doesn't end at a barline, the build stops. For a long usul, turn off
+  automatic breaks, give a shorter length and divide each bar, for example Sakîl
   (4+6+4+6+6+6+4+4+4+4) over three lines:
 
-      sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
-      breaksForm = { \autoLineBreaksOff \repeat unfold 5 \sakilLines }
+      breaksForm = { \autoLineBreaksOff \repeat unfold 5 \lines 1/4 14,18,16 }
 
-  Otherwise LilyPond will start a new bar in the middle of a line. With automatic breaks
-  off, music without a `\break` runs off the page with no
-  warning, so check the end of every line in the finished PDF. First and second endings
-  that are only part of a bar need their own breaks.
+  Otherwise LilyPond may start a new line at a dotted barline. With automatic breaks off, music
+  without a break runs off the page with no warning, and a wrong number isn't noticed either, so
+  check the end of every line in the finished PDF.
+
+  A line that doesn't fit this, such as one with a grace note at the start, still needs `s` and
+  `\break`. First and second endings that are only part of a bar need their own breaks.
 
 **Shared library**
 

@@ -117,23 +117,21 @@ taksim = \relative c' {
 
 breaksForm = {
   % sectionA
-  \repeat unfold 2 { s8*9*4 \break }
+  \lines 9/8 4,4
   % sectionAEnd
-  \repeat unfold 2 { s8*9*3 \break }
+  \lines 9/8 3,3
   % sectionB
-  s8*9*4 \break
+  \lines 9/8 4
   % sectionC
-  \repeat unfold 2 { s8*9*4 \break }
+  \lines 9/8 4,4
   % backToA
-  s8*9*4 \pageBreak
+  \lines 9/8 4 \pageBreak
   % sectionD
-  \repeat unfold 2 { s8*9*2 \break }
-  s8*9*4 \break
+  \lines 9/8 2,2,4
   % sectionE
-  \repeat unfold 3 { s8*9*2 \break }
+  \lines 9/8 2,2,2
   % taksim
-  s8*9*2 \break
-  s8*9*2
+  \lines 9/8 2,2
 }
 
 melodyForm = {

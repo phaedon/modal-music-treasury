@@ -87,14 +87,12 @@ barlinesForm = {
 }
 
 % Each bar takes three lines: 3, 3 and 2 of the usul's eight groups of 4/4.
-muhammesLines = { s1*3 \break s1*3 \break s1*2 \break }
-
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 3 \muhammesLines
+  \repeat unfold 3 \lines 4/4 3,3,2
   % The endings that lead on to hanes II, III and IV
-  s1*3 \break
-  \repeat unfold 6 \muhammesLines
+  \lines 4/4 3
+  \repeat unfold 6 \lines 4/4 3,3,2
 }
 
 melodyForm = {

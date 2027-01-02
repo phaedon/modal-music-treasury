@@ -65,11 +65,9 @@ barlinesForm = {
 }
 
 % Each bar takes three lines: 4+6+4, 6+6+6 and 4+4+4+4.
-sakilLines = { s4*14 \break s4*18 \break s4*16 \break }
-
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 8 \sakilLines
+  \repeat unfold 8 \lines 1/4 14,18,16
 }
 
 melodyForm = {

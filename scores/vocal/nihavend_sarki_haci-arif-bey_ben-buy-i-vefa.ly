@@ -139,15 +139,13 @@ barlinesForm = {
 
 breaksForm = {
   % benBuyiVefa
-  \repeat unfold 2 { s8*5*4 \break }
+  \lines 5/8 4,4
   % aldimBoyumun
-  s8*5*4 \break
-  s8*5*5 \break
+  \lines 5/8 4,5
   % azariHezar
-  s8*5*4 \break
-  s8*5*5 \break
+  \lines 5/8 4,5
   % aranagme
-  \repeat unfold 2 { s8*5*4 \break }
+  \lines 5/8 4,4
 }
 
 melodyForm = {

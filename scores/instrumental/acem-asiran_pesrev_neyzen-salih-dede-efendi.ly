@@ -43,7 +43,7 @@ barlinesForm = {
 
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 4 { s1*3 \break s1*4 \break s1*3 \break s1*4 \break }
+  \repeat unfold 4 \lines 1/1 3,4,3,4
 }
 
 melodyForm = {

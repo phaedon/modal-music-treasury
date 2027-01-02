@@ -68,7 +68,7 @@ barlinesForm = {
 % Each cycle takes three lines: 8+10, 12+14 and 16.
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 3 { s8*18 \break s8*26 \break s8*16 \break }
+  \repeat unfold 3 \lines 1/8 18,26,16
 }
 
 % The whole cycle in brackets, before the first usul's own time signature
