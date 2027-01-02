@@ -734,8 +734,8 @@ DevriKebirVelveleFaisal = \usulPattern \drummode {
   kdh4 r kdh kdh
 }
 
-%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
-DevriKebirKantemir = \drummode {
+%% Cantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+DevriKebirCantemir = \drummode {
   kdl8 kdl kdh
   kdl4
   kdh4
@@ -1031,8 +1031,8 @@ HafifVelveleTwo = \usulPattern \drummode {
   kdh4 kdh kdh kdh
 }
 
-%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
-HafifKantemir = \drummode {
+%% Cantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+HafifCantemir = \drummode {
   kdl8^\DUM kdh_\TEK kdh4_\TEEK
   kdl8^\DUM kdh_\TEK kdh4_\TEEK
   kdl4^\DUUM kdh8_\TE kdh_\KE
@@ -1096,8 +1096,8 @@ AgirSakilPattern = \usulPattern \drummode {
   \SakilPattern
 }
 
-%% Kantemir's pattern, in shorter note values. Printed as written, without \usulPattern
-SakilKantemir = \drummode {
+%% Cantemir's pattern, in shorter note values. Printed as written, without \usulPattern
+SakilCantemir = \drummode {
   kdl4 kdh8 kdh
   kdl4 kdh8 kdh kdh kdh
   kdl4 kdh8 kdh

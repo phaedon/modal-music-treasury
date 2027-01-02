@@ -101,8 +101,8 @@ melodyForm = {
 }
 
 % The usul, once under the first cycle.
-% Kantemir's pattern, in notes four times as long.
-usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
+% Cantemir's pattern, in notes four times as long.
+usulCantemir = { \shiftDurations #-2 #0 \SakilCantemir }
 
 %%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%
 
@@ -141,7 +141,7 @@ usulKantemir = { \shiftDurations #-2 #0 \SakilKantemir }
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulKantemir }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulCantemir }
     >>
     \layout {
       \context { \Score \override SpacingSpanner.base-shortest-duration = #(ly:make-moment 1/16) }

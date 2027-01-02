@@ -430,7 +430,6 @@ DarioMoreno = { name = "Dario Moreno" }
 DedeEfendi = { name = "Hammâmîzâde İsmâil Dede Efendi", born = 1778, died = 1846 }
 DedeSalihEfendi = { name = "Dede Salih Efendi", died = 1888 }
 DellalzadeIsmailEfendi = { name = "Dellâlzâde İsmâil Efendi", born = 1797, died = 1869 }
-DemetriKantemir = { name = "Demetri Kantemir", born = 1673, died = 1723 }
 Denizoglu = { name = "Denizoğlu" }
 DenizogluAliBey = { name = "Denizoğlu Ali Bey", died = 1860 }
 Dertli = { name = "Dertli" }
@@ -730,7 +729,6 @@ KamuranOzbir = { name = "Kâmuran Özbir" }
 KamuranYarkin = { name = "Kâmuran Yarkın" }
 KaniKaraca = { name = "Kâni Karaca", died = 2004 }
 KanposogluMehmetCelebi = { name = "Kanposoğlu Mehmet Çelebi", died = 1700 }
-Kantemiroglu = { name = "Kantemiroğlu", died = 1723 }
 KanuniEdhemEfendi = { name = "Kanuni Edhem Efendi" }
 KanuniGarbisEfendi = { name = "Kanunî Garbis Efendi", died = 1925 }
 KanuniHaciArifBey = { name = "Kânuni Hacı Ârif Bey", born = 1862, died = 1911 }
