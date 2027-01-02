@@ -99,6 +99,63 @@ flowchart LR
 The editor also gets its own copy of `scores/`, `lib/` and `fonts/`, so that it can redraw a
 score in the browser.
 
+## Scores in Byzantine notation
+
+Some makam music was printed in Byzantine notation, in books such as *Pandora* (1846). These pieces
+come here in two phases, each with its own instructions for an AI agent and its own pull request.
+
+1. **Copy the signs** exactly as printed, without deciding what they mean.
+2. **Read them as makam music** and write a LilyPond score like the others.
+
+Each sign only says how far to move from the note before, so one wrong sign moves everything after
+it. Keeping the phases apart shows whether a mistake was made in copying the page or in
+understanding it.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 340, "rankSpacing": 32}}}%%
+flowchart TB
+    scan(["<b>Scan of the book</b><br/>stays out of the repository"])
+    copy["<b>Phase 1: copy the signs</b><br/>transcribe-byzantine agent"]
+    txt["<b>neumes/NAME.txt</b><br/>the reading, which people<br/>can check and correct"]
+    check["<b>byzantine.py</b><br/>compares the melody with the<br/>note names in the book"]
+    byzx["<b>neumes/NAME.byzx</b><br/>for the Neanes editor"]
+    convert["<b>Phase 2: read them as makam music</b><br/>byzantine-to-lilypond agent, from a<br/>draft by neumes_to_lilypond.py"]
+    places["<b>read_source.py --neumes</b><br/>finds each sign on the scan"]
+    ly["<b>scores/**/NAME.ly</b><br/>the score in staff notation"]
+    staves["<b>NAME.staves.json</b><br/>where the signs are,<br/>without the scan itself"]
+    site["<b>Website</b><br/>PDFs in both notations, and an editor<br/>that shows the sign of each note"]
+
+    scan --> copy --> txt
+    txt --> check --> byzx
+    check -->|"mismatch: look<br/>at the page again"| copy
+    txt --> convert --> ly
+    txt --> places --> staves
+    scan --> places
+    byzx -->|"Bazel prints it<br/>with Neanes"| site
+    ly -->|"Bazel engraves it<br/>with LilyPond"| site
+    staves --> site
+
+    classDef source fill:#e5e7eb,stroke:#6b7280,color:#1f2937
+    classDef tool fill:#dbeafe,stroke:#2f6db5,color:#0f2c4d
+    classDef result fill:#d9f2df,stroke:#2f855a,color:#123d25
+    class scan,txt,byzx,ly,staves source
+    class copy,check,convert,places tool
+    class site result
+```
+
+- **The book checks the copy.** It prints the name of the note here and there (a *martyria*). If the
+  signs lead to another note, something before it was misread. The beats must fit the usul too.
+- **The Neanes file keeps what is printed,** also where the book is wrong. Changes that only the
+  LilyPond score needs are in braces in the `.txt`.
+- **A person who knows the makam checks the accidentals.** The signs don't give their exact size, so
+  they are the agent's reading. Doubtful places are marked with `\question`.
+- **In the score editor,** choosing a note shows its sign in our own Byzantine score. Readers who
+  have the book's PDF can open it, to see the sign there too.
+
+The first piece made this way is the
+[Râst-ı Cedîd beste](../scores/vocal/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly) by
+İsmâil Dede Efendi, from its [copy of *Pandora*](../neumes/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.txt).
+
 ## Where to read more
 
 | Part | Read |
@@ -107,5 +164,6 @@ score in the browser.
 | Ways to contribute | [`CONTRIBUTING.md`](../CONTRIBUTING.md) |
 | Score editor and its service | [`editor/README.md`](../editor/README.md), [`editor/worker/README.md`](../editor/worker/README.md) |
 | AI agents | [`.github/agents/`](../.github/agents) |
+| Byzantine notation | [`transcribe-byzantine`](../.github/agents/transcribe-byzantine.agent.md), then [`byzantine-to-lilypond`](../.github/agents/byzantine-to-lilypond.agent.md) |
 | Automatic builds | [`.github/workflows/scores.yml`](../.github/workflows/scores.yml) |
 | Manuscript photos | [`manuscripts/README.md`](../manuscripts/README.md) |
