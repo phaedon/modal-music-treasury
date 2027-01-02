@@ -188,14 +188,14 @@
     (filter (lambda (entry) (string=? (third entry) "YurukSemai"))
             (patterns '("Pattern" "Velvele")))))
 
-#(test-group "a pattern of Kantemir's fits the usul in other note values"
+#(test-group "a pattern of Cantemir's fits the usul in other note values"
    (for-each
     (lambda (entry)
       (let ((usul (assoc-ref usuls (third entry))))
         (test-assert (first entry)
           (power-of-two? (/ (music-length (pattern-music (second entry)))
                             (bar-length (last (times usul))))))))
-    (patterns '("Kantemir"))))
+    (patterns '("Cantemir"))))
 
 #(test-end "usuls")
 

@@ -154,7 +154,7 @@ wrong signature, and no warning.
 | Usul, with a time signature | `\usul \AksakSemai 10/8` |
 | Title text, upper / title case | `\UssakText` / `\UssakTextLC` |
 | Section name | `\Hane "I." ""`, `\Hane "IV." \SenginSemaiText` |
-| Drum pattern | `\HafifPattern`, or Kantemir's `\HafifKantemir` |
+| Drum pattern | `\HafifPattern`, or Cantemir's `\HafifCantemir` |
 
 ### Naming variables
 
@@ -214,7 +214,7 @@ usuls that have them. They cancel accidentals, as a full barline does.
   length, as in `tahir-buselik_pesrev_kemani-riza-efendi.ly`.
 
 **Drum patterns** go on a staff of their own, and fit the last `\usul` above them in the file.
-Kantemir's are printed as written. To continue the dotted barlines through the drum staff, add
+Cantemir's are printed as written. To continue the dotted barlines through the drum staff, add
 `\submeasureBarsOn`, as in `beyati_pesrev_seyfettin-osmanoglu.ly`:
 
 ```lilypond
