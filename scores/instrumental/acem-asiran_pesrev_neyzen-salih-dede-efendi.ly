@@ -83,6 +83,7 @@ usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
 }
 
 \paper {
+  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #12
 }
 
