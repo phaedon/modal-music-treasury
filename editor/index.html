@@ -20,7 +20,20 @@
     <main>
       <div id="music">
         <div id="pages" tabindex="0" aria-label="Score. Arrow keys select notes and rests, and move notes."></div>
-        <section id="source" aria-label="Source" hidden></section>
+        <section id="source" aria-label="Source" hidden>
+          <details id="book" open>
+            <summary><b>Source</b> <span class="where"></span></summary>
+            <span class="links"></span>
+            <div class="shown"></div>
+            <p class="note" hidden></p>
+          </details>
+          <details id="print" open>
+            <summary><b>Our score in Byzantine notation</b> <span class="where"></span></summary>
+            <span class="links"></span>
+            <div class="shown"></div>
+            <p class="note" hidden></p>
+          </details>
+        </section>
       </div>
       <aside>
         <section id="questions" hidden>

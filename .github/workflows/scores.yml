@@ -46,6 +46,9 @@ jobs:
       # Fails on any LilyPond warning, or if a test in lib/usul-tests.ly fails.
       - run: bazel build //...
 
+      - name: Test the score editor with the PDFs in Byzantine notation
+        run: node --test editor/site.test.mjs
+
       - name: Attach PDFs to this run
         uses: actions/upload-artifact@v7
         with:

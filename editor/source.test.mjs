@@ -13,6 +13,7 @@ import {
   onlyCorrections,
   readNotes,
   readPassage,
+  readPrintedSigns,
   readQuestions,
   readSourceStaves,
   removeQuestion,
@@ -293,6 +294,26 @@ test('finds the sign of the source that a note is on', () => {
   assert.deepEqual(read('\\sourceStaff "1.1" c4 g4 d8 e8 r4 f4', signs), [0.1, 0.2, 0.2, 0.2, 0.5, 0.7])
   assert.deepEqual(read('\\sourceStaff "1.1" c4 g4 \\sourceStaff "1.1:2" d8 e8 r4 f4', signs), [0.1, 0.1, 0.2, 0.2, 0.5, 0.7])
   assert.deepEqual(read('\\sourceStaff "1.1" c4 d8', {}), [undefined, undefined])
+})
+
+test('finds the signs in a PDF that Neanes made', async () => {
+  const width = { '\ue0a0': 500, '\ue000': 1000, '\uf009': 300, '\ue0f0': 0, '\ue0e0': 500, '\ue138': 200, α: 400 }
+  const item = (str, x, width) => ({ str, width, transform: [20, 0, 0, 20, x, 500] })
+  const page = {
+    getViewport: () => ({ width: 500, height: 1000 }),
+    getOperatorList: async () => ({
+      fnArray: [1, 44],
+      argsArray: [null, [[-5, ...Object.entries(width).map(([unicode, width]) => ({ unicode, width }))]]],
+    }),
+    // A vareia with its sign, a hyporoe and a gorgon, a word, and a pause with a martyria after a gap.
+    getTextContent: async () => ({
+      items: [item('\ue0a0\ue000', 50, 30), item('\uf009', 100, 6), item('\ue0f0', 100, 0), item('α', 100, 8), item('\ue0e0 \ue138', 150, 24)],
+    }),
+  }
+  const signs = await readPrintedSigns({ numPages: 1, getPage: async () => page }, { showText: 44 })
+  const round = (x) => Math.round(1000 * x) / 1000
+  assert.deepEqual(signs.map(({ left, right }) => [round(left), round(right)]), [[0.1, 0.16], [0.2, 0.212], [0.3, 0.32], [0.34, 0.348]])
+  assert.deepEqual([signs[0].page, round(signs[0].top), round(signs[0].bottom)], [1, 0.468, 0.532])
 })
 
 test('knows whether there are lyrics', () => {

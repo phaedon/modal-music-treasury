@@ -18,11 +18,21 @@ aside p { margin: 0 0 .75rem; }
 kbd { padding: 0 .3em; border: 1px solid #bbb; border-radius: 3px; background: #f6f6f6; }
 .selected { fill: #0a66d8; }
 .pointed:not(.selected) { fill: #c2410c; }
-#source { flex: none; max-height: 45%; overflow: auto; padding: .5rem 1rem; background: #fff; border-top: 1px solid #ccc; }
-@media (min-width: 801px) { #source { min-height: 11rem; } }
-#source p { display: flex; justify-content: space-between; max-width: 1000px; margin: 0 auto .25rem; color: #666; font-size: 13px; }
-#source p.missing { display: block; }
-#source .staff { position: relative; max-width: 1000px; margin: 0 auto .5rem; overflow: hidden; }
+#source:not([hidden]) { display: flex; flex-direction: column; }
+/* Until the source is open, what doesn't need it comes first. */
+#source.unopened #book { order: 1; }
+#source { flex: none; max-height: 60%; overflow: auto; padding: .5rem 1rem; background: #fff; border-top: 1px solid #ccc; }
+#source details { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; font-size: 13px; color: #666; }
+#source summary { padding: .15rem 7rem .15rem 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+#source summary b { font-weight: 600; color: #222; }
+#source .links { position: absolute; top: .15rem; right: 0; }
+#source .links a { margin-left: .5rem; }
+#source p { margin: 0 0 .25rem; }
+/* As high as the highest staff, whatever is shown, so that it never grows over the note under the mouse.
+   With little room, the staves are smaller instead. --shape is height : width, and --shapes that of all open parts. */
+#source .shaped { aspect-ratio: 1 / var(--shape); width: min(100%, 35vh / var(--shapes)); margin: 0 auto .25rem; overflow: auto; }
+#source .staff { position: relative; overflow: hidden; }
+#source .staff + .staff { margin-top: .5rem; }
 #source img { position: absolute; }
 #source .here { position: absolute; top: 0; bottom: 0; background: #0a66d824; border-radius: 4px; }
 #questions { margin-bottom: 1.5rem; }

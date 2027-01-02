@@ -9,6 +9,7 @@ import {
   readNotes,
   readPassage,
   readQuestions,
+  readPrintedSigns,
   readSourceStaves,
   removeQuestion,
   replacePassage,
@@ -222,79 +223,206 @@ function showSelection() {
 
 /**
  * Show the staves of the source that the selected notes, or the one under the mouse, come from. Where
- * on a staff they are is only an estimate, unless the places of its signs are known.
+ * on a staff they are is only an estimate, unless the places of its signs are known. Then also show
+ * those signs in our own score in Byzantine notation, which doesn't need the source.
  */
 function showSource() {
   const [first, last] = pointed === undefined ? range() : [pointed, pointed]
   $('source').hidden = !scan
-  if (!scan?.image) return // see askForSource
+  if (!scan) return
   for (const head of heads)
     for (const element of head.elements) element.classList.toggle('pointed', head.place === pointed)
   const found = new Map() // by staff: from where to where on the page the notes are
-  for (const [place, { staff, along, span }] of readSourceStaves(state.text, state.places, scan.signs)) {
+  const signs = new Map() // by staff: the numbers of the first and last sign
+  for (const [place, { staff, along, span, sign }] of readSourceStaves(state.text, state.places, scan.signs)) {
     if (!(place >= first && place <= last)) continue // also if nothing is selected
     const [x] = placeOnStaff(scan.staves[staff] ?? [0, 0, 1], [along, along], scan.direction)
     const [west, east] = span ? [span[0] - 0.004, span[1] + 0.004] : [x - 0.03, x + 0.03]
     const [from, to] = found.get(staff) ?? [west, east]
     found.set(staff, [Math.min(from, west), Math.max(to, east)])
+    if (!sign) continue
+    const [lowest, highest] = signs.get(staff) ?? [sign, sign]
+    signs.set(staff, [Math.min(lowest, sign), Math.max(highest, sign)])
   }
-  const key = JSON.stringify([...found])
-  if ($('source').dataset.shown === key) return
-  $('source').dataset.shown = key
-  $('source').replaceChildren(...[...found].flatMap(([staff, span]) => sourceStaff(staff, span)))
-  if (!found.size) {
-    const hint = document.createElement('p')
-    hint.textContent =
-      first >= 0 ? 'No place in the source is marked for this note.' : 'Choose a note to see it in the source.'
-    $('source').append(hint)
+  const hint = (place) =>
+    paragraph(first >= 0 ? `No place in ${place} is marked for this note.` : `Choose a note to see it in ${place}.`)
+  $('source').classList.toggle('unopened', !scan.image)
+  if (scan.image) // otherwise see askForSource
+    showPart('book', [...found], sourceShape(), () =>
+      found.size ? [...found].map(([staff, span]) => sourceStaff(staff, span)) : [{ content: hint('the source') }],
+    )
+  $('print').hidden = !scan.signs
+  if (!scan.signs) return
+  const { problem, shape = 0.13 } = scan.print ?? {} // about as high, until it has loaded
+  showPart('print', [[...signs], !scan.print, problem], problem ? undefined : shape, () => {
+    if (problem) return [{ content: paragraph(problem) }]
+    if (!scan.print) return [{ content: paragraph('Loading…') }]
+    return signs.size ? printedLines(signs) : [{ content: hint('our score in Byzantine notation') }]
+  })
+}
+
+/**
+ * Show staves in a part of the strip, unless they are there already. Each has its `content`, and may have
+ * a name for `where` it is, and the `link` to its page. With a `shape`, the part always has that height.
+ */
+function showPart(id, shown, shape, staves) {
+  const part = $(id)
+  const key = JSON.stringify([shown, shape])
+  if (part.dataset.shown === key) return
+  part.dataset.shown = key
+  const all = staves()
+  const box = part.querySelector('.shown')
+  box.replaceChildren(...all.map(({ content }) => content))
+  box.classList.toggle('shaped', Boolean(shape))
+  part.style.setProperty('--shape', shape ?? 0)
+  part.querySelector('.where').textContent = all.flatMap(({ where }) => where ?? []).join('; ')
+  const links = new Map(all.flatMap(({ link }) => (link ? [[link.dataset.page, link]] : [])))
+  for (const [page, link] of links) link.textContent = links.size > 1 ? `Page ${page}` : 'Whole page'
+  part.querySelector('.links').replaceChildren(...links.values())
+  // If there are several staves, show the one where the selection was extended.
+  box.scrollTop = state.selected > state.anchor ? box.scrollHeight : 0
+  shareRoom()
+}
+
+/** Tell the style sheet how much room the open parts need. */
+function shareRoom() {
+  const open = ['book', 'print'].filter((id) => $(id).open && !$(id).hidden)
+  const shapes = open.map((id) => Number($(id).style.getPropertyValue('--shape')))
+  $('source').style.setProperty('--shapes', shapes.reduce((sum, shape) => sum + shape, 0) || 1)
+}
+
+function paragraph(text) {
+  const element = document.createElement('p')
+  element.textContent = text
+  return element
+}
+
+function sourceStaff(staff, span) {
+  const box = scan.staves[staff]
+  if (!box)
+    return { content: paragraph(staff === 'none' ? 'These notes aren’t in the source.' : `We don’t know where staff ${staff} is.`) }
+  const [page, number] = staff.split('.')
+  const link = document.createElement('a')
+  link.target = '_blank'
+  link.dataset.page = page
+  const address = scan.image(page)
+  address.then(
+    (url) => (link.href = url),
+    () => link.replaceWith('This page can’t be shown.'),
+  )
+  return {
+    where: `page ${page}, staff ${number}`,
+    link,
+    content: strip(address, scan.pages[page], sourceBox(staff), span),
   }
 }
 
-function sourceStaff(staff, [from, to]) {
-  const label = document.createElement('p')
-  const box = scan.staves[staff]
-  if (!box) {
-    label.textContent = staff === 'none' ? 'These notes aren’t in the source.' : `We don’t know where staff ${staff} is.`
-    return [label]
-  }
+/** The part of its page that shows a staff of the source. */
+function sourceBox(staff) {
   const [page, number] = staff.split('.')
-  const link = document.createElement('a')
-  Object.assign(link, { target: '_blank', textContent: 'Whole page' })
-  label.append(`Source page ${page}, staff ${number}`, link)
-
   // The staff with everything up to the ones above and below it, such as words and high notes. On the
   // left, all of the page, because a clef and a key signature come before the first note. In a source
   // that is read from right to left they are on the right, where a wider margin has room for them.
-  const [width, height] = scan.pages[page]
-  const [, top, , bottom] = box
-  const above = scan.staves[`${page}.${number - 1}`]?.[3] ?? top - 1.2 * (bottom - top)
-  const below = scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? bottom + 1.2 * (bottom - top)
+  const [, top, , bottom] = scan.staves[staff]
+  // At the edge of a page, as much as there is between other staves.
+  const gaps = Object.entries(scan.staves).map(([name, [, , , end]]) => {
+    const [page, number] = name.split('.')
+    return (scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? 0) - end
+  })
+  const widest = Math.max(...gaps)
+  const margin = Math.min(1.2 * (bottom - top), widest > 0 ? widest : Infinity)
+  const above = scan.staves[`${page}.${number - 1}`]?.[3] ?? top - margin
+  const below = scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? bottom + margin
   const edges = Object.entries(scan.staves).filter(([name]) => name.startsWith(`${page}.`)).map(([, b]) => b)
   const rtl = scan.direction === 'rtl'
   const west = rtl ? Math.max(0, Math.min(...edges.map((b) => b[0])) - 0.03) : 0
   const east = Math.min(1, Math.max(...edges.map((b) => b[2])) + (rtl ? 0.1 : 0.03))
-  const wide = east - west
-  const strip = document.createElement('div')
-  strip.className = 'staff'
-  strip.style.aspectRatio = `${wide * width} / ${(below - above) * height}`
+  return [west, above, east, below]
+}
+
+const shapeOf = ([width, height], [west, top, east, bottom]) => ((bottom - top) * height) / ((east - west) * width)
+
+/** The shape of the highest staff of the source. */
+const sourceShape = () =>
+  (scan.shape ??= Math.max(
+    ...Object.keys(scan.staves).map((staff) => shapeOf(scan.pages[staff.split('.')[0]], sourceBox(staff))),
+  ))
+
+/** The lines of our own score in Byzantine notation with these signs of the source. */
+function printedLines(chosen) {
+  const { signs, size, image, address, west, east } = scan.print
+  const lines = new Map() // by the page and top of a line: its first sign, and from where to where the signs are
+  let before = 0 // how many signs the staves before this one have
+  for (const [staff, all] of Object.entries(scan.signs)) {
+    const [first, last] = chosen.get(staff) ?? [1, 0]
+    for (const sign of signs.slice(before + first - 1, before + last)) {
+      const line = `${sign.page} ${sign.top}`
+      const { span: [from, to] } = lines.get(line) ?? { span: [1, 0] }
+      lines.set(line, { sign, span: [Math.min(from, sign.left - 0.004), Math.max(to, sign.right + 0.004)] })
+    }
+    before += all.length
+  }
+  return [...lines.values()].map(({ sign: { page, top, bottom }, span }) => {
+    const number = new Set(signs.filter((s) => s.page === page && s.top <= top).map((s) => s.top)).size
+    const link = document.createElement('a')
+    Object.assign(link, { target: '_blank', href: `${address}#page=${page}` })
+    link.dataset.page = page
+    return {
+      where: `page ${page}, line ${number}`,
+      link,
+      content: strip(image(page), size, [west, top, east, bottom], span),
+    }
+  })
+}
+
+/** A part of a page, with the signs or notes between `from` and `to` highlighted. All are parts of the page. */
+function strip(address, [width, height], [west, top, east, bottom], [from, to]) {
+  const element = document.createElement('div')
+  element.className = 'staff'
+  element.style.aspectRatio = `1 / ${shapeOf([width, height], [west, top, east, bottom])}`
   const image = document.createElement('img')
   image.alt = ''
-  scan.image(page).then(
-    (url) => {
-      image.src = url
-      link.href = url
-    },
-    () => link.replaceWith('This page can’t be shown.'),
-  )
-  image.style.width = `${100 / wide}%`
-  image.style.left = `${(-100 * west) / wide}%`
-  image.style.top = `${(-100 * above) / (below - above)}%`
+  address.then((url) => (image.src = url), () => undefined)
+  image.style.width = `${100 / (east - west)}%`
+  image.style.left = `${(-100 * west) / (east - west)}%`
+  image.style.top = `${(-100 * top) / (bottom - top)}%`
   const here = document.createElement('div')
   here.className = 'here'
-  here.style.left = `${(100 * Math.max(0, from - west)) / wide}%`
-  here.style.right = `${(100 * Math.max(0, east - to)) / wide}%`
-  strip.append(image, here)
-  return [label, strip]
+  here.style.left = `${(100 * Math.max(0, from - west)) / (east - west)}%`
+  here.style.right = `${(100 * Math.max(0, east - to)) / (east - west)}%`
+  element.append(image, here)
+  return element
+}
+
+/**
+ * Our own score in Byzantine notation, if this one was made from it: where its signs are, and images of
+ * its pages. Otherwise, what the `problem` is. It's printed when the website is built, so for a
+ * pull request it can be `older`.
+ */
+async function loadPrint(path, version, signs) {
+  const name = path.split('/')[1].replace(/\.ly$/, '')
+  const printed = JSON.parse(await get('neumes.json'))[name] // the fingerprint of what it was printed from
+  if (!printed) return { problem: 'Our score in Byzantine notation will be here when this piece is on the website.' }
+  const address = `../neumes/${name}.pdf`
+  const { pdf, OPS } = await openPdf(await (await fetchFile(address)).blob())
+  const found = await readPrintedSigns(pdf, OPS)
+  if (found.length !== Object.values(signs).flat().length)
+    return { problem: 'Our score in Byzantine notation has other signs than this version, so it can’t be shown.' }
+  const neumes = await getAt(version, `neumes/${name}.byzx`).catch(() => undefined)
+  const { width, height } = (await pdf.getPage(1)).getViewport({ scale: 1 })
+  const size = [width, height]
+  const west = Math.min(...found.map((sign) => sign.left)) - 0.02
+  const east = Math.max(...found.map((sign) => sign.right)) + 0.02
+  return {
+    address,
+    signs: found,
+    size,
+    west,
+    east,
+    shape: Math.max(...found.map(({ top, bottom }) => shapeOf(size, [west, top, east, bottom]))),
+    image: drawPages(pdf, 2400), // wide, because only a part is shown, and print should look sharp
+    older: !neumes || (await fingerprint(new Blob([neumes]))) !== printed,
+  }
 }
 
 /** Where the staves are in the source of a score, if we know, and its images, if we have them. */
@@ -304,7 +432,7 @@ async function loadSource(path, version) {
   const source = await places.json()
   if (source.photos) return { ...source, image: (page) => readPhoto(version, source.photos[page]) }
   const kept = await keptPdf(source)
-  const image = kept && (await readPdf(kept).catch(() => undefined))
+  const image = kept && (await openPdf(kept).then(({ pdf }) => drawPages(pdf), () => undefined))
   if (image) return { ...source, image }
   // On the editor's own server, tools/read_source.py can have made them.
   const folder = `sources/${path.split('/')[1].replace(/\.ly$/, '')}`
@@ -328,7 +456,6 @@ function readPhoto(version, path) {
 function askForSource() {
   const source = scan
   const text = document.createElement('p')
-  text.className = 'missing'
   const link = document.createElement('a')
   // Anyone can propose a link in a pull request, so don't let it run code.
   if (/^https?:\/\//.test(source.link)) Object.assign(link, { href: source.link, target: '_blank', rel: 'noopener' })
@@ -340,13 +467,12 @@ function askForSource() {
   open.textContent = 'Open PDF…'
   open.onclick = () => choose.click()
   const said = document.createElement('p')
-  said.className = 'missing'
   said.setAttribute('role', 'status')
 
   const show = async (file, same) => {
     said.textContent = 'Opening…'
     try {
-      const image = await readPdf(file)
+      const image = drawPages((await openPdf(file)).pdf)
       await image(Object.keys(source.pages)[0])
       if (same) await keepPdf(source, file)
       source.image = image
@@ -365,7 +491,7 @@ function askForSource() {
     anyway.onclick = () => show(file, false)
     said.replaceChildren(`“${file.name}” isn’t the same PDF, so it may show the wrong staves. `, anyway)
   }
-  $('source').replaceChildren(text, open, choose, said)
+  $('book').querySelector('.shown').replaceChildren(text, open, choose, said)
 }
 
 async function fingerprint(file) {
@@ -385,17 +511,21 @@ const keepPdf = async (source, file) => {
   await kept?.put(keptAt(source), new Response(file)).catch(() => undefined)
 }
 
-/** Open a PDF. Returns a function that gives the address of the image of a page, made when it's needed. */
-async function readPdf(file) {
+async function openPdf(file) {
   const address = (path) => new URL(`vendor/pdfjs/${path}`, document.baseURI).href
   const pdfjs = await import(address('legacy/build/pdf.min.mjs')) // large, so only when there is a PDF
   pdfjs.GlobalWorkerOptions.workerSrc = address('legacy/build/pdf.worker.min.mjs')
   const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer(), wasmUrl: address('wasm/') }).promise
+  return { pdf, OPS: pdfjs.OPS }
+}
+
+/** A function that gives the address of the image of a page, made when it's needed. */
+function drawPages(pdf, width = 1600) {
   const images = new Map()
   const draw = async (number) => {
     const page = await pdf.getPage(Number(number))
     const canvas = document.createElement('canvas')
-    const viewport = page.getViewport({ scale: 1600 / page.getViewport({ scale: 1 }).width })
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width })
     Object.assign(canvas, { width: viewport.width, height: viewport.height })
     await page.render({ canvas, viewport, intent: 'print' }).promise // doesn't wait for the screen
     page.cleanup()
@@ -685,6 +815,21 @@ $('pages').addEventListener('pointerleave', () => {
   showSource()
 })
 
+// Each part can be closed. The browser remembers it, if it may.
+for (const id of ['book', 'print']) {
+  const part = $(id)
+  try {
+    part.open = localStorage.getItem(`closed-${id}`) === null
+  } catch {}
+  part.addEventListener('toggle', () => {
+    shareRoom()
+    try {
+      if (part.open) localStorage.removeItem(`closed-${id}`)
+      else localStorage.setItem(`closed-${id}`, 'yes')
+    } catch {}
+  })
+}
+
 document.addEventListener('keydown', (event) => {
   if ($('proposal').open) return
   if ((event.metaKey || event.ctrlKey) && event.key === 'z' && !event.shiftKey) {
@@ -917,12 +1062,30 @@ async function openScore(path) {
   ;({ original, state, undos } = draft)
   scan = undefined
   pointed = undefined
-  delete $('source').dataset.shown
+  for (const part of [$('book'), $('print')]) {
+    delete part.dataset.shown
+    part.style.removeProperty('--shape')
+    part.querySelector('.note').hidden = true
+    for (const child of part.querySelectorAll('.where, .links, .shown')) child.replaceChildren()
+    part.querySelector('.shown').classList.remove('shaped')
+  }
   loadSource(path, version).catch(() => undefined).then((found) => {
     if (opening !== openings) return
     scan = found
     showSource()
     if (scan && !scan.image) askForSource()
+    if (!scan?.signs) return
+    const cannot = (error) => ({ problem: `Our score in Byzantine notation can’t be shown. ${error.message}` })
+    loadPrint(path, version, scan.signs).catch(cannot).then((print) => {
+      if (opening !== openings) return
+      found.print = print
+      if (print.older) {
+        const note = $('print').querySelector('.note')
+        note.textContent = 'This was printed from another version of the neumes, so some signs may differ.'
+        note.hidden = false
+      }
+      showSource()
+    })
   })
   engraved = undefined
   heads = []

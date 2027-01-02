@@ -85,6 +85,9 @@ Start from `scores/vocal/rast-i-cedid_beste_ismail-dede-efendi_navek-i-gamzen.ly
   with Neanes, finds each one on the scan, and adds `signs` to the `.staves.json`. Look at every
   line of every `signs-*.webp`, above all at the signs that it names. If one is under the
   wrong sign, correct its left and right by hand: they are parts of the width of the page.
+- If you correct a sign in the `.txt` after that, run the command once more, and `tools/byzantine.py build`
+  as well. The editor also shows each sign in our own PDF, and `node --test editor/site.test.mjs`, after
+  `bazel build //:site`, checks that it has as many signs as the `.staves.json`.
 - If `node --test editor/source.test.mjs` says that a line has another number of notes than its signs,
   find out why. If you changed the notes on purpose, put a second mark after them that names the next
   sign, such as `\sourceStaff "2.3:7"`.

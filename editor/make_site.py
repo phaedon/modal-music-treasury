@@ -3,8 +3,8 @@
 
 Usage: make_site.py OUTPUT_DIR PATH=FILE...
 
-PATH is where the file goes, or scores/..., lib/... or fonts/... for the scores and the library. Bazel runs
-this; see site/defs.bzl. On the website the page reads the same addresses as from serve.py, but
+PATH is where the file goes, or scores/..., lib/..., fonts/... or neumes/... for the scores and the library.
+Bazel runs this; see site/defs.bzl. On the website the page reads the same addresses as from serve.py, but
 they are files, and only main is there.
 """
 
@@ -27,7 +27,7 @@ FILES = dict(argument.split("=", 1) for argument in sys.argv[2:])
 texts = {}
 fonts = {}
 for name, file in sorted(FILES.items()):
-    if name.startswith(("scores/", "lib/")):
+    if name.startswith(("scores/", "lib/", "neumes/")):
         texts[name] = Path(file).read_text(encoding="utf-8")
     elif name.startswith("fonts/"):
         fonts[name] = Path(file).read_bytes()
@@ -75,4 +75,7 @@ add_page("app.mjs", "from './source.mjs'")
 
 main = {"branch": "main", "changed": [], "service": SERVICE, "photos": PHOTOS, "page": page}
 write_json("versions.json", [main])
+# Which scores were printed in Byzantine notation, and the fingerprints of what they were printed from.
+prints = {Path(name).stem: text for name, text in texts.items() if name.endswith(".byzx")}
+write_json("neumes.json", {name: hashlib.sha256(text.encode()).hexdigest() for name, text in prints.items()})
 write_json("scores.json", {"commit": version, "scores": scores(texts)})
