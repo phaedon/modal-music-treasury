@@ -87,7 +87,7 @@ barlinesForm = {
 
 breaksForm = {
   \autoLineBreaksOff
-  \repeat unfold 4 { s2*10 \break s2*10 \break s2*12 \break s2*8 \break s2*12 \break }
+  \repeat unfold 4 \lines 1/2 10,10,12,8,12
 }
 
 melodyForm = {

@@ -148,24 +148,19 @@ barlinesForm = {
 
 breaksForm = {
   % yineBezmi
-  \repeat unfold 6 { s8*9*2 \break }
+  \lines 9/8 2,2,2,2,2,2
   % bulbulAsufte
-  \repeat unfold 6 { s8*9*2 \break }
+  \lines 9/8 2,2,2,2,2,2
   % cikipIkbal
-  s8*9*2 \break
-  s8*9*3 \break
-  \repeat unfold 6 { s8*9*2 \break }
+  \lines 9/8 2,3,2,2,2,2,2,2
   % gazel
-  s8*9*3 \break
-  s8*9*2 \break
+  \lines 9/8 3,2
   % ahMujdeler
-  \repeat unfold 4 { s8*9*2 \break }
+  \lines 9/8 2,2,2,2
   % neyUSantur
-  \repeat unfold 2 { s8*9*2 \break }
-  s8*9*3 \break
-  \repeat unfold 4 { s8*9*2 \break }
+  \lines 9/8 2,2,3,2,2,2,2
   % sonMujdeler
-  \repeat unfold 4 { s8*9*2 \break }
+  \lines 9/8 2,2,2,2
 }
 
 melodyForm = {
