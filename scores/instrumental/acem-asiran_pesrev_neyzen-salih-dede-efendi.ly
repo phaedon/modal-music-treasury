@@ -58,8 +58,8 @@ melodyForm = {
 }
 
 % The usul, once under the first cycle.
-% Kantemir's pattern, in notes eight times as long.
-usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
+% Cantemir's pattern, in notes eight times as long.
+usulCantemir = { \shiftDurations #-3 #0 \DevriKebirCantemir }
 
 %%%%%%%%%%%%%%% HEADER %%%%%%%%%%%%%%%
 
@@ -98,7 +98,7 @@ usulKantemir = { \shiftDurations #-3 #0 \DevriKebirKantemir }
           \melodyForm
         >>
       >>
-      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulKantemir }
+      \new DrumStaff { \kudumStaff \submeasureBarsOn \usulCantemir }
       \new DrumStaff { \kudumStaff \submeasureBarsOn \MuzaafDevriKebirVelveleTwo }
     >>
     \layout {
