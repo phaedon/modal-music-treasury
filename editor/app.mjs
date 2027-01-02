@@ -5,6 +5,7 @@ import {
   hasLyrics,
   isRest,
   moveNote,
+  placeOnStaff,
   readNotes,
   readPassage,
   readQuestions,
@@ -247,7 +248,7 @@ function showSource() {
   }
 }
 
-function sourceStaff(staff, [from, to]) {
+function sourceStaff(staff, span) {
   const label = document.createElement('p')
   const box = scan.staves[staff]
   if (!box) {
@@ -260,16 +261,20 @@ function sourceStaff(staff, [from, to]) {
   label.append(`Source page ${page}, staff ${number}`, link)
 
   // The staff with everything up to the ones above and below it, such as words and high notes. On the
-  // left, all of the page, because a clef and a key signature come before the first note.
+  // left, all of the page, because a clef and a key signature come before the first note. In a source
+  // that is read from right to left they are on the right, where a wider margin has room for them.
   const [width, height] = scan.pages[page]
-  const [left, top, right, bottom] = box
+  const [, top, , bottom] = box
   const above = scan.staves[`${page}.${number - 1}`]?.[3] ?? top - 1.2 * (bottom - top)
   const below = scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? bottom + 1.2 * (bottom - top)
   const edges = Object.entries(scan.staves).filter(([name]) => name.startsWith(`${page}.`)).map(([, b]) => b)
-  const east = Math.min(1, Math.max(...edges.map((b) => b[2])) + 0.03)
+  const rtl = scan.direction === 'rtl'
+  const west = rtl ? Math.max(0, Math.min(...edges.map((b) => b[0])) - 0.03) : 0
+  const east = Math.min(1, Math.max(...edges.map((b) => b[2])) + (rtl ? 0.1 : 0.03))
+  const wide = east - west
   const strip = document.createElement('div')
   strip.className = 'staff'
-  strip.style.aspectRatio = `${east * width} / ${(below - above) * height}`
+  strip.style.aspectRatio = `${wide * width} / ${(below - above) * height}`
   const image = document.createElement('img')
   image.alt = ''
   scan.image(page).then(
@@ -279,15 +284,15 @@ function sourceStaff(staff, [from, to]) {
     },
     () => link.replaceWith('This page can’t be shown.'),
   )
-  image.style.width = `${100 / east}%`
-  image.style.left = '0'
+  image.style.width = `${100 / wide}%`
+  image.style.left = `${(-100 * west) / wide}%`
   image.style.top = `${(-100 * above) / (below - above)}%`
   const here = document.createElement('div')
   here.className = 'here'
   const margin = 0.03
-  const x = (along) => (left + along * (right - left)) / east
-  here.style.left = `${100 * Math.max(0, x(from) - margin)}%`
-  here.style.right = `${100 * Math.max(0, 1 - x(to) - margin)}%`
+  const [start, end] = placeOnStaff(box, span, scan.direction).map((x) => (x - west) / wide)
+  here.style.left = `${100 * Math.max(0, start - margin)}%`
+  here.style.right = `${100 * Math.max(0, 1 - end - margin)}%`
   strip.append(image, here)
   return [label, strip]
 }

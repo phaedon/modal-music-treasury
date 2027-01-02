@@ -22,6 +22,9 @@ Once the score has its \\sourceStaff marks, run this again. If SCORE.staves.json
 this only makes the images, and makes sure that SOURCE.pdf is the same PDF. Then they also show, in
 blue, where the editor will look for each note. To find the staves again, delete that file first.
 
+For a source that is read from right to left, add "direction": "rtl" to SCORE.staves.json. Left and
+right stay as they are on the page, so the first note of a staff is at its right.
+
 The photos in manuscripts/ are in this repository, so the editor shows those. Their pages have the
 numbers of the book, and only the images with the staves, such as check-23.webp, are made.
 """
@@ -231,6 +234,8 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
             draw.text((4, top), name, fill="red", font_size=20)
             # The editor takes the notes of a staff to be equally far apart.
             names = notes.get(name, [])
+            if known and known.get("direction") == "rtl":
+                names = names[::-1]
             for i, note in enumerate(names):
                 x = left + (right - left) * (i / (len(names) - 1) if len(names) > 1 else 0.5)
                 draw.line((x, top - 20, x, bottom + 20), fill="blue", width=2)
