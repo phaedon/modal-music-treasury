@@ -118,6 +118,10 @@ usulFormMidi = {
   datecreated = \markup {""}
 }
 
+\paper {
+  ragged-last-bottom = ##f
+}
+
 \book {
   \score {
     <<

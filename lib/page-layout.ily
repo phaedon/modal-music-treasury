@@ -124,8 +124,10 @@ licenseAndRepositoryLinks = \markup \concat {
   indent = 0
 
   % Page spacing for every score. A score's own \paper block overrides these, for example
-  % to fit a page, or with ragged-last-bottom = ##t when a short last page looks spread out.
-  ragged-last-bottom = ##f
+  % to fit a page. The last page keeps its natural spacing, which can add a page to a score that
+  % only just fits. Such a score sets ragged-last-bottom = ##f. Don't set ragged-bottom = ##t here:
+  % LilyPond doesn't allow it on a page that has to be compressed, and many are.
+  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #14
   % Room under the running header. It doesn't stretch, and a full page takes some of it back.
   top-system-spacing.basic-distance = #18

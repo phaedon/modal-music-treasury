@@ -126,7 +126,6 @@ usulFormMidi = \repeat unfold 15 {
 }
 
 \paper {
-  ragged-last-bottom = ##t
   system-system-spacing.basic-distance = #16
 }
 

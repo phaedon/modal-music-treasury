@@ -131,7 +131,6 @@ usulFormMidi = {
 
 \paper {
   system-system-spacing.basic-distance = #12
-  ragged-last-bottom = ##t
   % The room under the title at the top of page 2 may stretch here.
   top-system-spacing = #'((basic-distance . 18) (minimum-distance . 0) (padding . 1))
 }
