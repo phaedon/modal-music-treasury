@@ -32,8 +32,7 @@ haneTwo = \relative c'' {
   cb4 bfc8 cb16 d cb bfc d cb bfc ab bfc4 ab8 |
   bfc4 g8 bfc16 cb bfc ab bfc8 cb16 d cb bfc ab8 g |
   \sourceStaff "1.6" ab8. cb16 bfc cb ab8. bfc16 ab g g fb
-  \question "Source 1.6: the number after Teslîm here, in 1.8 and in 1.10 is read as 12, for the 12 bars of 5/8 of the teslîm; could be 2, for twice" fb4
-  r8 |
+  fb4 r8 |
 }
 
 haneThree = \relative c''' {
@@ -47,7 +46,7 @@ haneThree = \relative c''' {
 }
 
 haneFour = \relative c'' {
-  \Hane "IV." ""
+  \Hane "IV." \YurukSemaiText
   \sourceStaff "1.9" fb4 eb8 fb4 g8 a g fb eb4 r8 |
   fb8 eb d eb fb g fb eb d cb4 r8 |
   fb8 eb d cb4 fb8 eb d cb d4 r8 |
@@ -71,11 +70,11 @@ sectionsOttoman = \lyricmode {
   "خانه ١"4*20
   "تسليم"4*30
   "خانه ٢"4*20
-  "تسليم ١٢"2
+  "تسليم"2
   "خانه ٣"4*20
-  "تسليم ١٢"2
+  "تسليم"2
   "خانه ٤"4*36
-  "تسليم ١٢"2
+  "تسليم"2
 }
 
 barlinesForm = { }
@@ -108,7 +107,8 @@ melodyForm = {
     \haneThree \bar "||"
     \teslimCue
   }
-  % The source doesn't name the usul of this hâne
+  % The source doesn't name the usul of this hâne. It is Yürük Semâî, with two cycles in each bar
+  % of 12/8. The groups of 3 keep the beams of the source.
   \usul 3,3,3,3 12/8
   \repeat volta 2 {
     \haneFour
