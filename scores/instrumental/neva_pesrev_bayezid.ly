@@ -284,6 +284,12 @@ marginVerses = \markuplist {
   datecreated = \markup {"January 2, 2027"}
 }
 
+\paper {
+  % The sections fill the pages unevenly, so keep the staves equally far apart on all of them.
+  ragged-bottom = ##t
+  ragged-last-bottom = ##t
+}
+
 \book {
   \score {
     <<
