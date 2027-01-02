@@ -204,8 +204,10 @@ kudumstaff = {
 %% \usul \AksakSemai 10/4 its 8ths become quarters, after 10/16 they become 16ths.
 %% Write one full cycle, in any note values. With no \usul before it, it prints
 %% as written.
+%% If a bar of some time signatures has two cycles, list those first, and the pattern is
+%% played twice in them:  \usulPattern #'((12 . 8)) \drummode { ... }
 usulPattern =
-#(define-scheme-function (music) (ly:music?)
+#(define-scheme-function (two-cycles cycle) ((list? '()) ly:music?)
    (define (log2 x)   ; #f unless x is 1, 2, 4 ... or 1/2, 1/4 ...
      (cond ((= x 1) 0)
            ((and (> x 1) (even? (numerator x)))
@@ -218,6 +220,9 @@ usulPattern =
             (simple? (and (pair? time-sig)
                           (number? (car time-sig))
                           (number? (cdr time-sig))))
+            (music (if (member time-sig two-cycles)
+                       #{ #(ly:music-deep-copy cycle) #(ly:music-deep-copy cycle) #}
+                       cycle))
             (written (ly:moment-main (ly:music-length music)))
             (doublings (if simple?
                            (log2 (/ (car time-sig) (cdr time-sig) written))
@@ -298,15 +303,18 @@ TurkAksagiVelvele = \usulPattern \drummode {
   kdh8_\TEK kdh_\KA kdh16_\TE kdh_\KE
 }
 
-%% YurukSemai - 6 beat cycle
-YurukSemai = 2,1,2,1
+%% YurukSemai - 6 beat cycle. 12/8 is two cycles in one bar, with beams of 3+3+3+3;
+%% otherwise (6/8, 6/4 ...): 2+1+2+1
+YurukSemai =
+#'(((12 . 8) . (3 3 3 3))
+   (else     . (2 1 2 1)))
 
-YurukSemaiPattern = \usulPattern \drummode {
+YurukSemaiPattern = \usulPattern #'((12 . 8)) \drummode {
   kdl8^\DUM kdh_\TEK kdh_\TEK
   kdl8^\DUM kdh4_\TEEK
 }
 
-YurukSemaiVelvele = \usulPattern \drummode {
+YurukSemaiVelvele = \usulPattern #'((12 . 8)) \drummode {
   kdl8^\DUM kdh_\TEK kdh_\KA
   kdl16^\DU kdh_\ME kdh8_\TEK kdh_\KA
 }

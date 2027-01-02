@@ -175,6 +175,19 @@
     (filter (lambda (entry) (string=? (third entry) "MuzaafDevriKebir"))
             (patterns '("Velvele")))))
 
+% In 12/8 the pattern keeps the note values that it has in 6/8, and isn't stretched over the bar.
+#(test-group "a bar of 12/8 has two cycles of Yürük Semâî"
+   (define (lengths pattern)
+     (map music-length (extract-named-music (pattern-music pattern) 'NoteEvent)))
+   (for-each
+    (lambda (entry)
+      (let* ((usul (assoc-ref usuls "YurukSemai"))
+             (one (begin #{ \usul $usul 6/8 #} (lengths (second entry))))
+             (two (begin #{ \usul $usul 12/8 #} (lengths (second entry)))))
+        (test-equal (first entry) (append one one) two)))
+    (filter (lambda (entry) (string=? (third entry) "YurukSemai"))
+            (patterns '("Pattern" "Velvele")))))
+
 #(test-group "a pattern of Kantemir's fits the usul in other note values"
    (for-each
     (lambda (entry)
