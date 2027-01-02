@@ -34,9 +34,15 @@ To add the marks to another score, you need
 1. `tools/read_source.py SOURCE.pdf scores/FOLDER/NAME.ly` finds the staves, writes
    `NAME.staves.json` and makes numbered images of the pages. Instead of a PDF, you can give it
    photos in `manuscripts/`, such as `manuscripts/kereakoglow/book1/24.jpg`.
-2. Look at those images, correct what is wrong, and use their numbers in the marks, as described in
+2. Look at those images, and use their numbers in the marks, as described in
    `lib/source-staves.ily`.
-3. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, and
+3. Correct the left and right of each staff in `NAME.staves.json`. Left is its first note or rest,
+   after any clef, key signature, time signature or repeat sign. Right is its last note or rest,
+   before any empty bar.
+4. Run the script again. Now the images also show, in blue, where the editor will look for each
+   note. The first and last line of every staff must be on its first and last note. Those between
+   are only estimates, but if they drift far away, a note or a mark is probably missing.
+5. Commit both files. `python3 editor/serve.py --here` shows the last commit on your computer, and
    sends nothing to GitHub.
 
 ## On your own computer

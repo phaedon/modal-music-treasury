@@ -332,13 +332,33 @@ right note, and that no doubt from your notes is missing from the list at the en
 If you changed `lib/`, also check that the other scores look the same. The comment that
 the automatic build leaves on the pull request shows this.
 
+**Line up the source with the notes,** so that the score editor can show the two together. Do this
+once the notes are final, if the source is a photo in `manuscripts/`, or a PDF that the task gives
+a link to, where readers can download it. For any other source, leave this out.
+
+1. Put `\sourceStaff` marks in the score, as described in `lib/source-staves.ily`.
+2. Run `tools/read_source.py <source> scores/<folder>/<name>.ly`, which writes
+   `<name>.staves.json` next to the score. Fill in its `source` and, for a PDF, its `link`. The
+   header of the score must have the same ones, in `musicsource` and `sourcelink`, and the name of
+   the PDF in `sourcefile`.
+3. Look at `editor/sources/<name>/check-<page>.webp`, and correct the left and right of each staff in
+   the `.staves.json` file. The script takes any writing for a note, so **every staff with a clef, a
+   key signature, a time signature or a repeat sign at its start is probably wrong.** Left is the
+   first note or rest after those. Right is the last note or rest, before any empty bar.
+4. Run the script again. It keeps your corrections, and draws a blue line, with the name of the
+   note, where the editor will look for each note. Look at every staff: its first and last line must
+   be on its first and last note. The ones between are only estimates, but if they drift far away, a
+   note or a mark is probably missing. Repeat until they fit.
+
+Don't commit the images in `editor/sources/`.
+
 Sessions are cut off after about an hour. If time runs short, open the pull request as a
 draft with the sections that are finished and checked, and say what is missing.
 
 ## 7. Open the pull request
 
-Title: `Add the <piece>`. The commit should contain the score and any additions to
-`lib/`, and nothing else. In the description, give:
+Title: `Add the <piece>`. The commit should contain the score, its `.staves.json` file if
+it has one, and any additions to `lib/`, and nothing else. In the description, give:
 
 - what the source is, how many pages it has, and where the makam, form and composer
   came from
