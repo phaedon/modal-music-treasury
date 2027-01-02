@@ -69,6 +69,8 @@ the shared library as `lib/makam-includes.ily`.
 
 ## Layout
 
+For diagrams of how the parts work together, see [How it all fits together](docs/architecture.md).
+
 | Path | Contents |
 | --- | --- |
 | `scores/instrumental/` | Peşrev, saz semâîsi, longa |
@@ -79,7 +81,7 @@ the shared library as `lib/makam-includes.ily`.
 | `editor/` | The [score editor](editor/README.md), which corrects scores in the browser |
 | `tools/` | The score formatter, the scripts for `names.toml` and the list of questions, and the before-and-after comparison of PDFs |
 | `manuscripts/` | [Photos of the manuscripts](manuscripts/README.md) that some scores were transcribed from |
-| `docs/` | Images for this README |
+| `docs/` | [Diagrams of the whole system](docs/architecture.md), notes on the Kereakoglow Collection, and images for this README |
 
 The library:
 
