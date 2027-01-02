@@ -16,7 +16,7 @@ January 2, 2027
         instead of repeat signs.
    2.2  Octaves: the endings were corrected after their notes were moved into that
         block.
-   2.3  Usul staff: Kantemir's Devr-i Kebîr pattern appears under the first 14/2 bar.
+   2.3  Usul staff: Cantemir's Devr-i Kebîr pattern appears under the first 14/2 bar.
    2.4  Layout: the Teslim and each hâne start on a new line, and II. Hâne starts
         page 2.
    2.5  Names and barlines: the form variables are now melodyForm, barlinesForm and
@@ -24,8 +24,8 @@ January 2, 2027
         \usul draws the dotted barlines.
 
 
-3. Pençgâh Saz Semâîsi (Demetri Kantemir)
-   scores/instrumental/pencgah_saz-semai_demetri-kantemir.ly
+3. Pençgâh Saz Semâîsi (Dimitrie Cantemir)
+   scores/instrumental/pencgah_saz-semai_dimitrie-cantemir-kantemiroglu.ly
 
    3.1  New file: rebuilt to match the Peşrev, with the same notes as the original,
         Pencgah+SS+As-Kantemir.ly, which is in the Trash.

@@ -96,15 +96,15 @@ lyricsPrint = \markup { }
 
 UsulFormPatternOne = {
   \shiftDurations #-2 #0
-  \repeat unfold 1 { \DevriKebirKantemir }
+  \repeat unfold 1 { \DevriKebirCantemir }
 }
 
 UsulFormPatternTwo = {
-  \repeat unfold 1 { \DevriKebirKantemir }
+  \repeat unfold 1 { \DevriKebirCantemir }
 }
 
 UsulFormPatternThree = {
-  \repeat unfold 1 { \DevriKebirKantemir }
+  \repeat unfold 1 { \DevriKebirCantemir }
 }
 
 
