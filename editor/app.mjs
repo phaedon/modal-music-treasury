@@ -259,17 +259,17 @@ function sourceStaff(staff, [from, to]) {
   Object.assign(link, { target: '_blank', textContent: 'Whole page' })
   label.append(`Source page ${page}, staff ${number}`, link)
 
-  // The staff with everything up to the ones above and below it, such as words and high notes.
+  // The staff with everything up to the ones above and below it, such as words and high notes. On the
+  // left, all of the page, because a clef and a key signature come before the first note.
   const [width, height] = scan.pages[page]
   const [left, top, right, bottom] = box
   const above = scan.staves[`${page}.${number - 1}`]?.[3] ?? top - 1.2 * (bottom - top)
   const below = scan.staves[`${page}.${Number(number) + 1}`]?.[1] ?? bottom + 1.2 * (bottom - top)
   const edges = Object.entries(scan.staves).filter(([name]) => name.startsWith(`${page}.`)).map(([, b]) => b)
-  const west = Math.max(0, Math.min(...edges.map((b) => b[0])) - 0.03)
   const east = Math.min(1, Math.max(...edges.map((b) => b[2])) + 0.03)
   const strip = document.createElement('div')
   strip.className = 'staff'
-  strip.style.aspectRatio = `${(east - west) * width} / ${(below - above) * height}`
+  strip.style.aspectRatio = `${east * width} / ${(below - above) * height}`
   const image = document.createElement('img')
   image.alt = ''
   scan.image(page).then(
@@ -279,13 +279,13 @@ function sourceStaff(staff, [from, to]) {
     },
     () => link.replaceWith('This page can’t be shown.'),
   )
-  image.style.width = `${100 / (east - west)}%`
-  image.style.left = `${(-100 * west) / (east - west)}%`
+  image.style.width = `${100 / east}%`
+  image.style.left = '0'
   image.style.top = `${(-100 * above) / (below - above)}%`
   const here = document.createElement('div')
   here.className = 'here'
   const margin = 0.03
-  const x = (along) => (left + along * (right - left) - west) / (east - west)
+  const x = (along) => (left + along * (right - left)) / east
   here.style.left = `${100 * Math.max(0, x(from) - margin)}%`
   here.style.right = `${100 * Math.max(0, 1 - x(to) - margin)}%`
   strip.append(image, here)

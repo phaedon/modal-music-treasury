@@ -11,18 +11,23 @@ Usage: read_source.py SOURCE.pdf SCORE.ly
 Writes the pages as images to editor/sources/SCORE/, which isn't committed, because we may not be
 allowed to share them. Where the staves are goes next to the score, in SCORE.staves.json, which is
 committed: [left, top, right, bottom] of the lines of each staff, as fractions of the page. Left and
-right are where its notes begin and end. Staves are counted from the top, with the empty ones.
+right are its first and last note or rest. Staves are counted from the top, with the empty ones.
 
 Look at check-1.webp and so on, which show the staves, and correct SCORE.staves.json by hand where it
-is wrong. Fill in its source and link too, the same as in the header of the score. If that file is
-already there, this only makes the images, and makes sure that SOURCE.pdf is the same PDF. To find
-the staves again, delete it first.
+is wrong. This script can't tell a clef, a signature or a repeat sign from a note, so the left of a
+staff that has one is usually wrong. Fill in its source and link too, the same as in the header of
+the score.
+
+Once the score has its \\sourceStaff marks, run this again. If SCORE.staves.json is already there,
+this only makes the images, and makes sure that SOURCE.pdf is the same PDF. Then they also show, in
+blue, where the editor will look for each note. To find the staves again, delete that file first.
 
 The photos in manuscripts/ are in this repository, so the editor shows those. Their pages have the
 numbers of the book, and only the images with the staves, such as check-23.webp, are made.
 """
 import hashlib
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -120,6 +125,31 @@ def note_span(dark, top, bottom, left, right):
     return (left + int(columns[0]), left + int(columns[-1])) if len(columns) else None
 
 
+def blank(text):
+    """The same text with spaces for comments, strings, and commands that are followed by a pitch."""
+    pitch = r"[a-g][a-z]*[',]*"
+    skip = rf"""%\{{.*?%\}}|%[^\n]*|"(?:[^"\\]|\\.)*"|\\(?:key|relative)\s+{pitch}|\\transpose\s+{pitch}\s+{pitch}"""
+    return re.sub(skip, lambda found: re.sub(r"[^\n]", " ", found[0]), text, flags=re.S)
+
+
+NOTE = re.compile(r"(?<![\w\\.#'-])(?:[a-g](?:fbm|fb|fc|fk|bm|b|c|k)?|[rR])(?![a-zA-Z])")
+
+
+def notes_of_staves(text):
+    """The names of the notes and rests on each staff of the source, as the editor finds them."""
+    code = blank(text)
+    staff, notes = None, {}
+    for found in re.finditer(rf"^\w+\s*=|\\sourceStaff(?![a-zA-Z])|{NOTE.pattern}", code, re.M):
+        if found[0].startswith("\\"):
+            name = re.match(r'\s*"([^"]*)"', text[found.end() :])
+            staff = name and name[1]
+        elif found[0].endswith("="):
+            staff = None  # a new variable has no staff until its first mark
+        elif staff:
+            notes.setdefault(staff, []).append(found[0])
+    return notes
+
+
 def write(known):
     """One staff on each line, so that a correction is easy to see."""
 
@@ -175,6 +205,7 @@ else:
 folder = ROOT / "editor" / "sources" / score.stem
 folder.mkdir(parents=True, exist_ok=True)
 staves, checks = {}, {}
+notes = notes_of_staves(score.read_text(encoding="utf-8"))
 for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
     if not photos:
         image.save(folder / f"{number}.webp", quality=45)
@@ -197,10 +228,16 @@ for number, image in photo_pages(sources) if photos else pdf_pages(sources[0]):
             left, right = left * image.width, right * image.width
             top, bottom = top * image.height, bottom * image.height
             draw.rectangle((left, top, right, bottom), outline="red", width=3)
-            draw.text((left + 6, top - 16), name, fill="red", font_size=20)
+            draw.text((4, top), name, fill="red", font_size=20)
+            # The editor takes the notes of a staff to be equally far apart.
+            names = notes.get(name, [])
+            for i, note in enumerate(names):
+                x = left + (right - left) * (i / (len(names) - 1) if len(names) > 1 else 0.5)
+                draw.line((x, top - 20, x, bottom + 20), fill="blue", width=2)
+                draw.text((x, bottom + 20), note, fill="blue", font_size=16, anchor="mt")
     checks[number] = image
 for number, image in checks.items():
-    image.reduce(2).save(folder / f"check-{number}.webp", quality=60)
+    image.save(folder / f"check-{number}.webp", quality=60)
 if not known:
     pages = {str(n): [i.width, i.height] for n, i in checks.items()}
     if photos:
