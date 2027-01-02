@@ -5,6 +5,9 @@
 *.mid
 *.ps
 
+# What Python compiles
+__pycache__/
+
 # convert-ly and editor backups
 *~
 *.ly.NEW
