@@ -409,6 +409,15 @@ export function readSourceStaves(text, offsets) {
   return places
 }
 
+/**
+ * The left and right of notes `from` to `to` along a staff, as readSourceStaves gives them. `box` is the
+ * staff in the .staves.json file, whose `direction` is "rtl" if the source is read from right to left.
+ */
+export function placeOnStaff([left, , right], [from, to], direction) {
+  const x = (along) => left + along * (right - left)
+  return direction === 'rtl' ? [x(1 - to), x(1 - from)] : [x(from), x(to)]
+}
+
 /** Whether the score has words under its notes. */
 export const hasLyrics = (text) =>
   [...blank(text).matchAll(/\\(?:lyricmode|addlyrics|lyricsto)\b[^{]*\{([^{}]*)/g)].some((m) =>

@@ -9,6 +9,7 @@ import {
   hasLyrics,
   isRest,
   moveNote,
+  placeOnStaff,
   onlyCorrections,
   readNotes,
   readPassage,
@@ -272,6 +273,13 @@ three = { \\sourceStaff "1.2" b c' \\sourceStaff "none" r4 }`
   assert.equal(readSourceStaves(longer, [longer.indexOf('e f }')]).get(longer.indexOf('e f }')).staff, '1.2')
 })
 
+test('finds notes on a staff that is read from either side', () => {
+  const box = [0.25, 0.1, 0.75, 0.2]
+  assert.deepEqual(placeOnStaff(box, [0, 0.25]), [0.25, 0.375])
+  assert.deepEqual(placeOnStaff(box, [0, 0.25], 'rtl'), [0.625, 0.75])
+  assert.deepEqual(placeOnStaff(box, [1, 1], 'rtl'), [0.25, 0.25])
+})
+
 test('knows whether there are lyrics', () => {
   assert.equal(hasLyrics('\\new Lyrics \\lyricsto "Melody" { _ }'), false)
   assert.equal(hasLyrics('\\new Lyrics \\lyricsto "Melody" { Bin ce -- fâ }'), true)
@@ -285,7 +293,7 @@ test('leaves chords alone', () => {
 test('every score agrees with the file that says where its staves are', () => {
   const root = new URL('../', import.meta.url)
   for (const name of globSync('scores/*/*.staves.json', { cwd: root })) {
-    const { source, photos, pages, link, file, sha256, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
+    const { source, photos, pages, link, file, sha256, direction, staves } = JSON.parse(readFileSync(new URL(name, root), 'utf8'))
     const score = readFileSync(new URL(name.replace('.staves.json', '.ly'), root), 'utf8')
     for (const text of photos ? [source] : [source, link, file])
       assert.ok(text && score.includes(`"${text}"`), `${name}: ${text}`)
@@ -296,6 +304,7 @@ test('every score agrees with the file that says where its staves are', () => {
         assert.ok(existsSync(new URL(photo, root)), `${name}: there is no ${photo}`)
       }
     } else assert.match(sha256, /^[0-9a-f]{64}$/)
+    assert.ok(direction === undefined || direction === 'rtl', `${name}: ${direction}`)
     for (const [, staff] of score.matchAll(/^[^%\n]*?\\sourceStaff "(.*?)"/gm))
       assert.ok(staff === 'none' || staves[staff], `${name} has no staff ${staff}`)
   }

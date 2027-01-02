@@ -38,7 +38,9 @@ To add the marks to another score, you need
    `lib/source-staves.ily`.
 3. Correct the left and right of each staff in `NAME.staves.json`. Left is its first note or rest,
    after any clef, key signature, time signature or repeat sign. Right is its last note or rest,
-   before any empty bar.
+   before any empty bar. If the source is read from right to left, like Ali Ufkî’s, add
+   `"direction": "rtl"` to the file. Left and right stay as they are on the page, so right is then
+   the first note.
 4. Run the script again. Now the images also show, in blue, where the editor will look for each
    note. The first and last line of every staff must be on its first and last note. Those between
    are only estimates, but if they drift far away, a note or a mark is probably missing.
